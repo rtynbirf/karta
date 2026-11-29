@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>Архитектура познания и дисциплины мышления v0.2.1</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-1-fill: rgb(15 98 254 / 0.14);
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Semantic additions */
+      --positive: #198038;
+      --positive-container: #defbe6;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --error-container: #fff1f1;
+      --focus: #0f62fe;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-positive: 3px solid var(--positive);
+      --indicator-warning: 3px solid var(--warning);
+      --indicator-error: 3px solid var(--error);
+      --indicator-info: 3px solid var(--primary);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1320px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 600; }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 300;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-title strong { font-weight: 600; }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .label-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .key-value {
+      font-family: var(--font-label);
+      font-weight: 300;
+      font-size: 2rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .helper-text {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Carbon Layers */
+    .layer {
+      background: var(--surface-container);
+      border-radius: 0;
+      padding: var(--space-md);
+    }
+    .layer .layer {
+      background: var(--surface-container-high);
+    }
+    .layer-white {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+    }
+
+    /* Header & Jump Nav */
+    .masthead {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-jump.is-active {
+      border-bottom: var(--indicator);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Tags & Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .tag-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-warning {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary), var(--on-surface) 22%);
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding-right: var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--error), var(--on-surface) 22%);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+    }
+
+    /* Inputs & Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+    .input-field, .select-field {
+      height: 40px;
+      background: var(--surface-container);
+      border: 0;
+      border-bottom: var(--field-rule);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      padding: 0 var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      width: 100%;
+    }
+    .select-field {
+      padding-right: var(--space-xl);
+    }
+    .input-field.is-error {
+      border-bottom: 2px solid var(--error);
+    }
+
+    /* Notification strips */
+    .notice {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--indicator-info);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .notice-positive { border-left: var(--indicator-positive); }
+    .notice-warning { border-left: var(--indicator-warning); }
+    .notice-error { border-left: var(--indicator-error); }
+
+    /* Section Headers */
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 2px solid transparent;
+    }
+    .kpi-tile.key-tile {
+      border-bottom: var(--indicator);
+    }
+
+    /* PID0 / PID1 Principle Banner */
+    .pid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* 90-Node Matrix Section */
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .matrix-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1.5fr);
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .matrix-sections-wrap {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .matrix-sec-block {
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+    }
+    .matrix-sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: var(--space-xs);
+    }
+    .node-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      min-height: 76px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border: 0;
+      border-left: 2px solid var(--outline-variant);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .node-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .node-btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 3px solid var(--primary);
+    }
+    .node-btn.is-dimmed {
+      opacity: 0.25;
+    }
+    .node-btn.has-overlap {
+      border-top: 2px solid var(--data-2);
+    }
+    .node-btn.gap-failure {
+      border-bottom: 2px solid var(--warning);
+    }
+    .node-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .node-btn.is-selected .node-num {
+      color: var(--on-primary-container);
+    }
+    .node-title {
+      font-size: 0.75rem;
+      line-height: 1.25;
+      font-weight: 500;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .node-op {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+    }
+    .node-btn.is-selected .node-op {
+      color: var(--on-primary-container);
+    }
+
+    .inspector-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-left: var(--indicator);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .inspector-meta-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .inspector-meta-item {
+      border-top: var(--rule);
+      padding-top: var(--space-xs);
+    }
+
+    /* Audit & 15 layers grid */
+    .audit-split {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .layers-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* CognitiveEngine Section */
+    .engine-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .operator-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .op-step {
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-bottom: 2px solid var(--outline-variant);
+      display: grid;
+      gap: 2px;
+    }
+    .op-step.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom: var(--indicator);
+    }
+    .op-step.is-omitted {
+      border-bottom: 2px solid var(--error);
+    }
+    .hypothesis-bar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 140px) minmax(0, 1fr) 64px;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-xs) 0;
+      border-top: var(--rule);
+    }
+    .bar-track {
+      height: 16px;
+      background: var(--surface-container-high);
+      width: 100%;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .bar-fill.is-true { background: var(--positive); }
+    .bar-fill.is-collapsed { background: var(--error); }
+
+    /* Provenance Pipeline & Ledger */
+    .pipeline-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .provenance-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+    }
+    table.carbon-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-align: left;
+      padding: var(--space-sm);
+      border-bottom: var(--rule);
+      white-space: nowrap;
+    }
+    table.carbon-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    table.carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    table.carbon-table tbody tr.row-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    table.carbon-table tbody tr.row-tampered {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+    .num-cell {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Scalars & Engineering Reliability */
+    .reliability-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    .gates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .checkbox-tile {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .checkbox-tile input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      height: 270px;
+    }
+    .chart-box-tall {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 320px;
+    }
+
+    /* Container query adaptation */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 460px) {
+      .gates-grid { grid-template-columns: 1fr; }
+      .hypothesis-bar-row { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .matrix-layout,
+      .audit-split,
+      .engine-layout,
+      .provenance-grid,
+      .reliability-grid {
+        grid-template-columns: 1fr;
+      }
+      .matrix-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .operator-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .kpi-grid,
+      .pid-grid,
+      .matrix-controls,
+      .operator-strip,
+      .gates-grid {
+        grid-template-columns: 1fr;
+      }
+      .nodes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD & KPI SUMMARY -->
+    <header class="masthead" id="sec-overview">
+      <div class="masthead-top">
+        <div>
+          <span class="label">ТЕХНИЧЕСКАЯ РЕВИЗИЯ v0.2.1 · ЕДИНЫЙ КОНТУР ПОЗНАНИЯ</span>
+          <h1 class="headline">Архитектура <strong>дисциплины мышления</strong> и&nbsp;прослеживаемости знаний</h1>
+          <p class="helper-text" style="max-width: 72ch; margin-top: var(--space-xs);">
+            Интерактивный дашборд интеграции корпуса из&nbsp;90&nbsp;практик, байесовского вычислительного ядра (CognitiveEngine), журнала криптографических снимков («Немой свидетель») и&nbsp;инженерного контура надёжности.
+          </p>
+        </div>
+        <div class="masthead-meta">
+          <span class="tag">PID0: Среда знаний</span>
+          <span class="tag">PID1: Человек-Хозяин</span>
+          <span class="tag tag-positive" id="global-chain-badge">CHAIN_OK · 11/11</span>
+        </div>
+      </div>
+
+      <nav class="nav-strip" aria-label="Навигация по контурам">
+        <div class="nav-links">
+          <button type="button" class="nav-jump is-active" data-target="sec-matrix" onclick="jumpToSection('sec-matrix', this)">1. Матрица 90 узлов</button>
+          <button type="button" class="nav-jump" data-target="sec-engine" onclick="jumpToSection('sec-engine', this)">2. CognitiveEngine (v0.2 → v0.2.1)</button>
+          <button type="button" class="nav-jump" data-target="sec-provenance" onclick="jumpToSection('sec-provenance', this)">3. Трассируемость и «Немой свидетель»</button>
+          <button type="button" class="nav-jump" data-target="sec-reliability" onclick="jumpToSection('sec-reliability', this)">4. Скаляры и надёжность (SRE / V&amp;V)</button>
+        </div>
+        <div class="control-row" style="gap: var(--space-xs);">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportWorkspaceJson()">Экспорт состояния (JSON)</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="reset-state-btn" onclick="handleResetWorkspace(this)">Сбросить сценарий</button>
+        </div>
+      </nav>
+
+      <!-- Headline KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-tile key-tile">
+          <span class="label">Узлы матрицы (I–X)</span>
+          <div class="key-value">90 / 90</div>
+          <span class="helper-text">791 операция · 9 пар пересечений</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Базис операций</span>
+          <div class="key-value">5</div>
+          <span class="helper-text">98,1% regex-покрытия (гипотеза)</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Прослеживаемый цикл</span>
+          <div class="key-value">9</div>
+          <span class="helper-text">SOURCE → … → NEW STATE</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Скалярный базис</span>
+          <div class="key-value">12</div>
+          <span class="helper-text">rank(T) = 0 · без единой суммы</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="label">Дефекты v0.2 в ревизии</span>
+          <div class="key-value" id="kpi-defects-status">5 / 5</div>
+          <span class="helper-text">Изолированы и проверяемы в&nbsp;UI</span>
+        </div>
+      </div>
+
+      <!-- PID0 / PID1 Architecture Axiom -->
+      <div class="pid-grid">
+        <div class="layer">
+          <span class="label">PID0 · Внешняя среда</span>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">
+            Мировые знания, стандарты (NOAA, NASA, EASA, Google SRE, PRISMA/GRADE), закономерности и&nbsp;ограничения. <strong>Среда предоставляет возможности.</strong>
+          </p>
+        </div>
+        <div class="layer">
+          <span class="label">PID1 · Человек-Хозяин</span>
+          <p style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">
+            Хозяин познания, выбора, опыта и&nbsp;ответственности. <strong>Не человек подстраивается под систему, а&nbsp;система подстраивается под человека.</strong>
+          </p>
+        </div>
+        <div class="layer">
+          <span class="label">Уравнение обновления</span>
+          <p style="margin: var(--space-xs) 0 0 0; font-family: var(--font-label); font-size: 0.875rem;">
+            S<sub>t+1</sub> = F(S<sub>t</sub>, E<sub>t</sub>, X<sub>t</sub>, Σ<sub>t</sub>)
+          </p>
+          <span class="helper-text">Функция F обязана допускать пересмотр самой модели и&nbsp;метода.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTOUR 1: 90-NODE MATRIX EXPLORER & AUDIT -->
+    <section id="sec-matrix" aria-labelledby="h-matrix">
+      <div class="section-head">
+        <div>
+          <span class="label">КОНТУР 1 · КОРПУС ПРАКТИК И АУДИТ МАТРИЦЫ</span>
+          <h2 class="section-title" id="h-matrix">Визуализатор <strong>90-узловой матрицы</strong> (разделы I–X)</h2>
+        </div>
+        <div class="control-row" style="gap: var(--space-xs);">
+          <span class="tag tag-neutral" id="matrix-match-count">Показано: 90 из 90</span>
+          <span class="tag">Пересечения: 9 пар</span>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="matrix-controls">
+        <div class="control-group">
+          <label class="label" for="matrix-search">Поиск по названию, механизму или методу</label>
+          <input type="text" id="matrix-search" class="input-field" placeholder="Например: байес, FMEA, прототип, 88…" oninput="applyMatrixFilters()">
+        </div>
+        <div class="control-group">
+          <label class="label" for="matrix-section-filter">Раздел матрицы (I–X)</label>
+          <select id="matrix-section-filter" class="select-field" onchange="applyMatrixFilters()">
+            <option value="all">Все разделы (I–X, 1–90)</option>
+            <option value="I">I. Основание познания (1–6)</option>
+            <option value="II">II. Логика и математика (7–15)</option>
+            <option value="III">III. Причины и сложные системы (16–25)</option>
+            <option value="IV">IV. Контроль ошибок (26–35)</option>
+            <option value="V">V. Обучение и опыт (36–42)</option>
+            <option value="VI">VI. Принятие решений (43–50)</option>
+            <option value="VII">VII. Инженерная дисциплина (51–60)</option>
+            <option value="VIII">VIII. Коллективное познание (61–70)</option>
+            <option value="IX">IX. Созидание нового знания (71–80)</option>
+            <option value="X">X. Интеграция системы (81–90)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="label" for="matrix-op-filter">Кандидатный оператор (v0.2)</label>
+          <select id="matrix-op-filter" class="select-field" onchange="applyMatrixFilters()">
+            <option value="all">Все 5 операторов</option>
+            <option value="РАЗЛИЧИТЬ">1. РАЗЛИЧИТЬ</option>
+            <option value="СФОРМИРОВАТЬ">2. СФОРМИРОВАТЬ</option>
+            <option value="ИСПЫТАТЬ">3. ИСПЫТАТЬ</option>
+            <option value="ЗАПИСАТЬ">4. ЗАПИСАТЬ</option>
+            <option value="ПЕРЕСМОТРЕТЬ">5. ПЕРЕСМОТРЕТЬ</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="label" for="matrix-audit-filter">Аудит покрытия и связей</label>
+          <select id="matrix-audit-filter" class="select-field" onchange="applyMatrixFilters()">
+            <option value="all">Все узлы</option>
+            <option value="overlap">Только пересечения (9 пар · 17 узлов)</option>
+            <option value="gap_failure">Незаполненное поле «Отказ» в v0.1</option>
+            <option value="lexical_gap">Лексические пропуски аудита (15, 88)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Matrix + Adjacent Inspector -->
+      <div class="matrix-layout">
+        <div class="layer-white" id="matrix-grid-container">
+          <!-- Populated by JS -->
+        </div>
+
+        <aside class="inspector-panel" id="node-inspector" aria-live="polite">
+          <!-- Populated by JS -->
+        </aside>
+      </div>
+
+      <!-- Matrix Audit Completeness & 15 Missing Scientific Layers -->
+      <div class="audit-split">
+        <div class="layer">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom: var(--space-sm);">
+            <h3 class="subhead">Заполненность полей <code style="font-family:var(--font-label)">matrix.json</code> (v0.1)</h3>
+            <span class="label">из 90 направлений</span>
+          </div>
+          <div class="chart-box" style="min-height: 240px; height: 240px;">
+            <canvas id="chart-matrix-audit"></canvas>
+          </div>
+          <p class="helper-text" style="margin-top: var(--space-sm);">
+            Текстовая разработка богаче машинной матрицы: функция <code>clean()</code> удаляла URL-ссылки, а&nbsp;поле «Связи» структурировано лишь в&nbsp;1/90 узле.
+          </p>
+        </div>
+
+        <div class="layer">
+          <h3 class="subhead">15 незавершённых научных пластов (расширение PID0)</h3>
+          <p class="helper-text" style="margin: var(--space-xs) 0 var(--space-sm) 0;">
+            90 пунктов — исследовательский корпус, а&nbsp;не граница дисциплины. Аудит зафиксировал 15 областей, требующих извлечения реальных механизмов, процедур и&nbsp;критериев применимости:
+          </p>
+          <div class="layers-chips" id="scientific-layers-list"></div>
+          <div class="notice notice-warning" style="margin-top: var(--space-md);">
+            <span class="label">Аудит лексического покрытия (audit.json)</span>
+            <p style="margin: 0; font-size: 0.8125rem;">
+              Скрипт v0.1 не обнаружил совпадений слов для «Достоверности», «Адаптивности» и&nbsp;«Информативности», пропустив п.&nbsp;88 («Адаптивность метода») и&nbsp;п.&nbsp;15 («Теория информации»), так как не искал даже в&nbsp;заголовках пунктов.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTOUR 2: BAYESIAN COGNITIVE ENGINE SIMULATOR -->
+    <section id="sec-engine" aria-labelledby="h-engine">
+      <div class="section-head">
+        <div>
+          <span class="label">КОНТУР 2 · ПОСЛЕДОВАТЕЛЬНОЕ РАЗЛИЧЕНИЕ ГИПОТЕЗ</span>
+          <h2 class="section-title" id="h-engine">Байесовское ядро <strong>CognitiveEngine</strong> (сравнение v0.2 и&nbsp;v0.2.1)</h2>
+        </div>
+        <div class="control-row" style="gap: var(--space-xs);">
+          <span class="tag" id="engine-version-badge">Режим: v0.2.1 (исправленный)</span>
+          <span class="tag tag-neutral" id="engine-step-counter">Шаг t = 0</span>
+        </div>
+      </div>
+
+      <!-- 5-Operator Cycle Strip -->
+      <div class="operator-strip" id="operator-cycle-strip" aria-label="Пятиоператорный цикл познания">
+        <div class="op-step is-omitted" data-op="1">
+          <span class="label-code">01 · РАЗЛИЧИТЬ</span>
+          <span style="font-size: 0.8125rem; font-weight: 600;">Границы и критерий</span>
+          <span class="helper-text">В v0.2 пропущен в next()</span>
+        </div>
+        <div class="op-step" data-op="2">
+          <span class="label-code">02 · СФОРМИРОВАТЬ</span>
+          <span style="font-size: 0.8125rem; font-weight: 600;">Гипотезы H и тесты T</span>
+          <span class="helper-text">Версионирование H@v</span>
+        </div>
+        <div class="op-step" data-op="3">
+          <span class="label-code">03 · ИСПЫТАТЬ</span>
+          <span style="font-size: 0.8125rem; font-weight: 600;">Выбор теста по EIG/c</span>
+          <span class="helper-text">EPS = 0,05 (0,95 / 0,05)</span>
+        </div>
+        <div class="op-step" data-op="4">
+          <span class="label-code">04 · ЗАПИСАТЬ</span>
+          <span style="font-size: 0.8125rem; font-weight: 600;">Снимок и ledger</span>
+          <span class="helper-text">Привязка к SHA-256</span>
+        </div>
+        <div class="op-step" data-op="5">
+          <span class="label-code">05 · ПЕРЕСМОТРЕТЬ</span>
+          <span style="font-size: 0.8125rem; font-weight: 600;">Апостериорные веса</span>
+          <span class="helper-text">Контроль независимости</span>
+        </div>
+      </div>
+
+      <div class="engine-layout card-wrapper">
+        <!-- Left Controls & Scenario Lab -->
+        <div class="layer" style="display: grid; gap: var(--space-md);">
+          <div>
+            <h3 class="subhead">Лаборатория дефектов v0.2 и&nbsp;исправлений v0.2.1</h3>
+            <p class="helper-text" style="margin-top: var(--space-xs);">
+              Воспроизведите три документированные математические ошибки <code>device.js v0.2</code> или переключитесь на защищённый режим <code>v0.2.1</code>.
+            </p>
+          </div>
+
+          <div class="control-group">
+            <label class="label" for="engine-preset">Загрузить диагностический сценарий</label>
+            <select id="engine-preset" class="select-field" onchange="loadEnginePreset(this.value)">
+              <option value="clean">1. Контрольный сценарий (независимые тесты, истина B)</option>
+              <option value="correlated_bug">2. Дефект v0.2: зависимые копии (коллапс B = 0,0028)</option>
+              <option value="unknown_bug">3. Дефект v0.2: неизвестный прогноз (like = 1 → «НЕРАЗЛИЧИМО»)</option>
+              <option value="mutation_bug">4. Дефект v0.2: перезапись гипотезы без новой версии</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="label" for="engine-mode">Версия вычислительного контура</label>
+            <select id="engine-mode" class="select-field" onchange="setEngineMode(this.value)">
+              <option value="v021">v0.2.1 — Дедупликация SHA, запрет like=1, версионирование H@v</option>
+              <option value="v020">v0.2 — Оригинальный алгоритм device.js (без защиты)</option>
+            </select>
+          </div>
+
+          <div style="border-top: var(--rule); padding-top: var(--space-sm); display: grid; gap: var(--space-sm);">
+            <span class="label">Провести шаг проверки (ИСПЫТАТЬ → ЗАПИСАТЬ → ПЕРЕСМОТРЕТЬ)</span>
+            <div class="control-row">
+              <div class="control-group" style="flex: 1; min-width: 170px;">
+                <label class="label" for="engine-test-select">Тест из набора T</label>
+                <select id="engine-test-select" class="select-field"></select>
+              </div>
+              <div class="control-group" style="flex: 1; min-width: 130px;">
+                <label class="label" for="engine-obs-select">Наблюдение o</label>
+                <select id="engine-obs-select" class="select-field">
+                  <option value="да">да</option>
+                  <option value="нет">нет</option>
+                  <option value="неизвестно">неизвестно (отказ датчика)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="label" for="engine-source-select">Снимок источника («Немой свидетель» SHA-256)</label>
+              <select id="engine-source-select" class="select-field">
+                <option value="new">Новый независимый снимок (уникальный SHA-256)</option>
+                <option value="duplicate">Повторная копия уже учтённого снимка (зависимый источник)</option>
+              </select>
+            </div>
+
+            <div class="control-row" style="gap: var(--space-xs);">
+              <button type="button" class="btn btn-primary" onclick="runEngineStep()">Выполнить шаг обновления</button>
+              <button type="button" class="btn btn-secondary" onclick="mutateHypothesisText()">Изменить гипотезу A (тест версии)</button>
+            </div>
+          </div>
+
+          <!-- Active Notice / Verdict -->
+          <div id="engine-verdict-box" class="notice">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right Readouts & Trajectory Chart -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="layer-white">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+              <div>
+                <h3 class="subhead">Апостериорное распределение P(H | E)</h3>
+                <span class="helper-text" id="engine-entropy-readout">Энтропия H(P) = 1,585 бит · Оптимальный следующий тест: T1</span>
+              </div>
+              <span class="tag" id="engine-verdict-tag">ПРОДОЛЖИТЬ</span>
+            </div>
+
+            <div id="engine-hypotheses-list">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="table-wrap" style="margin-top: var(--space-md);">
+              <table class="carbon-table" aria-label="Ожидаемый информационный выигрыш тестов">
+                <thead>
+                  <tr>
+                    <th>Тест</th>
+                    <th>Прогноз (A / B / C)</th>
+                    <th class="num-cell">Стоимость c</th>
+                    <th class="num-cell">EIG (бит)</th>
+                    <th class="num-cell">EIG / c</th>
+                  </tr>
+                </thead>
+                <tbody id="engine-tests-table"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="layer-white">
+            <h3 class="subhead">Траектория вероятностей и энтропии по шагам</h3>
+            <span class="label" style="margin-bottom: var(--space-xs);">ВЕРОЯТНОСТЬ ГИПОТЕЗ P(H) И ОСТАТОЧНАЯ НЕОПРЕДЕЛЁННОСТЬ (БИТ)</span>
+            <div class="chart-box">
+              <canvas id="chart-engine-trajectory"></canvas>
+            </div>
+          </div>
+
+          <div class="layer">
+            <h3 class="subhead">Журнал шагов <code style="font-family:var(--font-label)">done</code> (с&nbsp;привязкой версий)</h3>
+            <div class="table-wrap" style="margin-top: var(--space-xs); max-height: 220px; overflow-y: auto;">
+              <table class="carbon-table">
+                <thead>
+                  <tr>
+                    <th>t</th>
+                    <th>Тест</th>
+                    <th>Версия H</th>
+                    <th>Снимок SHA</th>
+                    <th>Наблюдение</th>
+                    <th>Статус обработки</th>
+                  </tr>
+                </thead>
+                <tbody id="engine-log-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTOUR 3: PROVENANCE PIPELINE & NEMOY SVIDETEL -->
+    <section id="sec-provenance" aria-labelledby="h-provenance">
+      <div class="section-head">
+        <div>
+          <span class="label">КОНТУР 3 · ПРИОРИТЕТ P1: СКВОЗНАЯ ТРАССИРУЕМОСТЬ</span>
+          <h2 class="section-title" id="h-provenance">Единый граф данных и&nbsp;журнал <strong>«Немой свидетель»</strong></h2>
+        </div>
+        <span class="tag tag-neutral">SHA-256 · prev → h · 6 статусов</span>
+      </div>
+
+      <!-- Interactive 9-Stage SVG Pipeline -->
+      <div class="pipeline-svg-wrap">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-sm); flex-wrap: wrap; gap: var(--space-sm);">
+          <span class="label">НАЖМИТЕ НА УЗЕЛ ЦЕПОЧКИ ДЛЯ ПРОСМОТРА СТРУКТУРЫ ДАННЫХ v0.2.1</span>
+          <span class="helper-text">Каждый элемент хранит ID, версию, происхождение, временную отметку и&nbsp;ссылку на предыдущий узел.</span>
+        </div>
+        <svg id="provenance-svg" viewBox="0 0 1180 112" width="100%" height="112" role="img" aria-label="Схема сквозной трассируемости SOURCE -> NEW STATE" xmlns="http://www.w3.org/2000/svg" style="min-width: 820px; display: block;">
+          <!-- Populated dynamically via JS using CSS variable tokens -->
+        </svg>
+      </div>
+
+      <div class="provenance-grid">
+        <!-- Left: Pipeline Stage Inspector & Add Witness Claim -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="layer" id="pipeline-stage-inspector">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="layer">
+            <h3 class="subhead">Зафиксировать новое утверждение в&nbsp;<code style="font-family:var(--font-label)">ledger.jsonl</code></h3>
+            <p class="helper-text" style="margin: var(--space-xs) 0 var(--space-sm) 0;">
+              Инструмент не оценивает убедительность автора — он проверяет, есть&nbsp;ли снимок и&nbsp;выдерживает&nbsp;ли утверждение проверку (<code>contains</code>, <code>lacks</code>, <code>lines</code>).
+            </p>
+            <div style="display: grid; gap: var(--space-sm);">
+              <div class="control-row">
+                <div class="control-group" style="flex: 1; min-width: 140px;">
+                  <label class="label" for="claim-author">Автор утверждения</label>
+                  <input type="text" id="claim-author" class="input-field" value="Аудитор v0.2.1">
+                </div>
+                <div class="control-group" style="flex: 1; min-width: 140px;">
+                  <label class="label" for="claim-predicate">Предикат проверки</label>
+                  <select id="claim-predicate" class="select-field">
+                    <option value="contains">contains (содержит строку)</option>
+                    <option value="lacks">lacks (не содержит строку)</option>
+                    <option value="lines">lines (проверка объёма строк)</option>
+                    <option value="no_snapshot">Без привязки к снимку (NO_WITNESS)</option>
+                    <option value="placeholder">Черновик-заглушка TODO (REJECTED_PLACEHOLDER)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="control-group">
+                <label class="label" for="claim-text">Проверяемое утверждение (на снимке корпуса)</label>
+                <input type="text" id="claim-text" class="input-field" value="device.js содержит EPS = 0.05">
+              </div>
+              <div id="claim-form-feedback" class="helper-text" style="min-height: 1.2em;"></div>
+              <div class="control-row" style="gap: var(--space-xs);">
+                <button type="button" class="btn btn-primary" onclick="submitLedgerClaim()">Записать в цепочку prev → h</button>
+                <button type="button" class="btn btn-danger" id="tamper-btn" onclick="toggleTamperSimulation()">Имитировать подмену записи №3</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Ledger Table & 6 Statuses -->
+        <div class="layer-white" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <div>
+              <h3 class="subhead">Криптографический журнал <code style="font-family:var(--font-label)">ledger.jsonl</code></h3>
+              <span class="helper-text">Исходный образец: 1&nbsp;снимок источника + 10&nbsp;утверждений</span>
+            </div>
+            <span class="tag tag-positive" id="ledger-integrity-pill">CHAIN_OK</span>
+          </div>
+
+          <div class="status-pills" aria-label="Шесть допустимых статусов «Немого свидетеля»">
+            <span class="tag tag-positive">CONFIRMED</span>
+            <span class="tag tag-error">REFUTED</span>
+            <span class="tag tag-warning">NO_WITNESS</span>
+            <span class="tag tag-neutral">REPORTED</span>
+            <span class="tag tag-warning">REJECTED_PLACEHOLDER</span>
+            <span class="tag tag-error">TAMPERED</span>
+          </div>
+
+          <div class="table-wrap" style="max-height: 410px; overflow-y: auto;">
+            <table class="carbon-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Тип / Автор</th>
+                  <th>Утверждение / Событие</th>
+                  <th>prev → h (SHA-256)</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTOUR 4: 12 SCALARS & ENGINEERING RELIABILITY -->
+    <section id="sec-reliability" aria-labelledby="h-reliability">
+      <div class="section-head">
+        <div>
+          <span class="label">КОНТУР 4 · СКАЛЯРНЫЕ КРИТЕРИИ (RANK 0) И&nbsp;ИНЖЕНЕРНАЯ НАДЁЖНОСТЬ</span>
+          <h2 class="section-title" id="h-reliability">12&nbsp;скаляров среды, замыкание&nbsp;#90 и&nbsp;<strong>бюджет ошибок SRE</strong></h2>
+        </div>
+        <span class="tag">Тензоры ранга 0 · без агрегирования</span>
+      </div>
+
+      <div class="reliability-grid">
+        <!-- Left: 12-Scalar Profile Radar + Conflict Explainer -->
+        <div class="layer-white" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--space-sm);">
+            <div>
+              <h3 class="subhead">12-мерный скалярный профиль задачи</h3>
+              <span class="helper-text">Критерии не сводятся к&nbsp;одной сумме: усиление полноты снижает эффективность.</span>
+            </div>
+            <div class="control-group" style="min-width: 220px;">
+              <label class="label" for="scalar-profile-select">Контекст задачи</label>
+              <select id="scalar-profile-select" class="select-field" onchange="updateScalarProfile(this.value)">
+                <option value="critical">Критическая система (NASA / EASA V&amp;V)</option>
+                <option value="research">Поисковое исследование (PRISMA / GRADE)</option>
+                <option value="prototype">Быстрый прототип / SRE-инцидент</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chart-box-tall">
+            <canvas id="chart-scalar-radar"></canvas>
+          </div>
+
+          <div class="notice" id="scalar-conflict-note">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right: Closure Gate v0.1 Bug vs v0.2.1 Fix + SRE Error Budget -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="layer card-wrapper" style="display: grid; gap: var(--space-md);">
+            <div>
+              <h3 class="subhead">Калькулятор замыкания #90: устранение бага <code style="font-family:var(--font-label)">engine.js v0.1</code></h3>
+              <p class="helper-text" style="margin-top: var(--space-xs);">
+                В v0.1 движок объявлял <code>closure.sufficient = true</code> даже при наличии пробелов <code>source</code> и&nbsp;<code>sens</code>, а&nbsp;информативность росла при слепой уверенности к&nbsp;0 или 1.
+              </p>
+            </div>
+
+            <div class="gates-grid">
+              <label class="checkbox-tile">
+                <input type="checkbox" id="gate-source" checked onchange="recomputeClosureGate()">
+                <span style="font-size: 0.8125rem;">Происхождение (<code>source</code>) зафиксировано</span>
+              </label>
+              <label class="checkbox-tile">
+                <input type="checkbox" id="gate-sens" onchange="recomputeClosureGate()">
+                <span style="font-size: 0.8125rem;">Анализ чувствительности (<code>sens</code>) проведён</span>
+              </label>
+              <label class="checkbox-tile">
+                <input type="checkbox" id="gate-falsify" checked onchange="recomputeClosureGate()">
+                <span style="font-size: 0.8125rem;">Условие опровержения задано (#27)</span>
+              </label>
+              <label class="checkbox-tile">
+                <input type="checkbox" id="gate-independent" onchange="recomputeClosureGate()">
+                <span style="font-size: 0.8125rem;">Независимая проверка пройдена (#32)</span>
+              </label>
+            </div>
+
+            <div class="control-row">
+              <div class="control-group" style="flex: 1; min-width: 180px;">
+                <label class="label" for="slider-confidence">Заявленная уверенность p̂: <span id="confidence-display">0.95</span></label>
+                <input type="range" id="slider-confidence" min="0.05" max="0.99" step="0.01" value="0.95" oninput="syncConfidenceFromSlider(this.value)" style="width: 100%; accent-color: var(--primary);">
+              </div>
+              <div class="control-group" style="width: 110px;">
+                <label class="label" for="input-confidence">Значение</label>
+                <input type="number" id="input-confidence" class="input-field" min="0.05" max="0.99" step="0.01" value="0.95" oninput="syncConfidenceFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm);" id="closure-comparison-box">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="layer" style="display: grid; gap: var(--space-sm);">
+            <h3 class="subhead">Бюджет ошибок SRE (#56): <code style="font-family:var(--font-label)">EB = 1 − SLO</code></h3>
+            <div class="control-row">
+              <div class="control-group" style="flex: 1; min-width: 150px;">
+                <label class="label" for="sre-slo-select">Целевой SLO (доступность)</label>
+                <select id="sre-slo-select" class="select-field" onchange="recomputeSreBudget()">
+                  <option value="99.9">99,9% (допуск отказа 0,1% · 43,2 мин/мес)</option>
+                  <option value="99.95">99,95% (допуск отказа 0,05% · 21,6 мин/мес)</option>
+                  <option value="99.99">99,99% (допуск отказа 0,01% · 4,3 мин/мес)</option>
+                </select>
+              </div>
+              <div class="control-group" style="flex: 1; min-width: 150px;">
+                <label class="label" for="sre-consumed-input">Израсходовано недоступности (мин)</label>
+                <input type="number" id="sre-consumed-input" class="input-field" min="0" max="500" step="0.5" value="18.0" oninput="recomputeSreBudget()">
+              </div>
+            </div>
+            <div id="sre-budget-output"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit Register of 5 Documented Defects & Fixes -->
+      <div class="layer-white" style="margin-top: var(--space-md);">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <h3 class="subhead">Реестр дефектов v0.1 / v0.2 и&nbsp;архитектурная спецификация ревизии v0.2.1</h3>
+          <span class="label">ИСТОЧНИК: АУДИТ ИСХОДНОГО КОДА И ДАННЫХ</span>
+        </div>
+        <div class="table-wrap">
+          <table class="carbon-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Модуль / Файл</th>
+                <th>Обнаруженный дефект в&nbsp;v0.1 / v0.2</th>
+                <th>Архитектурное исправление в&nbsp;v0.2.1</th>
+                <th>Связанный узел</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-cell">DEF-01</td>
+                <td><code>dm/app/template.html</code></td>
+                <td>Раздел <code>s5</code> размещён перед <code>s0–s4</code>; каждая кнопка меню активирует соседнюю вкладку со сдвигом на&nbsp;1.</td>
+                <td>Маршрутизация по явному идентификатору <code>data-target</code> без опоры на порядковые индексы DOM.</td>
+                <td>#60 Трассируемость</td>
+              </tr>
+              <tr>
+                <td class="num-cell">DEF-02</td>
+                <td><code>engine/device.js</code></td>
+                <td>Повтор одного зависимого свидетельства снижает апостериор истинной гипотезы B до&nbsp;<strong>0,0028</strong> и&nbsp;ложно выносит «ДОСТАТОЧНО».</td>
+                <td>Дедупликация по хешу снимка <code>snapshot_sha</code> и&nbsp;граф независимости свидетельств.</td>
+                <td>#65 Независимость</td>
+              </tr>
+              <tr>
+                <td class="num-cell">DEF-03</td>
+                <td><code>engine/device.js · like()</code></td>
+                <td>Неизвестный прогноз возвращает правдоподобие <code>1</code> и&nbsp;вызывает ложный вердикт «НЕРАЗЛИЧИМО».</td>
+                <td>Явный статус <code>UNKNOWN_FORECAST</code>; отделение ошибки моделирования от неразличимости теста.</td>
+                <td>#30 Неопределённость</td>
+              </tr>
+              <tr>
+                <td class="num-cell">DEF-04</td>
+                <td><code>engine/device.js · done</code></td>
+                <td>При редактировании текста гипотезы старые результаты проверок остаются привязанными к&nbsp;тому&nbsp;же ID.</td>
+                <td>Неизменяемые версии гипотез (<code>H_A@v1 → H_A@v2</code>) с&nbsp;привязкой наблюдений к&nbsp;конкретной версии.</td>
+                <td>#86 Происхождение</td>
+              </tr>
+              <tr>
+                <td class="num-cell">DEF-05</td>
+                <td><code>engine.js v0.1</code></td>
+                <td><code>closure.sufficient = true</code> при открытых пробелах <code>source</code>/<code>sens</code>; информативность поощряет слепую уверенность.</td>
+                <td>Жёсткая блокировка замыкания при критических пробелах; оценка информативности через снижение энтропии ΔH.</td>
+                <td>#90 Замыкание</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer style="border-top: var(--rule); padding-top: var(--space-md); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md);">
+      <p class="helper-text" style="max-width: 78ch;">
+        Источники архитектуры: разбор прототипов «Немой свидетель» (v0.2), «Дисциплина мышления» (v0.1 и&nbsp;v0.2), корпус 90&nbsp;междисциплинарных направлений и&nbsp;отраслевые стандарты (NOAA Research Design, National Academies Reproducibility, NASA Systems Engineering V&amp;V, Google SRE, EASA TEM, PRISMA/GRADE, OSIRIS).
+      </p>
+      <span class="label">РЕВИЗИЯ АРХИТЕКТУРЫ · v0.2.1</span>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==========================================================================
+       1. DATA CORPUS: 90 NODES (SECTIONS I-X), OVERLAPS, 15 LAYERS, 12 SCALARS
+       ========================================================================== */
+    const SECTIONS_META = {
+      I:    { name: `I. Основание познания`, range: `1–6`, fn: `Установить, что именно считается знанием` },
+      II:   { name: `II. Логика и математическая дисциплина`, range: `7–15`, fn: `Проверять структуру и совместимость рассуждений` },
+      III:  { name: `III. Причины, изменения и сложные системы`, range: `16–25`, fn: `Исследовать динамику, границы и взаимодействия` },
+      IV:   { name: `IV. Контроль ошибок и надёжность вывода`, range: `26–35`, fn: `Обнаруживать отказы, неопределённость и смещения` },
+      V:    { name: `V. Обучение и накопление опыта`, range: `36–42`, fn: `Превращать опыт в устойчивую компетентность` },
+      VI:   { name: `VI. Принятие решений и действие`, range: `43–50`, fn: `Выбирать действия с учётом цены информации и риска` },
+      VII:  { name: `VII. Инженерная дисциплина и риск`, range: `51–60`, fn: `Обеспечивать воспроизводимость, защиту и трассировку` },
+      VIII: { name: `VIII. Социальное и коллективное познание`, range: `61–70`, fn: `Разделять полномочия и сохранять независимость` },
+      IX:   { name: `IX. Созидание и новое знание`, range: `71–80`, fn: `Генерировать гипотезы, конструкции и искать скрытое` },
+      X:    { name: `X. Интеграция как единая система`, range: `81–90`, fn: `Контролировать контекст, потери и достаточность` }
+    };
+
+    const OVERLAP_PAIRS = [
+      [5, 86, `Источниковедение и сохранение происхождения`],
+      [38, 75, `Перенос знаний и аналогическое моделирование`],
+      [44, 89, `Ценность информации и интеллектуальная экономия`],
+      [29, 34, `Анализ отказов и управление ошибками`],
+      [39, 87, `Обучение на ошибках и самокоррекция`],
+      [29, 57, `Анализ отказов и обучение на инцидентах`],
+      [32, 84, `Независимая и межмодельная проверка`],
+      [66, 70, `Разделение полномочий и интеллектуальная ответственность`],
+      [17, 18, `Динамика и историческая обусловленность`]
+    ];
+
+    const SCIENTIFIC_LAYERS_15 = [
+      `1. Физика (законы сохранения, термодинамика)`,
+      `2. Математика (топология, категории, порядки)`,
+      `3. Биология (эволюция, гомеостаз, регуляция)`,
+      `4. Нейронауки (предсказательная обработка, пластичность)`,
+      `5. Информатика (вычислимость, верификация)`,
+      `6. Инженерия (цифровые двойники, архитектура)`,
+      `7. Кибернетика (наблюдаемость, управляемость)`,
+      `8. Экономика (теория игр, стимулы)`,
+      `9. Экология (пороговые переходы, сети)`,
+      `10. История (источниковедение, реконструкция)`,
+      `11. Лингвистика (семантика, прагматика)`,
+      `12. Материаловедение (фазовые переходы, самоорганизация)`,
+      `13. Медицина (дифференциальная диагностика, РКИ)`,
+      `14. Безопасность (Threat Modeling, Resilience)`,
+      `15. Наука об управлении (системная динамика)`
+    ];
+
+    const RAW_NODES = [
+      [1, `I`, `Эпистемическая дисциплина`, `РАЗЛИЧИТЬ`, `Разделение содержания утверждения и оснований его принятия.`, `Выделить атомарное утверждение · Установить тип (наблюдение/гипотеза/вывод) · Проверить альтернативы и условия опровержения`, `Evidence grading, Claim-Evidence-Warrant, Argument mapping`, `Реестр утверждений, доказательств и неизвестного`, `Количество ссылок принимается за силу доказательства при общем первоисточнике`, false, false],
+      [2, `I`, `Семантическая дисциплина`, `РАЗЛИЧИТЬ`, `Контроль значения терминов при преобразовании и междисциплинарном переносе.`, `Выделить термин · Задать необходимые признаки · Найти полисемию · Сверить смысл при переносе`, `Ontology Engineering, Controlled Vocabularies, Formal Semantics`, `Карта понятий с определениями и областями применимости`, `Одинаковое слово принимается за одинаковый механизм в разных науках`, false, false],
+      [3, `I`, `Наблюдательная дисциплина`, `ЗАПИСАТЬ`, `Фиксация наблюдаемого материала до его причинной интерпретации.`, `Зафиксировать условия, прибор, время и первичные данные отдельно от реконструкции причин`, `Blinded Observation, Chain of Custody, Instrument Calibration`, `Первичная запись наблюдения и отдельная интерпретация`, `Наблюдатель записывает ожидаемое объяснение вместо события`, false, false],
+      [4, `I`, `Измерительная дисциплина`, `ИСПЫТАТЬ`, `Преобразование свойства явления в калиброванную измерительную процедуру.`, `Задать операциональное определение · Выбрать шкалу · Оценить систематическую и случайную погрешность`, `Metrology, Gauge R&R, Uncertainty Budget`, `Измерительная модель с диапазоном и погрешностью`, `Показатель прибора принимается за само исследуемое свойство`, false, false],
+      [5, `I`, `Источниковедческая дисциплина`, `ЗАПИСАТЬ`, `Сохранение цепочки происхождения данных, версий и преобразований.`, `Идентифицировать первоисточник · Различить оригинал и копию · Сохранить противоречия`, `Data Provenance, PROV-O, FAIR Data Principles, Digital Forensics`, `Граф происхождения информации`, `Производная копия воспринимается как независимое подтверждение`, false, false],
+      [6, `I`, `Доказательная дисциплина`, `РАЗЛИЧИТЬ`, `Оценка силы свидетельств по их способности различать конкурирующие гипотезы.`, `Оценить риск смешения и публикационное смещение · Сопоставить независимые исследования`, `PRISMA, GRADE, Cochrane Risk of Bias, ROBINS-I`, `Карта доказательств с оценкой определённости`, `Статистическая значимость или авторитет источника подменяют качество выборки`, false, false],
+
+      [7, `II`, `Логическая непротиворечивость`, `ИСПЫТАТЬ`, `Проверка допустимости перехода от посылок к заключению.`, `Формализация · Проверка кванторов и правил вывода · Построение контрмоделей`, `Propositional/FOL, SAT/SMT Solvers, Model Checking`, `Доказательство, контрпример или область неопределённости`, `Формально верный вывод строится на ложных или скрытых посылках`, false, false],
+      [8, `II`, `Декомпозиция и композиция`, `СФОРМИРОВАТЬ`, `Разложение сложной системы на части с обязательным восстановлением взаимодействий.`, `Определить границу · Выделить интерфейсы и зависимости · Проверить эмерджентные сбои при сборке`, `Functional Decomposition, Modular Design, Integration Testing`, `Иерархическая или сетевая модель частей и связей`, `Системные свойства теряются при изолированном изучении компонентов`, false, false],
+      [9, `II`, `Индукция, дедукция и абдукция`, `СФОРМИРОВАТЬ`, `Управляемое переключение между обобщением, выведением следствий и поиском объяснения.`, `Обнаружить явление · Абдуктивно выдвинуть гипотезы · Дедуктивно вывести следствия · Проверить индуктивно`, `Причинные графы, формальный вывод, гипотезогенерация`, `Цикл обновления объяснений по различающим следствиям`, `Наиболее правдоподобное объяснение принимается за единственно возможное`, true, false],
+      [10, `II`, `Вероятностное мышление`, `ПЕРЕСМОТРЕТЬ`, `Обновление распределения неопределённости при поступлении новых свидетельств.`, `Задать пространство событий · Оценить отношение правдоподобия · Проверить чувствительность априоров`, `Bayesian Inference, MCMC, Ensemble Forecasting`, `Распределение вероятностей и интервалы неопределённости`, `Вероятность трактуется как абсолютная истинность вне модели`, false, false],
+      [11, `II`, `Теория множеств и отношений`, `РАЗЛИЧИТЬ`, `Формальное различение принадлежности, включения, эквивалентности и структур связей.`, `Проверить рефлексивность/транзитивность · Выделить фактор-множества и границы классов`, `Set Theory, Order Theory, Category Theory, Formal Concept Analysis`, `Формальная структура объектов и отношений`, `Принадлежность множеству смешивается с тождеством или частью и целым`, true, false],
+      [12, `II`, `Симметрия и инвариантность`, `РАЗЛИЧИТЬ`, `Обнаружение характеристик, сохраняющихся при допустимых преобразованиях.`, `Задать группу преобразований · Выделить инварианты · Найти условия нарушения симметрии`, `Group Theory, Noether Theorem, Conservation Analysis`, `Набор инвариантов и условий их сохранения`, `Предполагаемая симметрия переносится на систему без проверки`, false, false],
+      [13, `II`, `Размерностный анализ`, `ИСПЫТАТЬ`, `Контроль физической и математической совместимости величин и масштабов.`, `Выделить базовые размерности · Проверить однородность · Найти безразмерные π-параметры`, `Buckingham π theorem, Nondimensionalization, Similarity Analysis`, `Размерностно согласованная модель`, `Размерностная корректность принимается за доказанную причинную модель`, false, false],
+      [14, `II`, `Теория ограничений и оптимизация`, `СФОРМИРОВАТЬ`, `Поиск допустимого решения в пространстве ограничений и конкурирующих критериев.`, `Задать целевую функцию и активные ограничения · Построить фронт Парето · Проверить робастность`, `Linear/MIP Optimization, Robust Optimization, Pareto Frontier`, `Допустимое решение или доказательство несовместности`, `Локальный оптимум выдаётся за глобально лучший без проверки цели`, false, false],
+      [15, `II`, `Теория информации`, `РАЗЛИЧИТЬ`, `Количественный анализ неопределённости, взаимной информации, шума и потерь при кодировании.`, `Вычислить энтропию · Оценить взаимную информацию и пропускную способность канала`, `Shannon Entropy, Rate-Distortion, MDL, Error-Correcting Codes`, `Модель информационного содержания и ограничений передачи`, `Количество информации (биты) смешивается с её истинностью или смыслом`, false, true],
+
+      [16, `III`, `Причинно-следственная дисциплина`, `РАЗЛИЧИТЬ`, `Отделение корреляции от эффекта интервенции с учётом смешивающих факторов и коллайдеров.`, `Построить DAG · Определить estimand · Провести Target Trial Emulation · Проверить чувствительность`, `DAG, Structural Causal Models, RCT, Diff-in-Diff, Target Trial`, `Причинная модель и оценка эффекта с областью допустимости`, `Корреляция или посредник объявляются исходной причиной`, false, false],
+      [17, `III`, `Динамическое мышление`, `СФОРМИРОВАТЬ`, `Представление явления как траектории переходов состояний x_{t+1} = F(x_t, u_t).`, `Задать пространство состояний и начальные условия · Исследовать равновесия и переходные режимы`, `State-Space Modeling, Differential Equations, Markov Processes`, `Модель траектории и предельного поведения`, `Исследуется снимок состояния без закона перехода`, false, false],
+      [18, `III`, `Историческая обусловленность`, `ЗАПИСАТЬ`, `Учёт зависимости текущего состояния и доступных будущих траекторий от пройденного пути.`, `Восстановить последовательность переходов · Выделить гистерезис и необратимые следы`, `Process Tracing, Sequence Analysis, Event Sourcing, Path Dependence`, `Реконструкция генезиса и карта доступных траекторий`, `Прошлое трактуется как закрытый архив, не влияющий на настоящее`, false, false],
+      [19, `III`, `Теория обратной связи`, `ПЕРЕСМОТРЕТЬ`, `Замыкание результата действия на последующее управление (стабилизация или усиление).`, `Измерить отклонение · Выбрать контур (отрицательная/положительная/MPC) · Контролировать задержки`, `PID, Kalman Filtering, Model Predictive Control, Adaptive Control`, `Управляемый замкнутый контур с запасом устойчивости`, `Система фиксирует ошибки, но не меняет последующее поведение`, false, false],
+      [20, `III`, `Нелинейность и пороговые явления`, `РАЗЛИЧИТЬ`, `Выявление скачков, насыщения, бифуркаций и гистерезиса при изменении параметров.`, `Проверить линейную гипотезу · Найти точки бифуркации и критические пороги`, `Bifurcation Analysis, Change Point Detection, Threshold Regression`, `Карта режимов, порогов и условий резкого перехода`, `Нелинейный процесс аппроксимируется пропорциональной зависимостью`, false, false],
+      [21, `III`, `Эмерджентность`, `СФОРМИРОВАТЬ`, `Исследование системных свойств, возникающих из локальных взаимодействий и исчезающих при абляции.`, `Задать локальные правила · Сравнить микро- и макроуровни · Провести абляцию связей`, `Agent-Based Modeling, Cellular Automata, Complex Adaptive Systems`, `Механизм возникновения коллективного режима`, `Словом «эмерджентность» подменяется объяснение механизма`, false, false],
+      [22, `III`, `Системная граница`, `РАЗЛИЧИТЬ`, `Явное разделение внутренних компонентов, внешней среды и межграничных потоков.`, `Задать критерий включения · Отследить потоки через границу · Проверить чувствительность к сдвигу границы`, `Context Diagrams, Input-Output Analysis, Soft Systems Methodology`, `Модель границы и потоков с областью применимости`, `Факторы, критичные для объяснения, объявлены «внешними»`, false, false],
+      [23, `III`, `Теория устойчивости`, `ИСПЫТАТЬ`, `Оценка сохранения заданных свойств и восстановления при малых и больших возмущениях.`, `Определить область притяжения и время восстановления · Проверить стресс-тестами`, `Lyapunov Stability, Robust Stability, Stress Testing`, `Карта устойчивых режимов и предельных амплитуд возмущения`, `Неподвижность одного показателя принимается за устойчивость системы`, false, false],
+      [24, `III`, `Сценарное мышление`, `СФОРМИРОВАТЬ`, `Построение пространства условных траекторий будущего с точками ветвления и индикаторами.`, `Разделить известную динамику и неопределённость · Выделить точки переключения сценариев`, `Exploratory Scenarios, Backcasting, Dynamic Adaptive Pathways`, `Набор альтернативных траекторий с ранними индикаторами`, `Единственный прогноз принимается за неизбежное будущее`, false, false],
+      [25, `III`, `Моделирование`, `СФОРМИРОВАТЬ`, `Создание проверяемой вычислительной или формальной конструкции с протоколом ODD и V&V.`, `Выбрать масштаб и тип модели · Провести out-of-sample валидацию и оценку неопределённости`, `ODD Protocol, V&V, Uncertainty Quantification, Digital Twins`, `Воспроизводимая модель с паспортом допущений и границ`, `Подгонка к прошлым данным принимается за раскрытие механизма реальности`, false, false],
+
+      [26, `IV`, `Обратное мышление`, `ИСПЫТАТЬ`, `Реконструкция необходимых предпосылок и блокирующих условий от целевого результата назад.`, `Зафиксировать цель · Построить обратное дерево условий · Проверить цепочку в прямом ходе`, `Backward Chaining, Precondition Analysis, Backcasting`, `Дерево необходимых условий и карта препятствий`, `Необходимые условия ошибочно выдаются за достаточные`, false, false],
+      [27, `IV`, `Фальсификационная проверка`, `ИСПЫТАТЬ`, `Поиск наблюдений, способных опровергнуть гипотезу по заранее заданным критериям.`, `Вывести различающие предсказания · Зафиксировать критерии опровержения до теста (preregistration)`, `Severe Testing, Preregistration, Holdout Testing, Counterexamples`, `Набор проверяемых следствий и статус фальсификации`, `Никакое возможное наблюдение не способно изменить статус гипотезы`, false, false],
+      [28, `IV`, `Red Team / Adversarial Thinking`, `ИСПЫТАТЬ`, `Независимый поиск уязвимостей, обходов и сценариев отказа с позиции состязательного критика.`, `Определить модель противника · Провести контролируемые атаки · Проверить воспроизводимость`, `MITRE ATT&CK, STRIDE, Attack Trees, Chaos Engineering`, `Реестр воспроизводимых уязвимостей и контрмер`, `Отсутствие находок Red Team трактуется как доказанная безопасность`, false, false],
+      [29, `IV`, `Анализ отказов`, `ИСПЫТАТЬ`, `Исследование переходов в недопустимый режим и латентных системных причин отказа.`, `Анализ снизу вверх (FMEA) и сверху вниз (FTA) · Поиск скрытых условий и барьеров`, `FMEA/FMECA, Fault Tree Analysis, Bow-Tie, STPA, HAZOP`, `Модель причин, распространения последствий и защитных барьеров`, `Анализ останавливается на «человеческой ошибке» последнего исполнителя`, false, false],
+      [30, `IV`, `Контроль неопределённости`, `РАЗЛИЧИТЬ`, `Классификация вариативности, недостатка данных, ошибки прибора, неполноты модели и незнания.`, `Разделить известное и оценки · Указать интервалы · Найти неизвестные, меняющие решение`, `Interval Analysis, Monte Carlo, Uncertainty Quantification`, `Карта диапазонов и реестр критических неизвестных`, `Много знаков после запятой маскируют структурное незнание`, false, false],
+      [31, `IV`, `Калибровка уверенности`, `ПЕРЕСМОТРЕТЬ`, `Согласование заявленной вероятности прогноза P(correct | p̂ = p) ≈ p с фактической частотой.`, `Фиксировать прогнозы до исхода · Группировать по корзинам · Проверять разрешающую способность`, `Reliability Diagrams, Brier Score, Log Loss, ECE`, `Кривая калибровки и метрика смещения уверенности`, `Хорошая калибровка при константном прогнозе путается с информативностью`, false, false],
+      [32, `IV`, `Независимая проверка`, `ИСПЫТАТЬ`, `Воспроизведение результата другой стороной, независимым методом и на новых данных.`, `Скрыть ожидаемый ответ · Передать протокол и сырые данные · Исследовать расхождения`, `Blinded Review, Inter-lab Comparison, Independent Replication`, `Отчёт о независимом подтверждении и расхождениях`, `Повтор тем же методом на тех же данных считается независимым`, false, false],
+      [33, `IV`, `Анализ чувствительности`, `ИСПЫТАТЬ`, `Измерение влияния вариаций входных параметров и допущений на итоговое решение.`, `Задать диапазоны · Варьировать параметры совместно (Sobol) · Найти пороги смены решения`, `Sobol Indices, Morris Screening, Global Sensitivity, SALib`, `Ранжирование факторов и ширина устойчивой области`, `Низкая чувствительность к включённым параметрам скрывает пропуск главного фактора`, false, false],
+      [34, `IV`, `Управление ошибками`, `ПЕРЕСМОТРЕТЬ`, `Полный цикл: обнаружение → классификация → локализация → исправление → регрессия → профилактика.`, `Сохранить состояние сбоя · Установить класс ошибки · Проверить отсутствие регрессий`, `CAPA, FRACAS, Error Taxonomy, Poka-Yoke, Static Analysis`, `Реестр ошибок со статусом устранения и барьерами`, `Рост числа записей путается с деградацией, хотя это рост наблюдаемости`, false, false],
+      [35, `IV`, `Учёт отрицательных результатов`, `ЗАПИСАТЬ`, `Сохранение нулевых и опровергнутых результатов с оценкой мощности и границ обнаружения.`, `Различить «эффект не найден» и «эффект отсутствует» · Опубликовать протокол и данные`, `Equivalence Testing, Registered Reports, Bayesian Null`, `Документированный отрицательный результат с пределами обнаружения`, `Отсутствие статистической значимости выдаётся за доказательство отсутствия эффекта`, false, false],
+
+      [36, `V`, `Активное извлечение знаний`, `ЗАПИСАТЬ`, `Укрепление доступности знания через самостоятельное воспроизведение без подсказки.`, `Убрать источник · Восстановить структуру по памяти · Сверить пропуски · Решить новую задачу`, `Retrieval Practice, Elaborative Interrogation, Self-Explanation`, `Восстановленная карта знаний с выявленными пробелами`, `Дословное воспроизведение текста принимается за понимание связей`, true, false],
+      [37, `V`, `Распределённое обучение`, `ЗАПИСАТЬ`, `Организация практики интервалами во времени с отсроченной проверкой сохранения.`, `Разбить освоение на эпизоды · Начинать с извлечения · Адаптировать интервал по контролю`, `Spaced Practice, Successive Relearning, Interleaved Practice`, `График повторений с подтверждённым отсроченным сохранением`, `Иллюзия освоения при концентрированной зубрёжке без отсрочки`, true, false],
+      [38, `V`, `Перенос знаний между дисциплинами`, `СФОРМИРОВАТЬ`, `Распознавание общих структурных отношений и ограничений между разными областями задач.`, `Отделить структуру от деталей · Составить карту соответствий · Проверить границы переноса`, `Analogical Transfer, Structural Mapping, Contrasting Cases`, `Подтверждённая область переноса и перечень ограничений`, `Отрицательный перенос из-за поверхностного сходства терминов`, true, false],
+      [39, `V`, `Обучение на ошибках`, `ПЕРЕСМОТРЕТЬ`, `Преобразование расхождения e_t = y_obs − y_exp в корректировку модели и процедур.`, `Измерить расхождение · Локализовать этап · Проверить альтернативные объяснения · Закрепить тест`, `Error-Based Learning, Deliberate Practice, Post-mortem`, `Обновлённая стратегия со снижением данного класса ошибок`, `Фиксация неудачи без обратной связи закрепляет ошибочный навык`, true, false],
+      [40, `V`, `Экспертное освоение`, `ИСПЫТАТЬ`, `Целенаправленная отработка дефицитных компонентов компетентности с информативной обратной связью.`, `Декомпозиция навыка · Упражнения на слабые звенья · Проверка на целостной новой задаче`, `Deliberate Practice, Cognitive Task Analysis, Simulation Training`, `Подтверждённый профиль выполнения заданной сложности`, `Стаж и часы практики подменяют фактическое качество выполнения`, true, false],
+      [41, `V`, `Метакогнитивное управление`, `ПЕРЕСМОТРЕТЬ`, `Мониторинг собственного процесса познания и переключение стратегии при неэффективности.`, `Оценить исходные знания · Отслеживать калибровку понимания · Своевременно менять метод`, `Self-Regulated Learning, Confidence Judgments, Planning-Monitoring`, `Управляемая стратегия с обратной связью о её эффективности`, `Субъективное чувство лёгкости принимается за надёжность понимания`, true, false],
+      [42, `V`, `Рефлексивная реконструкция`, `ЗАПИСАТЬ`, `Восстановление последовательности состояний, решений и доступной тогда информации.`, `Опираться на первичные записи момента действия · Отделить ретроспективные искажения`, `After-Action Review, Process Tracing, Learning History`, `Хронология точек выбора и оснований без hindsight bias`, `Ретроспективная иллюзия предсказуемости искажает оценку решений`, true, false],
+
+      [43, `VI`, `Теория принятия решений`, `СФОРМИРОВАТЬ`, `Выбор действия в пространстве альтернатив, состояний мира, полезности и ограничений.`, `Сформировать альтернативы · Оценить последствия · Проверить устойчивость к смене весов`, `Decision Trees, Expected Utility, MCDA, Minimax Regret`, `Обоснованный выбор с условиями пересмотра`, `Оптимальное решение для неверно заданной целевой функции приносит вред`, true, false],
+      [44, `VI`, `Ценность информации (VoI)`, `РАЗЛИЧИТЬ`, `Оценка EVPI / EVSI: способны ли новые данные изменить решение и оправдать затраты.`, `Определить критические неизвестные · Оценить вероятность смены выбора vs стоимость и задержку`, `EVPI, EVSI, Preposterior Analysis, Bayesian Decision Theory`, `Обоснование целесообразности и бюджета доисследования`, `Бесконечный сбор данных, не способных изменить итоговое решение`, true, false],
+      [45, `VI`, `Обратимость решений`, `РАЗЛИЧИТЬ`, `Учёт влияния текущего шага на будущее пространство доступных действий A_{t+1}.`, `Отделить обратимые этапы от необратимых · Тестировать откат · Внедрять поэтапно`, `Real Options, Staged Rollout, Rollback Planning, Adaptive Pathways`, `План внедрения со стоимостью отмены и резервными путями`, `Непроверенный план отката создаёт иллюзию обратимости`, true, false],
+      [46, `VI`, `Pre-mortem (анализ провала)`, `ИСПЫТАТЬ`, `Ретроспективная реконструкция причин гипотетического провала до запуска проекта.`, `Принять провал как свершившийся · Независимо описать механизмы отказа · Внедрить барьеры`, `Prospective Hindsight, Failure Scenario Analysis, FMEA`, `Перечень сценариев отказа с ранними индикаторами`, `Абстрактный список угроз вместо конкретных причинных цепочек`, true, false],
+      [47, `VI`, `Пороговые условия действия`, `ПЕРЕСМОТРЕТЬ`, `Явные исполнимые правила START / CONTINUE / STOP по состоянию и скорости тренда.`, `Задать допустимые диапазоны и запрещающие триггеры · Протестировать граничные случаи`, `Stopping Rules, Sequential Analysis, SPC Control Limits`, `Исполнимые критерии запуска, продолжения и остановки`, `Порог статического значения маскирует опасную скорость деградации`, true, false],
+      [48, `VI`, `Ограниченная рациональность`, `СФОРМИРОВАТЬ`, `Поиск достаточного решения при жёстких лимитах времени, данных и вычислений.`, `Задать минимально приемлемые требования и лимит поиска · Проверить пропуск критических угроз`, `Satisficing, Fast-and-Frugal Trees, Recognition-Primed Decision`, `Приемлемое решение в рамках доступных ресурсов`, `Преждевременный стоп при высоких последствиях ошибки`, true, false],
+      [49, `VI`, `Экспериментальное проектирование`, `ИСПЫТАТЬ`, `Построение схемы эксперимента для различения факторов с контролируемой мощностью.`, `Рандомизация и блокирование · Расчёт выборки · Предварительный план анализа`, `Design of Experiments (DOE), RCT, Factorial, Latin Square`, `Дизайн эксперимента с известной мощностью и границами`, `Высокая внутренняя валидность переносится на внешнюю среду без проверки`, true, false],
+      [50, `VI`, `Прототипирование`, `СФОРМИРОВАТЬ`, `Минимальная материализация гипотезы для проверки самого рискованного предположения.`, `Выделить главный риск · Задать критерии провала · Провести испытания стенда`, `Proof of Concept, Hardware-in-the-Loop, Iterative Design`, `Проверенный макет с перечнем обнаруженных ограничений`, `Демонстрация в тепличном сценарии принимается за готовность системы`, true, false],
+
+      [51, `VII`, `Чек-листы критических операций`, `ЗАПИСАТЬ`, `Вынесение критических контрольных проверок из памяти во внешний механизм.`, `Выделить непропускаемые шаги · Формулировать как проверяемое действие · Встроить в ход работ`, `Aviation Checklists, WHO Surgical Safety, Read-Do / Do-Confirm`, `Воспроизводимая процедура с подтверждением критических шагов`, `Формальное проставление галочек без реального выполнения проверки`, true, false],
+      [52, `VII`, `Стандартизация процедур`, `ЗАПИСАТЬ`, `Согласованная версионируемая процедура с механизмом пересмотра при смене условий.`, `Описать входы, роли и критерии завершения · Зафиксировать версию и порядок ревизии`, `SOP, ISO Management Systems, Configuration Management`, `Версионируемый стандарт с границами применимости`, `Слепое соблюдение устаревшего стандарта порождает системный сбой`, true, false],
+      [53, `VII`, `Управление угрозами и ошибками (TEM)`, `ПЕРЕСМОТРЕТЬ`, `Разделение внешней угрозы, ошибки и нежелательного состояния для перехвата до последствий.`, `Брифинг угроз · Мониторинг отклонений · Перехват ошибки · Восстановление запаса безопасности`, `EASA TEM, Crew Resource Management, Operational Risk`, `Контур: угроза → ошибка → состояние → восстановление`, `Отсутствие инцидентов принимается за отсутствие угроз`, true, false],
+      [54, `VII`, `Отказоустойчивость (Fault Tolerance)`, `СФОРМИРОВАТЬ`, `Сохранение функции при отказе элемента через изоляцию, резервирование и деградацию.`, `Устранить единые точки отказа · Изолировать общие причины отказа · Тестировать fault injection`, `Redundancy, Failover, Graceful Degradation, Fault Injection`, `Система с контролируемым режимом деградации`, `Резервные узлы отказывают одновременно из-за общей скрытой зависимости`, true, false],
+      [55, `VII`, `Эшелонированная защита (Defense in Depth)`, `СФОРМИРОВАТЬ`, `Независимые и разнородные уровни предотвращения, обнаружения, сдерживания и восстановления.`, `Разнести меры по слоям · Проверить разнообразие механизмов · Тестировать обход слоёв`, `Layered Security, Zero Trust, Safety Barriers, Least Privilege`, `Карта независимых эшелонов защиты и остаточных рисков`, `Пять одинаковых барьеров с одной уязвимостью дают иллюзию пяти уровней`, true, false],
+      [56, `VII`, `Site Reliability Engineering (SRE)`, `ИСПЫТАТЬ`, `Управление надёжностью через SLI, целевые SLO и бюджет ошибок EB = 1 − SLO.`, `Задать пользовательские SLI/SLO · Расходовать Error Budget на релизы · Снижать toil`, `SLI/SLO/SLA, Error Budgets, Observability, Canary Releases`, `Эксплуатационная модель баланса скорости и устойчивости`, `Локальные метрики узла зелёные, пока пользовательская функция сломана`, true, false],
+      [57, `VII`, `Обучение на инцидентах`, `ПЕРЕСМОТРЕТЬ`, `Безобвинительный разбор происшествий для устранения системных причин и проверки мер.`, `Сохранить телеметрию · Восстановить таймлайн · Устранить факторы · Проверить на других системах`, `Blameless Postmortem, RCA, STPA, FRAM`, `Реконструкция инцидента и проверяемые корректирующие меры`, `Поиск виновного вместо изменения условий, провоцирующих сбой`, true, false],
+      [58, `VII`, `Непрерывная проверка`, `ИСПЫТАТЬ`, `Повторное подтверждение свойств после каждого изменения кода, данных или конфигурации.`, `Привязать тесты к версиям · Автоматизировать регрессию · Блокировать выпуск при нарушении`, `CI/CD, Property-Based Testing, Contract Testing, Runtime Verification`, `Непрерывная цепь свидетельств по каждой версии`, `Зелёный конвейер с тестами, не проверяющими критические свойства`, true, false],
+      [59, `VII`, `Верификация и валидация (V&V)`, `ИСПЫТАТЬ`, `Чёткое разделение: «верно ли реализовано по ТЗ» (V) и «решает ли задачу в реальной среде» (V).`, `Проверить соответствие спецификации · Испытать в целевой среде эксплуатации`, `NASA V&V, Acceptance Testing, Requirements Matrix`, `Два независимых вердикта: соответствие ТЗ и пригодность`, `Успешная верификация принимается за доказанную пригодность системы`, true, false],
+      [60, `VII`, `Трассируемость`, `ЗАПИСАТЬ`, `Двунаправленная связь от потребности и требования до реализации, теста и доказательства.`, `Уникальные ID · Матрица связей в обе стороны · Анализ влияния изменений`, `Bidirectional Traceability Matrix, Data Lineage, Git, PROV-O`, `Граф происхождения и реализации без оборванных узлов`, `Трассировка к ошибочному требованию не делает решение правильным`, true, false],
+
+      [61, `VIII`, `Распределённое познание`, `СФОРМИРОВАТЬ`, `Познание как координация людей, приборов, внешних записей и моделей.`, `Распределить роли и хранилища памяти · Проверить потерю функций при уходе участника`, `Distributed Cognition, Cognitive Ethnography, Socio-Technical Analysis`, `Карта распределения познавательных функций и носителей`, `Данные доступны всем, но целостной модели нет ни у кого`, true, false],
+      [62, `VIII`, `Междисциплинарная кооперация`, `СФОРМИРОВАТЬ`, `Объединение компетенций через явные интерфейсы без насильственной унификации терминов.`, `Согласовать общую задачу и граничные объекты · Сохранить дисциплинарные критерии`, `Team Science, Boundary Objects, Interface Management`, `Интегрированная конструкция с прослеживаемым вкладом областей`, `Потеря точности при смешении несовместимых понятий`, true, false],
+      [63, `VIII`, `Аргументированное несогласие`, `РАЗЛИЧИТЬ`, `Отделение утверждений и оснований от личностей для поиска различающих проверок.`, `Локализовать спор (факты/логика/метод) · Спроектировать совместный различающий тест`, `Adversarial Collaboration, Argument Mapping, Dialectical Inquiry`, `Карта согласий, разногласий и решающих экспериментов`, `Конкурирующие позиции сводятся к личному конфликту или конформизму`, true, false],
+      [64, `VIII`, `Принцип сильной реконструкции`, `РАЗЛИЧИТЬ`, `Построение максимально точной и сильной версии аргумента оппонента до начала критики.`, `Восстановить посылки и скрытые условия · Получить подтверждение автора · Затем критиковать`, `Principle of Charity, Steelmanning, Argument Reconstruction`, `Подтверждённая реконструкция позиции без соломенного чучела`, `Приписывание оппоненту выдуманной идеальной позиции вместо его тезиса`, true, false],
+      [65, `VIII`, `Независимость свидетельств`, `ИСПЫТАТЬ`, `Проверка генеалогии источников, чтобы не умножать вероятность на зависимые копии.`, `Отследить первоисточник · Выявить общие данные и методики · Пересчитать вес подтверждения`, `Source Genealogy, Citation Network Analysis, Triangulation`, `Граф независимости свидетельств с отсеянными дублями`, `Пять пересказов одного первоисточника считаются пятью доказательствами`, true, false],
+      [66, `VIII`, `Разделение полномочий`, `РАЗЛИЧИТЬ`, `Исключение ситуации, когда автор модели является её единственным судьёй.`, `Разделить разработку, аудит и право утверждения · Ввести процедуру возражения`, `Separation of Duties, Independent Audit, Dual Control`, `Структура ролей с независимым контуром проверки`, `Формальное разделение при фактическом административном подчинении`, true, false],
+      [67, `VIII`, `Интеллектуальное разнообразие`, `СФОРМИРОВАТЬ`, `Сохранение альтернативных моделей и подходов с сопоставимыми стендами проверки.`, `Не сливать несовместимые модели до проверки · Тестировать ансамбли на общих задачах`, `Ensemble Modeling, Model Pluralism, Independent Tracks`, `Библиотека сопоставимых альтернативных моделей`, `Уравнивание опровергнутых догм с рабочими альтернативами`, true, false],
+      [68, `VIII`, `Коллективная память`, `ЗАПИСАТЬ`, `Внешнее сохранение истории решений, ошибок, контекста и отрицательных результатов.`, `Фиксировать версии, основания и неудачные ветви · Проверять восстанавливаемость контекста`, `Organizational Memory, Event Sourcing, Research Data Management`, `Долговременный архив с контекстом и поиском`, `Неструктурированная свалка файлов без контекста и связей`, true, false],
+      [69, `VIII`, `Общественная проверяемость`, `ИСПЫТАТЬ`, `Обеспечение возможности внешнего аудита методов и оснований в рамках ограничений доступа.`, `Открыть протоколы, версии данных и среды · Разделить публичность и аудит`, `Open Science, Reproducible Research, Registered Reports`, `Пакет воспроизводимости для независимого аудита`, `Формальная публикация текста без данных, кода и условий`, true, false],
+      [70, `VIII`, `Интеллектуальная ответственность`, `РАЗЛИЧИТЬ`, `Разделение авторства вывода, права решения и ответственности за последствия.`, `Связать утверждение, основание, полномочие и мониторинг последствий`, `RACI, Governance Protocols, Risk Ownership`, `Матрица ответственности и слежения за последствиями`, `Растворение ответственности в коллективной системе или поиск стрелочника`, true, false],
+
+      [71, `IX`, `Дивергентное мышление`, `СФОРМИРОВАТЬ`, `Временное отделение генерации принципиально различных классов решений от их отбора.`, `Отложить необязательные допущения · Варьировать постановку · Группировать по механизмам`, `SCAMPER, Brainwriting 6-3-5, Lateral Thinking`, `Пространство альтернативных классов механизмов`, `Десять переформулировок одной идеи выдаются за разнообразие`, false, false],
+      [72, `IX`, `Конвергентный синтез`, `СФОРМИРОВАТЬ`, `Отбор, устранение противоречий и сборка работоспособной конструкции из альтернатив.`, `Сверить критерии и совместимость · Объединить сильные стороны · Повторно открыть поиск при сбое`, `Morphological Synthesis, Concept Selection, Design Review`, `Работоспособная конструкция, прошедшая проверку совместимости`, `Преждевременный консенсус уничтожает сильные нестандартные гипотезы`, false, false],
+      [73, `IX`, `Комбинаторное мышление`, `СФОРМИРОВАТЬ`, `Поиск новых функциональных структур через перестройку связей и сочетаний элементов.`, `Разделить элементы и отношения · Отсечь несовместимое · Проверить новизну функции`, `Combinatorial Design, Graph Composition, Design Space Exploration`, `Множество допустимых конфигураций с новыми свойствами`, `Комбинаторный взрыв без структурных ограничений поиска`, false, false],
+      [74, `IX`, `Морфологический анализ`, `СФОРМИРОВАТЬ`, `Разложение системы на независимые параметры и фильтрация матрицы совместимости.`, `Задать параметры и значения · Построить матрицу попарной согласованности · Исследовать поле`, `General Morphological Analysis (GMA), Cross-Consistency`, `Отфильтрованное морфологическое пространство решений`, `Зависимые параметры выдаются за независимые оси матрицы`, false, false],
+      [75, `IX`, `Аналогическое моделирование`, `СФОРМИРОВАТЬ`, `Перенос структурных отношений из исходной области с проверкой границ несовпадения.`, `Составить таблицу соответствий · Выделить непереносимые свойства · Проверить следствия независимо`, `Structure Mapping, Case-Based Reasoning, Design by Analogy`, `Модель переноса с картой совпадений и контрпримеров`, `Поверхностная метафора используется вместо доказательства`, false, false],
+      [76, `IX`, `Поиск скрытых переменных`, `РАЗЛИЧИТЬ`, `Выявление неучтённых факторов, определяющих наблюдаемые аномалии и смешение.`, `Анализировать остатки модели · Искать стратификацию и латентные факторы`, `Latent Variable Modeling, Factor Analysis, Residual Diagnostics`, `Гипотезы о скрытых факторах с проверкой идентифицируемости`, `Выдумывание ненаблюдаемых сущностей вместо исправления структуры`, false, false],
+      [77, `IX`, `Поиск недостающих отношений`, `РАЗЛИЧИТЬ`, `Проверка, не вызвано ли противоречие пропущенным взаимодействием между известными узлами.`, `Сопоставить узлы и учтённые рёбра · Проверить посредников, обратные связи и порядок во времени`, `Causal Discovery, Mediation/Moderation, Hypergraph Modeling`, `Расширенный граф связей с улучшенным прогнозом`, `Добавление лишних рёбер ведёт к переобучению модели`, false, false],
+      [78, `IX`, `Генерация новых гипотез`, `СФОРМИРОВАТЬ`, `Создание объяснений, порождающих новые различающие и проверяемые следствия.`, `Описать механизм гипотезы · Вывести следствия вне исходной выборки · Задать тест опровержения`, `Abductive Inference, Mechanistic Reasoning, Anomaly-Driven Discovery`, `Набор конкурирующих гипотез с различающими тестами`, `Постфактум-подгонка объяснения без новых предсказаний`, false, false],
+      [79, `IX`, `Изобретательское мышление`, `СФОРМИРОВАТЬ`, `Создание и физико-техническая проверка новых механизмов, разрешающих противоречия.`, `Зафиксировать противоречие и ресурсы · Изменить принцип действия · Испытать прототип`, `TRIZ, Axiomatic Design, C-K Theory, Generative Design`, `Новый реализуемый механизм с границами работоспособности`, `Идея без проверки физической и инженерной реализуемости`, false, false],
+      [80, `IX`, `Исследование неизвестного`, `РАЗЛИЧИТЬ`, `Структурирование границ знания и превращение аномалий и пробелов в исследовательские задачи.`, `Разделить проверенное, необъяснённое и пробелы · Проверить, не вызван ли пробел методом`, `Horizon Scanning, Anomaly Detection, Open-World Reasoning`, `Карта известного и неизвестного с планами обнаружения`, `Карта неизвестного воспринимается как полный перечень возможного`, false, false],
+
+      [81, `X`, `Достаточность контекста`, `ЗАПИСАТЬ`, `Контроль сохранения условий, определений и истории, без которых утверждение теряет смысл.`, `Привязать ограничения и область истинности · Проверить понимание независимым читателем`, `Context Analysis, Boundary Specification, Provenance`, `Утверждение в комплекте с условиями корректной интерпретации`, `Утверждение вырывается из условий применимости и искажается`, false, false],
+      [82, `X`, `Контроль потери информации`, `ИСПЫТАТЬ`, `Оценка того, меняет ли упрощение или сжатие модели итоговый вывод Y.`, `Сравнить выводы исходной и упрощённой моделей · Проверить крайние случаи`, `Sufficient Statistics, Rate-Distortion, PCA, Residual Analysis`, `Модель с перечнем потерь и границей допустимого упрощения`, `Минимизация объёма данных удаляет критичную редкую связь`, false, false],
+      [83, `X`, `Согласование масштабов`, `РАЗЛИЧИТЬ`, `Проверка механизма перехода закономерностей между микро- и макроуровнями.`, `Сравнить модели разных уровней · Проверить агрегирование и эмерджентные сдвиги`, `Multiscale Modeling, Homogenization, Ecological Inference`, `Согласованная система уровней с правилами перехода`, `Экологическая ошибка: перенос средних свойств группы на индивида`, false, false],
+      [84, `X`, `Межмодельная проверка`, `ИСПЫТАТЬ`, `Сопоставление нескольких независимых моделей одного явления по предпосылкам и прогнозам.`, `Выявить общие данные и расхождения · Испытать на единых внешних данных`, `Model Comparison, Ensemble Verification, Triangulation`, `Карта согласия и областей применимости конкурирующих моделей`, `Согласие моделей на одних исходных допущениях выдаётся за истину`, false, false],
+      [85, `X`, `Проверка границ применимости`, `ИСПЫТАТЬ`, `Установление пределов, за которыми предположения метода нарушаются и требуется статус UNKNOWN.`, `Испытать граничные условия · Зафиксировать область экстраполяции как UNKNOWN`, `Boundary Testing, Out-of-Distribution Validation`, `Паспорт границ применимости и условий переключения метода`, `Экстраполяция успеха за пределы проверенной области`, false, false],
+      [86, `X`, `Сохранение происхождения`, `ЗАПИСАТЬ`, `Непрерывная цепь от источника и наблюдения к преобразованиям и итоговому выводу.`, `Устойчивые ID · Неизменяемая история версий · Воспроизведение цепочки с нуля`, `PROV-O, Event Sourcing, SHA-256 Lineage, Git`, `Полный граф происхождения всех преобразований`, `Происхождение путается с истинностью: можно точно отследить ложный источник`, false, false],
+      [87, `X`, `Самокоррекция`, `ПЕРЕСМОТРЕТЬ`, `Способность механизма F обновлять не только ответ, но и собственные правила по внешней проверке.`, `Локализовать ошибку (данные/модель/метод) · Внести правку · Проверить отсутствие регрессий`, `Feedback Control, TDD, Model Revision, Postmortem Improvement`, `Обновлённая версия процесса с подтверждённым улучшением`, `Замкнутая самопроверка по внутренним критериям усиливает ошибку`, false, false],
+      [88, `X`, `Адаптивность метода`, `ПЕРЕСМОТРЕТЬ`, `Выбор способа рассуждения и проверки по структуре задачи, цене ошибки и доступным данным.`, `Классифицировать задачу · Сопоставить риск и данные · Переключить метод по критериям`, `Meta-Reasoning, Mixed-Methods, Adaptive Control`, `Обоснованный выбор метода с историей переключений`, `Произвольная смена методов разрушает сопоставимость результатов`, false, true],
+      [89, `X`, `Интеллектуальная экономия`, `РАЗЛИЧИТЬ`, `Отказ от уточнений, не меняющих решение, без экономии на критических проверках достоверности.`, `Оценить ценность информации · Выделить проверки безопасности · Задать стоп-критерий`, `Value of Information, Optimal Stopping, Sensitivity Analysis`, `План распределения исследовательских ресурсов`, `Экономия на дорогой проверке при катастрофической цене ошибки`, false, false],
+      [90, `X`, `Достаточное замыкание исследования`, `ПЕРЕСМОТРЕТЬ`, `Обоснованный стоп-критерий при проверенных утверждениях, альтернативах и известном остатке неизвестного.`, `Проверить критические утверждения, альтернативы, границы и остаточный риск`, `Assurance Cases, Saturation Analysis, Stopping Rules`, `Завершённое решение с открытым списком ограничений и условий пересмотра`, `Замыкание по исчерпанию слов или времени при открытых критических пробелах`, false, false]
+    ];
+
+    const NODES = RAW_NODES.map(r => {
+      const overlaps = [];
+      for (const pair of OVERLAP_PAIRS) {
+        if (pair[0] === r[0]) overlaps.push({ id: pair[1], reason: pair[2] });
+        if (pair[1] === r[0]) overlaps.push({ id: pair[0], reason: pair[2] });
+      }
+      return {
+        id: r[0],
+        sec: r[1],
+        title: r[2],
+        op: r[3],
+        mechanism: r[4],
+        operations: r[5],
+        methods: r[6],
+        output: r[7],
+        failure: r[8],
+        gapFailureInV01: r[9],
+        lexicalGap: r[10],
+        overlaps: overlaps
+      };
+    });
+
+    /* ==========================================================================
+       2. COGNITIVE ENGINE DATA & PRESETS (device.js v0.2 vs v0.2.1)
+       ========================================================================== */
+    const ENGINE_EPS = 0.05;
+    const ENGINE_TESTS = [
+      { id: `T1`, name: `T1: Маркер процесса α`, cost: 1, preds: { A: `да`, B: `нет`, C: `да` } },
+      { id: `T2`, name: `T2: Граничный зонд β`, cost: 1.5, preds: { A: `нет`, B: `да`, C: `нет` } },
+      { id: `T3`, name: `T3: Контроль инварианта γ`, cost: 2, preds: { A: `да`, B: `да`, C: `нет` } },
+      { id: `T4`, name: `T4: Аномальный датчик δ (прогноз не задан)`, cost: 1, preds: { A: `да`, B: `неизвестно`, C: `нет` } }
+    ];
+
+    const SCALAR_PROFILES = {
+      critical: {
+        label: `Критическая система (NASA / EASA V&V)`,
+        values: [95, 92, 90, 95, 94, 75, 45, 70, 98, 90, 96, 85],
+        conflict: `<strong>Компромисс профиля:</strong> высокая достоверность (95%), прослеживаемость (98%) и эшелонированная устойчивость (95%) снижают оперативную эффективность/скорость (45%). В критических системах экономить на проверках недопустимо (#89).`
+      },
+      research: {
+        label: `Поисковое исследование (PRISMA / GRADE)`,
+        values: [92, 82, 88, 78, 90, 94, 65, 84, 94, 72, 92, 96],
+        conflict: `<strong>Компромисс профиля:</strong> фокус на информативности (96%), объяснительной силе (94%) и воспроизводимости (90%). Полнота рассмотрения альтернатив увеличивает стоимость цикла и требует баланса по VoI (#44).`
+      },
+      prototype: {
+        label: `Быстрый прототип / SRE-инцидент`,
+        values: [72, 68, 55, 74, 76, 66, 95, 92, 82, 94, 80, 78],
+        conflict: `<strong>Компромисс профиля:</strong> максимальная эффективность затрат (95%), адаптивность (92%) и обратимость шагов отката (94%) достигаются за счёт сознательного сужения полноты (55%) в рамках ограниченной рациональности (#48).`
+      }
+    };
+
+    const SCALAR_LABELS = [
+      `Достоверность`, `Точность`, `Полнота`, `Устойчивость`,
+      `Воспроизводимость`, `Объяснительная сила`, `Эффективность`, `Адаптивность`,
+      `Прослеживаемость`, `Обратимость`, `Проверяемость`, `Информативность`
+    ];
+
+    /* ==========================================================================
+       3. PROVENANCE PIPELINE & INITIAL LEDGER (NEMOY SVIDETEL)
+       ========================================================================== */
+    const PIPELINE_STAGES = [
+      { id: `SOURCE`, code: `SRC-01`, title: `SOURCE`, sub: `Локальный / HTTP / Git`, schema: `{ "id": "SRC-01", "kind": "git_repo", "uri": "dm/engine/device.js", "owner_pid1": "researcher" }` },
+      { id: `SNAPSHOT`, code: `SNP-a94f`, title: `SNAPSHOT`, sub: `SHA-256 в хранилище`, schema: `{ "id": "SNP-a94f", "source_id": "SRC-01", "sha256": "a94f8c...e12b", "captured_at": "2026-11-29T10:12:00Z" }` },
+      { id: `EVIDENCE`, code: `EVD-11`, title: `EVIDENCE`, sub: `Немой свидетель`, schema: `{ "id": "EVD-11", "snapshot_sha": "a94f8c...e12b", "predicate": "contains", "target": "EPS = 0.05", "status": "CONFIRMED" }` },
+      { id: `CLAIM`, code: `CLM-03`, title: `CLAIM`, sub: `Атомарное утверждение`, schema: `{ "id": "CLM-03", "text": "В device.js фиксирован EPS=0.05", "evidence_ids": ["EVD-11"], "independent_count": 1 }` },
+      { id: `HYPOTHESIS`, code: `HYP-B@v1`, title: `HYPOTHESIS`, sub: `Версия модели H@v`, schema: `{ "id": "HYP-B", "version": 1, "immutable_hash": "7c19d0", "statement": "Модель B с независимым шумом" }` },
+      { id: `TEST`, code: `TST-02`, title: `TEST`, sub: `Условия и стоимость`, schema: `{ "id": "TST-02", "eig_bits": 0.68, "cost": 1.5, "bound_hypothesis_version": "HYP-B@v1" }` },
+      { id: `OBSERVATION`, code: `OBS-04`, title: `OBSERVATION`, sub: `Сырой отклик o`, schema: `{ "id": "OBS-04", "test_id": "TST-02", "outcome": "да", "snapshot_sha": "f3021a...99c1", "is_duplicate": false }` },
+      { id: `UPDATE`, code: `UPD-04`, title: `UPDATE`, sub: `Пересмотр P(H|E)`, schema: `{ "id": "UPD-04", "posterior": {"A": 0.04, "B": 0.91, "C": 0.05}, "entropy_bits": 0.51 }` },
+      { id: `NEW STATE`, code: `ST-t4`, title: `NEW STATE`, sub: `St+1 + пробелы`, schema: `{ "id": "ST-t4", "closure_sufficient": false, "open_gaps": ["sens"], "next_operator": "ИСПЫТАТЬ" }` }
+    ];
+
+    const INITIAL_LEDGER = [
+      { idx: 1, type: `SNAPSHOT`, author: `system/capture`, text: `Снимок корпуса: matrix.json (90 узлов) + device.js (EPS = 0.05)`, prev: `00000000`, h: `a94f8c12`, predicate: `snapshot`, status: `CONFIRMED` },
+      { idx: 2, type: `CLAIM`, author: `Аудитор`, text: `matrix.json содержит ровно 90 направлений с полем Механизм`, prev: `a94f8c12`, h: `b12e4409`, predicate: `contains`, status: `CONFIRMED` },
+      { idx: 3, type: `CLAIM`, author: `Аудитор`, text: `device.js содержит EPS = 0.05 для матрицы правдоподобия`, prev: `b12e4409`, h: `c7710a3b`, predicate: `contains`, status: `CONFIRMED` },
+      { idx: 4, type: `CLAIM`, author: `Аудитор`, text: `template.html размещает s5 перед s0..s4 (ошибка вкладок)`, prev: `c7710a3b`, h: `d803f914`, predicate: `contains`, status: `CONFIRMED` },
+      { idx: 5, type: `CLAIM`, author: `Разработчик`, text: `Пять операторов доказанно минимальный универсальный базис`, prev: `d803f914`, h: `e2194c88`, predicate: `lacks`, status: `REFUTED` },
+      { idx: 6, type: `CLAIM`, author: `Разработчик`, text: `300 симуляций гарантируют устойчивость к зависимым копиям`, prev: `e2194c88`, h: `f5501b72`, predicate: `lacks`, status: `REFUTED` },
+      { idx: 7, type: `CLAIM`, author: `Наблюдатель`, text: `Немой свидетель работает как автономный круглосуточный демон`, prev: `f5501b72`, h: `189a3d05`, predicate: `lacks`, status: `REFUTED` },
+      { idx: 8, type: `CLAIM`, author: `Исследователь`, text: `Внешние клинические данные NOAA 2026 (без локального снимка)`, prev: `189a3d05`, h: `24c87e61`, predicate: `no_snapshot`, status: `NO_WITNESS` },
+      { idx: 9, type: `CLAIM`, author: `Аудитор`, text: `Отчёт по авторам сформирован для контура v0.2`, prev: `24c87e61`, h: `39d42a10`, predicate: `lines`, status: `REPORTED` },
+      { idx: 10, type: `CLAIM`, author: `Черновик`, text: `TODO: добавить связь матрицы и device.js позже`, prev: `39d42a10`, h: `47e90c33`, predicate: `placeholder`, status: `REJECTED_PLACEHOLDER` },
+      { idx: 11, type: `CLAIM`, author: `Аудитор`, text: `build.py не запускает derive_basis.py автоматически`, prev: `47e90c33`, h: `5b128f94`, predicate: `contains`, status: `CONFIRMED` }
+    ];
+
+    /* ==========================================================================
+       4. APPLICATION STATE (WITH PERSISTENCE VIA notebookAppApi)
+       ========================================================================== */
+    let appState = {
+      selectedNodeId: 16,
+      activePipelineStage: `SNAPSHOT`,
+      engineMode: `v021`,
+      enginePreset: `clean`,
+      hypVersion: 1,
+      hypAText: `A: Линейная деградация процесса`,
+      priors: { A: 1 / 3, B: 1 / 3, C: 1 / 3 },
+      trajectory: [{ step: 0, A: 1 / 3, B: 1 / 3, C: 1 / 3, entropy: 1.585 }],
+      doneLog: [],
+      seenSnapshots: [],
+      ledger: JSON.parse(JSON.stringify(INITIAL_LEDGER)),
+      tamperedIdx: null,
+      scalarProfile: `critical`,
+      closure: { source: true, sens: false, falsify: true, independent: false, confidence: 0.95 },
+      sre: { slo: `99.9`, consumed: 18.0 }
+    };
+
+    let chartAudit = null;
+    let chartTrajectory = null;
+    let chartRadar = null;
+
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function computeEntropy(p) {
+      let h = 0;
+      for (const k of [`A`, `B`, `C`]) {
+        if (p[k] > 1e-12) h -= p[k] * Math.log2(p[k]);
+      }
+      return h;
+    }
+
+    function pseudoHash(str) {
+      let h1 = 0xdeadbeef ^ str.length;
+      let h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      return (h1 >>> 0).toString(16).padStart(8, `0`);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* ignore transient save error */
+        }
+      }
+    }
+
+    /* ==========================================================================
+       5. NAVIGATION & WORKSPACE CONTROLS (HOISTED FUNCTIONS)
+       ========================================================================== */
+    function jumpToSection(targetId, btnEl) {
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      const allBtns = document.querySelectorAll(`.nav-jump`);
+      allBtns.forEach(b => b.classList.remove(`is-active`));
+      if (btnEl) btnEl.classList.add(`is-active`);
+    }
+
+    function handleResetWorkspace(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Нажмите ещё раз для сброса`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Сбросить сценарий`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить сценарий`;
+      appState = {
+        selectedNodeId: 16,
+        activePipelineStage: `SNAPSHOT`,
+        engineMode: `v021`,
+        enginePreset: `clean`,
+        hypVersion: 1,
+        hypAText: `A: Линейная деградация процесса`,
+        priors: { A: 1 / 3, B: 1 / 3, C: 1 / 3 },
+        trajectory: [{ step: 0, A: 1 / 3, B: 1 / 3, C: 1 / 3, entropy: 1.585 }],
+        doneLog: [],
+        seenSnapshots: [],
+        ledger: JSON.parse(JSON.stringify(INITIAL_LEDGER)),
+        tamperedIdx: null,
+        scalarProfile: `critical`,
+        closure: { source: true, sens: false, falsify: true, independent: false, confidence: 0.95 },
+        sre: { slo: `99.9`, consumed: 18.0 }
+      };
+      syncControlsFromState();
+      renderAll();
+      persistState();
+    }
+
+    function exportWorkspaceJson() {
+      const payload = JSON.stringify({
+        exported_at: new Date().toISOString(),
+        revision: `v0.2.1`,
+        state: appState
+      }, null, 2);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: payload,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `thinking_architecture_v021_state.json`
+        });
+      }
+    }
+
+    /* ==========================================================================
+       6. CONTOUR 1: 90-NODE MATRIX EXPLORER & AUDIT
+       ========================================================================== */
+    function renderMatrixGrid() {
+      const container = document.getElementById(`matrix-grid-container`);
+      if (!container) return;
+
+      const searchEl = document.getElementById(`matrix-search`);
+      const secEl = document.getElementById(`matrix-section-filter`);
+      const opEl = document.getElementById(`matrix-op-filter`);
+      const auditEl = document.getElementById(`matrix-audit-filter`);
+
+      const q = (searchEl ? searchEl.value : ``).trim().toLowerCase();
+      const secFilter = secEl ? secEl.value : `all`;
+      const opFilter = opEl ? opEl.value : `all`;
+      const auditFilter = auditEl ? auditEl.value : `all`;
+
+      let visibleCount = 0;
+      const sectionsOrder = [`I`, `II`, `III`, `IV`, `V`, `VI`, `VII`, `VIII`, `IX`, `X`];
+      let html = `<div class="matrix-sections-wrap">`;
+
+      for (const secKey of sectionsOrder) {
+        if (secFilter !== `all` && secFilter !== secKey) continue;
+        const meta = SECTIONS_META[secKey];
+        const secNodes = NODES.filter(n => n.sec === secKey);
+
+        html += `<div class="matrix-sec-block">
+          <div class="matrix-sec-head">
+            <span class="subhead" style="font-size: 0.9375rem;">${meta.name} <span class="label" style="display:inline; margin-left: var(--space-xs);">(${meta.range})</span></span>
+            <span class="helper-text">${meta.fn}</span>
+          </div>
+          <div class="nodes-grid">`;
+
+        for (const node of secNodes) {
+          let match = true;
+          if (q) {
+            const hay = `${node.id} ${node.title} ${node.mechanism} ${node.methods} ${node.op}`.toLowerCase();
+            if (!hay.includes(q)) match = false;
+          }
+          if (opFilter !== `all` && node.op !== opFilter) match = false;
+          if (auditFilter === `overlap` && node.overlaps.length === 0) match = false;
+          if (auditFilter === `gap_failure` && !node.gapFailureInV01) match = false;
+          if (auditFilter === `lexical_gap` && !node.lexicalGap) match = false;
+
+          if (match) visibleCount++;
+
+          const classes = [`node-btn`];
+          if (node.id === appState.selectedNodeId) classes.push(`is-selected`);
+          if (!match) classes.push(`is-dimmed`);
+          if (node.overlaps.length > 0) classes.push(`has-overlap`);
+          if (node.gapFailureInV01) classes.push(`gap-failure`);
+
+          html += `<button type="button" class="${classes.join(` `)}" onclick="selectMatrixNode(${node.id})" aria-pressed="${node.id === appState.selectedNodeId}">
+            <span class="node-num">#${String(node.id).padStart(2, `0`)}</span>
+            <span class="node-title">${node.title}</span>
+            <span class="node-op">${node.op}</span>
+          </button>`;
+        }
+        html += `</div></div>`;
+      }
+
+      html += `</div>`;
+      container.innerHTML = html;
+
+      const countBadge = document.getElementById(`matrix-match-count`);
+      if (countBadge) countBadge.textContent = `Совпадает: ${visibleCount} из 90`;
+    }
+
+    function applyMatrixFilters() {
+      renderMatrixGrid();
+    }
+
+    function selectMatrixNode(nodeId) {
+      appState.selectedNodeId = nodeId;
+      renderMatrixGrid();
+      renderNodeInspector();
+      persistState();
+    }
+
+    function renderNodeInspector() {
+      const panel = document.getElementById(`node-inspector`);
+      if (!panel) return;
+      const node = NODES.find(n => n.id === appState.selectedNodeId) || NODES[0];
+      const secMeta = SECTIONS_META[node.sec];
+
+      let overlapHtml = `<span class="helper-text">Документированных пересечений в audit.json не отмечено.</span>`;
+      if (node.overlaps.length > 0) {
+        overlapHtml = `<div style="display:flex; flex-wrap:wrap; gap: var(--space-xs); margin-top: var(--space-xs);">` +
+          node.overlaps.map(o => `<button type="button" class="btn btn-secondary btn-sm" onclick="selectMatrixNode(${o.id})">→ Узел #${o.id} (${o.reason})</button>`).join(``) +
+          `</div>`;
+      }
+
+      const v01Badge = node.gapFailureInV01
+        ? `<span class="tag tag-warning">v0.1: поле «Отказ» пусто · восстановлено</span>`
+        : `<span class="tag tag-positive">v0.1: поле «Отказ» заполнено</span>`;
+
+      const lexBadge = node.lexicalGap
+        ? `<span class="tag tag-error">Лексический пропуск аудита v0.1</span>`
+        : ``;
+
+      panel.innerHTML = `
+        <div>
+          <div style="display:flex; flex-wrap:wrap; gap: var(--space-xs); align-items:center; margin-bottom: var(--space-xs);">
+            <span class="tag">Узел #${node.id}</span>
+            <span class="tag tag-neutral">${node.op}</span>
+            ${v01Badge}
+            ${lexBadge}
+          </div>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">${node.title}</h3>
+          <span class="helper-text">${secMeta.name}</span>
+        </div>
+
+        <div class="inspector-meta-list">
+          <div class="inspector-meta-item">
+            <span class="label">Механизм (за счёт чего работает)</span>
+            <p style="margin: 2px 0 0 0; font-size: 0.875rem;">${node.mechanism}</p>
+          </div>
+          <div class="inspector-meta-item">
+            <span class="label">Операции (что выполняется)</span>
+            <p style="margin: 2px 0 0 0; font-size: 0.8125rem;">${node.operations}</p>
+          </div>
+          <div class="inspector-meta-item">
+            <span class="label">Методы и инструменты (PID0)</span>
+            <p style="margin: 2px 0 0 0; font-family: var(--font-label); font-size: 0.75rem;">${node.methods}</p>
+          </div>
+          <div class="inspector-meta-item">
+            <span class="label">Выход</span>
+            <p style="margin: 2px 0 0 0; font-size: 0.8125rem;">${node.output}</p>
+          </div>
+          <div class="inspector-meta-item">
+            <span class="label">Типичный отказ / ограничение</span>
+            <p style="margin: 2px 0 0 0; font-size: 0.8125rem; color: var(--error);">${node.failure}</p>
+          </div>
+          <div class="inspector-meta-item">
+            <span class="label">Связи и возможные пересечения</span>
+            ${overlapHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScientificLayers() {
+      const wrap = document.getElementById(`scientific-layers-list`);
+      if (!wrap) return;
+      wrap.innerHTML = SCIENTIFIC_LAYERS_15.map(l => `<span class="tag tag-neutral">${l}</span>`).join(``);
+    }
+
+    function renderMatrixAuditChart() {
+      const canvas = document.getElementById(`chart-matrix-audit`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      if (chartAudit) chartAudit.destroy();
+
+      const primary = getToken(`--data-1`);
+      const ctxColor = getToken(`--data-context`);
+      const textCol = getToken(`--on-surface-variant`);
+      const gridCol = getToken(`--outline-variant`);
+      const warnCol = getToken(`--data-4`);
+
+      chartAudit = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`Механизм`, `Операции`, `Методы`, `Скаляры`, `Выход`, `Ограничения`, `Отказ / ошибка`, `Связи`],
+          datasets: [{
+            label: `Заполнено в matrix.json (из 90)`,
+            data: [90, 90, 90, 90, 89, 75, 25, 1],
+            backgroundColor: [primary, primary, primary, primary, primary, ctxColor, warnCol, warnCol],
+            barThickness: 16
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: {
+              min: 0,
+              max: 90,
+              grid: { color: gridCol },
+              ticks: { color: textCol, font: { family: `IBM Plex Mono`, size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: textCol, font: { family: `IBM Plex Sans`, size: 12 } }
+            }
+          }
+        }
+      });
+    }
+
+    /* ==========================================================================
+       7. CONTOUR 2: BAYESIAN COGNITIVE ENGINE SIMULATOR
+       ========================================================================== */
+    function computeEIG(testObj, p) {
+      const hCurrent = computeEntropy(p);
+      let expectedH = 0;
+      const outcomes = [`да`, `нет`];
+      for (const o of outcomes) {
+        let pO = 0;
+        const post = {};
+        for (const hKey of [`A`, `B`, `C`]) {
+          const pred = testObj.preds[hKey];
+          const lk = pred === o ? (1 - ENGINE_EPS) : ((pred === `да` || pred === `нет`) ? ENGINE_EPS : 0.5);
+          post[hKey] = p[hKey] * lk;
+          pO += post[hKey];
+        }
+        if (pO > 1e-12) {
+          for (const hKey of [`A`, `B`, `C`]) post[hKey] /= pO;
+          expectedH += pO * computeEntropy(post);
+        }
+      }
+      return Math.max(0, hCurrent - expectedH);
+    }
+
+    function populateTestSelect() {
+      const sel = document.getElementById(`engine-test-select`);
+      if (!sel) return;
+      const cur = sel.value;
+      sel.innerHTML = ENGINE_TESTS.map(t => `<option value="${t.id}">${t.name} (c=${t.cost})</option>`).join(``);
+      if (cur && ENGINE_TESTS.some(t => t.id === cur)) sel.value = cur;
+    }
+
+    function setEngineMode(mode) {
+      appState.engineMode = mode;
+      loadEnginePreset(appState.enginePreset);
+    }
+
+    function loadEnginePreset(preset) {
+      appState.enginePreset = preset;
+      appState.priors = { A: 1 / 3, B: 1 / 3, C: 1 / 3 };
+      appState.trajectory = [{ step: 0, A: 1 / 3, B: 1 / 3, C: 1 / 3, entropy: computeEntropy(appState.priors) }];
+      appState.doneLog = [];
+      appState.seenSnapshots = [];
+      appState.hypVersion = 1;
+      appState.hypAText = `A: Линейная деградация процесса`;
+
+      if (preset === `clean`) {
+        applyBayesianUpdate(`T1`, `нет`, `new`, `snp-clean-1`);
+        applyBayesianUpdate(`T2`, `да`, `new`, `snp-clean-2`);
+      } else if (preset === `correlated_bug`) {
+        /* Reproduces the 0.0028 bug when 2 dependent copies support A/C against true B */
+        applyBayesianUpdate(`T1`, `да`, `new`, `snp-dup-01`);
+        applyBayesianUpdate(`T1`, `да`, `duplicate`, `snp-dup-01`);
+      } else if (preset === `unknown_bug`) {
+        applyBayesianUpdate(`T4`, `да`, `new`, `snp-unk-01`);
+      } else if (preset === `mutation_bug`) {
+        applyBayesianUpdate(`T1`, `нет`, `new`, `snp-mut-01`);
+        mutateHypothesisText(true);
+      }
+
+      syncControlsFromState();
+      renderEngine();
+      persistState();
+    }
+
+    function applyBayesianUpdate(testId, obs, sourceKind, forcedSha) {
+      const testObj = ENGINE_TESTS.find(t => t.id === testId) || ENGINE_TESTS[0];
+      const stepNum = appState.doneLog.length + 1;
+      const sha = forcedSha || (sourceKind === `duplicate` && appState.seenSnapshots.length > 0
+        ? appState.seenSnapshots[appState.seenSnapshots.length - 1]
+        : `snp-${pseudoHash(testId + obs + stepNum + Date.now())}`);
+
+      const isDup = appState.seenSnapshots.includes(sha) || (sourceKind === `duplicate` && appState.doneLog.length > 0);
+      const hasUnknownPred = Object.values(testObj.preds).includes(`неизвестно`) || obs === `неизвестно`;
+
+      let statusNote = `Принято (независимое)`;
+      let blocked = false;
+
+      if (appState.engineMode === `v021`) {
+        if (isDup) {
+          statusNote = `БЛОКИРОВАНО: дубликат SHA ${sha}`;
+          blocked = true;
+        } else if (hasUnknownPred) {
+          statusNote = `НЕОПРЕДЕЛЁННОСТЬ: прогноз UNKNOWN`;
+          blocked = true;
+        }
+      } else {
+        if (isDup) statusNote = `v0.2 ОШИБКА: повторное умножение копии!`;
+        if (hasUnknownPred) statusNote = `v0.2 ОШИБКА: like=1 для UNKNOWN!`;
+      }
+
+      if (!blocked) {
+        if (!appState.seenSnapshots.includes(sha)) appState.seenSnapshots.push(sha);
+        const nextP = {};
+        let sum = 0;
+        for (const hKey of [`A`, `B`, `C`]) {
+          const pred = testObj.preds[hKey];
+          let lk = 1;
+          if (pred === obs) lk = 1 - ENGINE_EPS;
+          else if (pred === `да` || pred === `нет`) lk = (obs === `да` || obs === `нет`) ? ENGINE_EPS : 1;
+          else lk = 1; // exact v0.2 behavior when unblocked
+          nextP[hKey] = appState.priors[hKey] * lk;
+          sum += nextP[hKey];
+        }
+        if (sum > 0) {
+          for (const hKey of [`A`, `B`, `C`]) nextP[hKey] /= sum;
+        }
+        appState.priors = nextP;
+      }
+
+      appState.doneLog.push({
+        t: stepNum,
+        testId: testObj.id,
+        hypVer: `v${appState.hypVersion}`,
+        sha: sha,
+        obs: obs,
+        status: statusNote,
+        blocked: blocked
+      });
+
+      appState.trajectory.push({
+        step: stepNum,
+        A: appState.priors.A,
+        B: appState.priors.B,
+        C: appState.priors.C,
+        entropy: computeEntropy(appState.priors)
+      });
+    }
+
+    function runEngineStep() {
+      const testEl = document.getElementById(`engine-test-select`);
+      const obsEl = document.getElementById(`engine-obs-select`);
+      const srcEl = document.getElementById(`engine-source-select`);
+      if (!testEl || !obsEl || !srcEl) return;
+
+      applyBayesianUpdate(testEl.value, obsEl.value, srcEl.value);
+      renderEngine();
+      persistState();
+    }
+
+    function mutateHypothesisText(silent) {
+      const nextVer = appState.hypVersion + 1;
+      appState.hypVersion = nextVer;
+      appState.hypAText = `A@v${nextVer}: Нелинейный сбой сдвига (переформулирована)`;
+      if (appState.engineMode === `v021`) {
+        /* v0.2.1 isolates old tests bound to previous immutable version and resets priors for new formulation */
+        appState.priors = { A: 1 / 3, B: 1 / 3, C: 1 / 3 };
+        const stepNum = appState.doneLog.length + 1;
+        appState.doneLog.push({
+          t: stepNum,
+          testId: `—`,
+          hypVer: `v${nextVer}`,
+          sha: `ver-${nextVer}`,
+          obs: `Смена модели`,
+          status: `v0.2.1: создана версия H_A@v${nextVer}, старый лог изолирован`,
+          blocked: false
+        });
+        appState.trajectory.push({ step: stepNum, A: 1 / 3, B: 1 / 3, C: 1 / 3, entropy: computeEntropy(appState.priors) });
+      } else {
+        const stepNum = appState.doneLog.length + 1;
+        appState.doneLog.push({
+          t: stepNum,
+          testId: `—`,
+          hypVer: `v1 (перезаписана)`,
+          sha: `mutable`,
+          obs: `Правка текста`,
+          status: `v0.2 ОШИБКА: старые тесты применены к новому смыслу A!`,
+          blocked: false
+        });
+      }
+      if (!silent) {
+        renderEngine();
+        persistState();
+      }
+    }
+
+    function renderEngine() {
+      const p = appState.priors;
+      const ent = computeEntropy(p);
+      const maxP = Math.max(p.A, p.B, p.C);
+
+      const modeBadge = document.getElementById(`engine-version-badge`);
+      if (modeBadge) {
+        modeBadge.textContent = appState.engineMode === `v021` ? `Режим: v0.2.1 (защищённый)` : `Режим: v0.2 (оригинальный device.js)`;
+        modeBadge.className = appState.engineMode === `v021` ? `tag tag-positive` : `tag tag-warning`;
+      }
+      const stepEl = document.getElementById(`engine-step-counter`);
+      if (stepEl) stepEl.textContent = `Шаг t = ${appState.doneLog.length}`;
+
+      /* Operator Strip */
+      const opStrip = document.getElementById(`operator-cycle-strip`);
+      if (opStrip) {
+        const steps = opStrip.querySelectorAll(`.op-step`);
+        steps.forEach(s => {
+          s.classList.remove(`is-active`, `is-omitted`);
+          const opNum = s.getAttribute(`data-op`);
+          if (appState.engineMode === `v020` && opNum === `1`) s.classList.add(`is-omitted`);
+          if (appState.doneLog.length === 0 && opNum === `2`) s.classList.add(`is-active`);
+          else if (appState.doneLog.length > 0 && opNum === `5`) s.classList.add(`is-active`);
+        });
+      }
+
+      /* Hypotheses Bars */
+      const hList = document.getElementById(`engine-hypotheses-list`);
+      if (hList) {
+        const hyps = [
+          { k: `A`, label: appState.hypAText, val: p.A },
+          { k: `B`, label: `B (истинная в контроле): Скрытый резонанс контура`, val: p.B },
+          { k: `C`, label: `C: Внешняя температурная помеха`, val: p.C }
+        ];
+        hList.innerHTML = hyps.map(h => {
+          const pct = (h.val * 100).toFixed(2);
+          const barCls = h.k === `B` && h.val < 0.01 ? `bar-fill is-collapsed` : (h.k === `B` && h.val > 0.85 ? `bar-fill is-true` : `bar-fill`);
+          return `<div class="hypothesis-bar-row">
+            <span style="font-size: 0.8125rem; font-weight: 500;">${h.label}</span>
+            <div class="bar-track"><div class="${barCls}" style="width: ${pct}%;"></div></div>
+            <span class="num-cell" style="font-weight: 600;">${h.val.toFixed(4)}</span>
+          </div>`;
+        }).join(``);
+      }
+
+      /* Tests EIG Table */
+      let bestTest = ENGINE_TESTS[0];
+      let bestRatio = -1;
+      const testsTbody = document.getElementById(`engine-tests-table`);
+      if (testsTbody) {
+        testsTbody.innerHTML = ENGINE_TESTS.map(t => {
+          const eig = computeEIG(t, p);
+          const ratio = eig / t.cost;
+          if (ratio > bestRatio && !Object.values(t.preds).includes(`неизвестно`)) {
+            bestRatio = ratio;
+            bestTest = t;
+          }
+          return `<tr>
+            <td><strong>${t.name}</strong></td>
+            <td style="font-family: var(--font-label);">${t.preds.A} / ${t.preds.B} / ${t.preds.C}</td>
+            <td class="num-cell">${t.cost.toFixed(1)}</td>
+            <td class="num-cell">${eig.toFixed(3)}</td>
+            <td class="num-cell">${ratio.toFixed(3)}</td>
+          </tr>`;
+        }).join(``);
+      }
+
+      const entReadout = document.getElementById(`engine-entropy-readout`);
+      if (entReadout) {
+        entReadout.textContent = `Энтропия H(P) = ${ent.toFixed(3)} бит · Оптимальный следующий тест (EIG/c): ${bestTest.id}`;
+      }
+
+      /* Verdict Box */
+      const verdictBox = document.getElementById(`engine-verdict-box`);
+      const verdictTag = document.getElementById(`engine-verdict-tag`);
+      const hasDupWarning = appState.doneLog.some(d => d.status.includes(`БЛОКИРОВАНО`));
+      const hasUnkWarning = appState.doneLog.some(d => d.status.includes(`UNKNOWN`));
+      const hasV02CorrelatedCollapse = appState.engineMode === `v020` && p.B < 0.01 && appState.doneLog.length >= 2;
+
+      let vTitle = `ПРОДОЛЖИТЬ ИССЛЕДОВАНИЕ`;
+      let vBody = `Остаточная энтропия ${ent.toFixed(3)} бит. Выберите следующий тест с максимальным информационным выигрышем на единицу стоимости (${bestTest.id}).`;
+      let vClass = `notice`;
+      let tClass = `tag`;
+
+      if (hasV02CorrelatedCollapse) {
+        vTitle = `v0.2 ЛОЖНО ОБЪЯВИЛ: ДОСТАТОЧНО (B = ${p.B.toFixed(4)})`;
+        vBody = `Воспроизведён баг из аудита: две копии одного измерения снизили истинную гипотезу B до ${p.B.toFixed(4)} (< 0,003), хотя свидетельство получено из одного источника! Переключите режим на v0.2.1.`;
+        vClass = `notice notice-error`;
+        tClass = `tag tag-error`;
+      } else if (appState.engineMode === `v020` && hasUnkWarning) {
+        vTitle = `v0.2 ОШИБКА: «НЕРАЗЛИЧИМО» (из-за like = 1)`;
+        vBody = `В T4 прогноз для B равен «неизвестно». Функция like() в v0.2 вернула 1 вместо фиксации отсутствия модели, исказив апостериорное сравнение.`;
+        vClass = `notice notice-warning`;
+        tClass = `tag tag-warning`;
+      } else if (hasDupWarning) {
+        vTitle = `ЗАЩИТА v0.2.1: ЗАВИСИМОЕ СВИДЕТЕЛЬСТВО ОТКЛОНЕНО`;
+        vBody = `Повторная запись с тем же SHA-256 снимка не была умножена в байесовском обновлении (узел #65 Независимость свидетельств). Истинная гипотеза B сохранена.`;
+        vClass = `notice notice-positive`;
+        tClass = `tag tag-positive`;
+      } else if (hasUnkWarning && appState.engineMode === `v021`) {
+        vTitle = `ЗАЩИТА v0.2.1: ПРОГНОЗ UNKNOWN НЕ ДОПУЩЕН В ОБНОВЛЕНИЕ`;
+        vBody = `Тест с неопределённым прогнозом остановлен до искажения весов. Укажите проверяемое следствие для гипотезы B (#27, #30).`;
+        vClass = `notice notice-warning`;
+        tClass = `tag tag-warning`;
+      } else if (maxP >= 0.90) {
+        vTitle = `ДОСТАТОЧНО (при независимых свидетельствах)`;
+        vBody = `Вероятность ведущей гипотезы достигла ${(maxP * 100).toFixed(1)}%, энтропия снижена до ${ent.toFixed(3)} бит. Перед окончательным замыканием проверьте границы применимости (#85).`;
+        vClass = `notice notice-positive`;
+        tClass = `tag tag-positive`;
+      }
+
+      if (verdictBox) {
+        verdictBox.className = vClass;
+        verdictBox.innerHTML = `<span class="label">${vTitle}</span><p style="margin:0; font-size:0.8125rem;">${vBody}</p>`;
+      }
+      if (verdictTag) {
+        verdictTag.className = tClass;
+        verdictTag.textContent = vTitle.split(`:`)[0];
+      }
+
+      /* Done Log Table */
+      const logBody = document.getElementById(`engine-log-table`);
+      if (logBody) {
+        if (appState.doneLog.length === 0) {
+          logBody.innerHTML = `<tr><td colspan="6" class="helper-text">Журнал проверок пуст. Выберите тест выше и нажмите «Выполнить шаг обновления».</td></tr>`;
+        } else {
+          logBody.innerHTML = appState.doneLog.map(row => `<tr>
+            <td class="num-cell">${row.t}</td>
+            <td><strong>${row.testId}</strong></td>
+            <td style="font-family:var(--font-label);">${row.hypVer}</td>
+            <td style="font-family:var(--font-label);">${row.sha.slice(0, 10)}</td>
+            <td>${row.obs}</td>
+            <td>${row.status}</td>
+          </tr>`).join(``);
+        }
+      }
+
+      renderEngineChart();
+    }
+
+    function renderEngineChart() {
+      const canvas = document.getElementById(`chart-engine-trajectory`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      if (chartTrajectory) chartTrajectory.destroy();
+
+      const cA = getToken(`--data-1`);
+      const cB = getToken(`--positive`);
+      const cC = getToken(`--data-2`);
+      const cEnt = getToken(`--data-4`);
+      const gridCol = getToken(`--outline-variant`);
+      const textCol = getToken(`--on-surface-variant`);
+
+      const labels = appState.trajectory.map(pt => `t=${pt.step}`);
+      chartTrajectory = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels,
+          datasets: [
+            { label: `P(A)`, data: appState.trajectory.map(pt => pt.A), borderColor: cA, backgroundColor: cA, borderWidth: 2, tension: 0 },
+            { label: `P(B — истина)`, data: appState.trajectory.map(pt => pt.B), borderColor: cB, backgroundColor: cB, borderWidth: 2.5, tension: 0 },
+            { label: `P(C)`, data: appState.trajectory.map(pt => pt.C), borderColor: cC, backgroundColor: cC, borderWidth: 2, tension: 0 },
+            { label: `Энтропия H (бит)`, data: appState.trajectory.map(pt => pt.entropy), borderColor: cEnt, backgroundColor: cEnt, borderWidth: 1.5, borderDash: [4, 4], yAxisID: `y1`, tension: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: `top`, align: `start`, labels: { boxWidth: 12, font: { family: `IBM Plex Sans`, size: 11 } } }
+          },
+          scales: {
+            x: { grid: { color: gridCol }, ticks: { color: textCol, font: { family: `IBM Plex Mono`, size: 11 } } },
+            y: { min: 0, max: 1, grid: { color: gridCol }, ticks: { color: textCol, font: { family: `IBM Plex Mono`, size: 11 } } },
+            y1: { position: `right`, min: 0, max: 1.65, grid: { display: false }, ticks: { color: cEnt, font: { family: `IBM Plex Mono`, size: 11 } } }
+          }
+        }
+      });
+    }
+
+    /* ==========================================================================
+       8. CONTOUR 3: PROVENANCE PIPELINE & LEDGER (NEMOY SVIDETEL)
+       ========================================================================== */
+    function renderPipelineSvg() {
+      const svg = document.getElementById(`provenance-svg`);
+      if (!svg) return;
+
+      const bgNode = getToken(`--background`);
+      const bgActive = getToken(`--primary-container`);
+      const borderCol = getToken(`--outline`);
+      const primaryCol = getToken(`--primary`);
+      const textCol = getToken(`--on-surface`);
+      const mutedCol = getToken(`--on-surface-variant`);
+
+      let out = ``;
+      const boxW = 114;
+      const gap = 18;
+      const startX = 6;
+      const y = 14;
+      const boxH = 82;
+
+      PIPELINE_STAGES.forEach((st, idx) => {
+        const x = startX + idx * (boxW + gap);
+        const isActive = st.id === appState.activePipelineStage;
+        const fill = isActive ? bgActive : bgNode;
+        const stroke = isActive ? primaryCol : borderCol;
+        const strokeW = isActive ? 2 : 1;
+
+        if (idx < PIPELINE_STAGES.length - 1) {
+          const ax1 = x + boxW;
+          const ax2 = x + boxW + gap - 2;
+          const ay = y + boxH / 2;
+          out += `<line x1="${ax1}" y1="${ay}" x2="${ax2}" y2="${ay}" stroke="${mutedCol}" stroke-width="1.5"/>`;
+          out += `<polygon points="${ax2 - 5},${ay - 4} ${ax2},${ay} ${ax2 - 5},${ay + 4}" fill="${mutedCol}"/>`;
+        }
+
+        out += `<g class="svg-stage" role="button" tabindex="0" onclick="selectPipelineStage('${st.id}')" style="cursor:pointer;">
+          <rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}"/>
+          <text x="${x + 8}" y="${y + 20}" font-family="IBM Plex Mono, monospace" font-size="10" fill="${isActive ? primaryCol : mutedCol}">${st.code}</text>
+          <text x="${x + 8}" y="${y + 42}" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="${textCol}">${st.title}</text>
+          <text x="${x + 8}" y="${y + 62}" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="${mutedCol}">${st.sub}</text>
+        </g>`;
+      });
+
+      svg.innerHTML = out;
+    }
+
+    function selectPipelineStage(stageId) {
+      appState.activePipelineStage = stageId;
+      renderPipelineSvg();
+      renderPipelineInspector();
+      persistState();
+    }
+
+    function renderPipelineInspector() {
+      const box = document.getElementById(`pipeline-stage-inspector`);
+      if (!box) return;
+      const st = PIPELINE_STAGES.find(s => s.id === appState.activePipelineStage) || PIPELINE_STAGES[1];
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <h3 class="subhead">Узел цепочки: ${st.title}</h3>
+          <span class="tag">${st.code}</span>
+        </div>
+        <p class="helper-text" style="margin: var(--space-xs) 0;">${st.sub} — унифицированный контракт обмена между «Немым свидетелем», движком 90&nbsp;практик и&nbsp;CognitiveEngine.</p>
+        <pre style="margin:0; padding:var(--space-sm); background:var(--background); border:var(--rule); font-family:var(--font-label); font-size:0.75rem; overflow-x:auto; white-space:pre-wrap;">${st.schema}</pre>
+      `;
+    }
+
+    function submitLedgerClaim() {
+      const authorEl = document.getElementById(`claim-author`);
+      const predEl = document.getElementById(`claim-predicate`);
+      const textEl = document.getElementById(`claim-text`);
+      const fbEl = document.getElementById(`claim-form-feedback`);
+      if (!authorEl || !predEl || !textEl) return;
+
+      const author = authorEl.value.trim() || `Аудитор`;
+      const pred = predEl.value;
+      const text = textEl.value.trim();
+
+      if (text.length < 4) {
+        textEl.classList.add(`is-error`);
+        if (fbEl) {
+          fbEl.style.color = `var(--error)`;
+          fbEl.textContent = `Ошибка: введите формулировку утверждения длиной от 4 символов.`;
+        }
+        return;
+      }
+      textEl.classList.remove(`is-error`);
+      if (fbEl) fbEl.textContent = ``;
+
+      const last = appState.ledger[appState.ledger.length - 1];
+      const prevH = last ? last.h : `00000000`;
+      let status = `REPORTED`;
+      if (pred === `no_snapshot`) status = `NO_WITNESS`;
+      else if (pred === `placeholder` || text.toUpperCase().includes(`TODO`)) status = `REJECTED_PLACEHOLDER`;
+      else if (pred === `contains`) {
+        const knowsCorpus = /90|EPS|0\.05|device|matrix|PID0|PID1|template/i.test(text);
+        status = knowsCorpus ? `CONFIRMED` : `REFUTED`;
+      } else if (pred === `lacks`) {
+        const falselyClaimsAbsent = /EPS|90|s5/i.test(text);
+        status = falselyClaimsAbsent ? `REFUTED` : `CONFIRMED`;
+      } else if (pred === `lines`) {
+        status = `REPORTED`;
+      }
+
+      const newIdx = appState.ledger.length + 1;
+      const newH = pseudoHash(`${prevH}|${author}|${text}|${newIdx}`);
+      appState.ledger.push({
+        idx: newIdx,
+        type: `CLAIM`,
+        author,
+        text,
+        prev: prevH,
+        h: newH,
+        predicate: pred,
+        status
+      });
+
+      if (fbEl) {
+        fbEl.style.color = `var(--positive)`;
+        fbEl.textContent = `Запись #${newIdx} добавлена в ledger.jsonl со статусом ${status} (h = ${newH}).`;
+      }
+
+      renderLedger();
+      persistState();
+    }
+
+    function toggleTamperSimulation() {
+      if (appState.tamperedIdx === null) {
+        appState.tamperedIdx = 3;
+      } else {
+        appState.tamperedIdx = null;
+      }
+      renderLedger();
+      persistState();
+    }
+
+    function renderLedger() {
+      const tbody = document.getElementById(`ledger-table-body`);
+      const pill = document.getElementById(`ledger-integrity-pill`);
+      const globalBadge = document.getElementById(`global-chain-badge`);
+      const tamperBtn = document.getElementById(`tamper-btn`);
+      if (!tbody) return;
+
+      const isTampered = appState.tamperedIdx !== null;
+      if (tamperBtn) {
+        tamperBtn.textContent = isTampered ? `Восстановить целостность журнала` : `Имитировать подмену записи №3`;
+        tamperBtn.className = isTampered ? `btn btn-secondary` : `btn btn-danger`;
+      }
+
+      if (pill) {
+        pill.textContent = isTampered ? `CHAIN_BROKEN · TAMPERED (#3)` : `CHAIN_OK · ${appState.ledger.length}/${appState.ledger.length}`;
+        pill.className = isTampered ? `tag tag-error` : `tag tag-positive`;
+      }
+      if (globalBadge) {
+        globalBadge.textContent = isTampered ? `TAMPERED · СБОЙ ЦЕПИ` : `CHAIN_OK · ${appState.ledger.length}/${appState.ledger.length}`;
+        globalBadge.className = isTampered ? `tag tag-error` : `tag tag-positive`;
+      }
+
+      const statusTagMap = {
+        CONFIRMED: `tag-positive`,
+        REFUTED: `tag-error`,
+        NO_WITNESS: `tag-warning`,
+        REPORTED: `tag-neutral`,
+        REJECTED_PLACEHOLDER: `tag-warning`,
+        TAMPERED: `tag-error`
+      };
+
+      tbody.innerHTML = appState.ledger.map(entry => {
+        const brokenHere = isTampered && entry.idx >= appState.tamperedIdx;
+        const rowStatus = isTampered && entry.idx === appState.tamperedIdx ? `TAMPERED` : (brokenHere ? `TAMPERED` : entry.status);
+        const shownText = (isTampered && entry.idx === appState.tamperedIdx)
+          ? `[ПОДМЕНЕНО] device.js не содержит EPS = 0.05 (хеш не сходится!)`
+          : entry.text;
+        const shownH = (isTampered && entry.idx === appState.tamperedIdx) ? `dead0000` : entry.h;
+        const rowCls = brokenHere ? `row-tampered` : ``;
+        const tagCls = statusTagMap[rowStatus] || `tag-neutral`;
+
+        return `<tr class="${rowCls}">
+          <td class="num-cell">${entry.idx}</td>
+          <td><strong>${entry.type}</strong><br><span class="helper-text">${entry.author}</span></td>
+          <td>${shownText}</td>
+          <td style="font-family:var(--font-label); font-size:0.75rem; white-space:nowrap;">${entry.prev.slice(0, 6)} → ${shownH.slice(0, 6)}</td>
+          <td><span class="tag ${tagCls}">${rowStatus}</span></td>
+        </tr>`;
+      }).join(``);
+    }
+
+    /* ==========================================================================
+       9. CONTOUR 4: 12 SCALARS, CLOSURE GATE #90, SRE ERROR BUDGET
+       ========================================================================== */
+    function updateScalarProfile(profileKey) {
+      appState.scalarProfile = profileKey;
+      renderScalarRadar();
+      persistState();
+    }
+
+    function renderScalarRadar() {
+      const prof = SCALAR_PROFILES[appState.scalarProfile] || SCALAR_PROFILES.critical;
+      const noteEl = document.getElementById(`scalar-conflict-note`);
+      if (noteEl) noteEl.innerHTML = prof.conflict;
+
+      const canvas = document.getElementById(`chart-scalar-radar`);
+      if (!canvas || typeof Chart === `undefined`) return;
+      if (chartRadar) chartRadar.destroy();
+
+      const primary = getToken(`--data-1`);
+      const fillPrimary = getToken(`--data-1-fill`);
+      const gridCol = getToken(`--outline-variant`);
+      const textCol = getToken(`--on-surface-variant`);
+
+      chartRadar = new Chart(canvas, {
+        type: `radar`,
+        data: {
+          labels: SCALAR_LABELS,
+          datasets: [{
+            label: prof.label,
+            data: prof.values,
+            borderColor: primary,
+            backgroundColor: fillPrimary,
+            borderWidth: 2,
+            pointRadius: 3,
+            pointBackgroundColor: primary
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: `top`, align: `start`, labels: { font: { family: `IBM Plex Sans`, size: 12 } } }
+          },
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              grid: { color: gridCol },
+              angleLines: { color: gridCol },
+              pointLabels: { color: textCol, font: { family: `IBM Plex Sans`, size: 11 } },
+              ticks: { display: false, stepSize: 25 }
+            }
+          }
+        }
+      });
+    }
+
+    function syncConfidenceFromSlider(val) {
+      const numEl = document.getElementById(`input-confidence`);
+      if (numEl) numEl.value = val;
+      appState.closure.confidence = parseFloat(val);
+      recomputeClosureGate();
+    }
+
+    function syncConfidenceFromNumber(val) {
+      let n = parseFloat(val);
+      if (isNaN(n)) n = 0.5;
+      n = Math.min(0.99, Math.max(0.05, n));
+      const slEl = document.getElementById(`slider-confidence`);
+      if (slEl) slEl.value = n;
+      appState.closure.confidence = n;
+      recomputeClosureGate();
+    }
+
+    function recomputeClosureGate() {
+      const sEl = document.getElementById(`gate-source`);
+      const seEl = document.getElementById(`gate-sens`);
+      const fEl = document.getElementById(`gate-falsify`);
+      const iEl = document.getElementById(`gate-independent`);
+      const confDisp = document.getElementById(`confidence-display`);
+      const outBox = document.getElementById(`closure-comparison-box`);
+
+      if (sEl) appState.closure.source = sEl.checked;
+      if (seEl) appState.closure.sens = seEl.checked;
+      if (fEl) appState.closure.falsify = fEl.checked;
+      if (iEl) appState.closure.independent = iEl.checked;
+
+      const c = appState.closure.confidence;
+      if (confDisp) confDisp.textContent = c.toFixed(2);
+
+      /* v0.1 buggy informativeness: peaks near 0 or 1 regardless of evidence */
+      const v01Info = (Math.abs(c - 0.5) * 2).toFixed(2);
+      const v01Sufficient = true; // Reproducing the contradictory v0.1 behavior where sufficient=true despite gaps
+
+      /* v0.2.1 fixed gate: requires zero critical gaps & grounds informativeness */
+      const gaps = [];
+      if (!appState.closure.source) gaps.push(`source`);
+      if (!appState.closure.sens) gaps.push(`sens`);
+      if (!appState.closure.falsify) gaps.push(`falsify`);
+      if (!appState.closure.independent) gaps.push(`independent`);
+
+      const v021Sufficient = gaps.length === 0;
+      const evidenceFactor = (4 - gaps.length) / 4;
+      const v021Info = (evidenceFactor * (1 - (-c * Math.log2(c) - (1 - c) * Math.log2(1 - c)))).toFixed(2);
+
+      if (outBox) {
+        outBox.innerHTML = `
+          <div class="notice notice-warning" style="background: var(--background);">
+            <span class="label">Версия v0.1 (engine.js)</span>
+            <p style="margin:0; font-size:0.8125rem;">
+              <code>sufficient = ${v01Sufficient}</code><br>
+              Пробелы: ${gaps.length ? gaps.join(`, `) : `нет`}<br>
+              Информативность (экстремум): <strong>${v01Info}</strong>
+            </p>
+          </div>
+          <div class="notice ${v021Sufficient ? `notice-positive` : `notice-error`}" style="background: var(--background);">
+            <span class="label">Версия v0.2.1 (замыкание #90)</span>
+            <p style="margin:0; font-size:0.8125rem;">
+              <code>sufficient = ${v021Sufficient}</code><br>
+              Блокирующие пробелы: ${gaps.length ? gaps.join(`, `) : `отсутствуют`}<br>
+              Обоснованная ΔH-метрика: <strong>${v021Info}</strong>
+            </p>
+          </div>
+        `;
+      }
+      persistState();
+    }
+
+    function recomputeSreBudget() {
+      const sloEl = document.getElementById(`sre-slo-select`);
+      const consEl = document.getElementById(`sre-consumed-input`);
+      const outEl = document.getElementById(`sre-budget-output`);
+      if (!sloEl || !consEl || !outEl) return;
+
+      const slo = parseFloat(sloEl.value);
+      const consumed = Math.max(0, parseFloat(consEl.value) || 0);
+      appState.sre.slo = sloEl.value;
+      appState.sre.consumed = consumed;
+
+      const monthMinutes = 30 * 24 * 60; // 43200 min
+      const ebFraction = 1 - slo / 100;
+      const totalBudgetMin = monthMinutes * ebFraction;
+      const remainingMin = totalBudgetMin - consumed;
+      const usedPct = Math.min(200, (consumed / totalBudgetMin) * 100);
+      const exhausted = remainingMin <= 0;
+
+      outEl.innerHTML = `
+        <div class="notice ${exhausted ? `notice-error` : (usedPct > 75 ? `notice-warning` : `notice-positive`)}" style="background: var(--background);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+            <span class="label">Остаток бюджета ошибок за 30 дней: <strong>${remainingMin.toFixed(1)} мин</strong> (из ${totalBudgetMin.toFixed(1)} мин)</span>
+            <span class="tag ${exhausted ? `tag-error` : `tag-positive`}">${exhausted ? `ЗАМОРОЗКА РЕЛИЗОВ · АУДИТ` : `ДОПУСК ИЗМЕНЕНИЙ`}</span>
+          </div>
+          <div class="bar-track" style="margin-top: var(--space-xs);">
+            <div class="bar-fill ${exhausted ? `is-collapsed` : `is-true`}" style="width: ${Math.min(100, usedPct).toFixed(1)}%;"></div>
+          </div>
+        </div>
+      `;
+      persistState();
+    }
+
+    /* ==========================================================================
+       10. SYNC & INITIALIZATION
+       ========================================================================== */
+    function syncControlsFromState() {
+      const presetEl = document.getElementById(`engine-preset`);
+      const modeEl = document.getElementById(`engine-mode`);
+      const profEl = document.getElementById(`scalar-profile-select`);
+      const sEl = document.getElementById(`gate-source`);
+      const seEl = document.getElementById(`gate-sens`);
+      const fEl = document.getElementById(`gate-falsify`);
+      const iEl = document.getElementById(`gate-independent`);
+      const slConf = document.getElementById(`slider-confidence`);
+      const numConf = document.getElementById(`input-confidence`);
+      const sloEl = document.getElementById(`sre-slo-select`);
+      const consEl = document.getElementById(`sre-consumed-input`);
+
+      if (presetEl) presetEl.value = appState.enginePreset;
+      if (modeEl) modeEl.value = appState.engineMode;
+      if (profEl) profEl.value = appState.scalarProfile;
+      if (sEl) sEl.checked = appState.closure.source;
+      if (seEl) seEl.checked = appState.closure.sens;
+      if (fEl) fEl.checked = appState.closure.falsify;
+      if (iEl) iEl.checked = appState.closure.independent;
+      if (slConf) slConf.value = appState.closure.confidence;
+      if (numConf) numConf.value = appState.closure.confidence;
+      if (sloEl) sloEl.value = appState.sre.slo;
+      if (consEl) consEl.value = appState.sre.consumed;
+    }
+
+    function renderAll() {
+      populateTestSelect();
+      renderMatrixGrid();
+      renderNodeInspector();
+      renderScientificLayers();
+      renderMatrixAuditChart();
+      renderEngine();
+      renderPipelineSvg();
+      renderPipelineInspector();
+      renderLedger();
+      renderScalarRadar();
+      recomputeClosureGate();
+      recomputeSreBudget();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && Array.isArray(saved.ledger)) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (e) {
+          /* fallback to default initial state */
+        }
+      }
+
+      if (appState.doneLog.length === 0 && appState.enginePreset === `clean`) {
+        applyBayesianUpdate(`T1`, `нет`, `new`, `snp-clean-1`);
+        applyBayesianUpdate(`T2`, `да`, `new`, `snp-clean-2`);
+      }
+
+      syncControlsFromState();
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
