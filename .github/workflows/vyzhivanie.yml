@@ -6,7 +6,7 @@ name: выживание (анти-DORA)
 
 on:
   schedule:
-    - cron: '41 4 1 1,4,7,10 *'   # 1-е число квартальных месяцев, 04:41 UTC (после смены автопилота)
+    - cron: '6 6 1 1,4,7,10 *'   # 1-е число квартальных месяцев, 04:41 UTC (после смены автопилота)
   workflow_dispatch:
     inputs:
       window_start: {description: 'начало окна YYYY-MM-DD', default: ''}
@@ -26,9 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # был v4 — канон М-28
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # был v7 — канон М-28
         with:
           python-version: '3.12'
 

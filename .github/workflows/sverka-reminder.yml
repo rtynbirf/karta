@@ -6,7 +6,7 @@ name: сверка-ротация (запрет инбридинга)
 
 on:
   schedule:
-    - cron: '11 4 1 1,4,7,10 *'   # 1-е число квартальных месяцев, 04:11 UTC
+    - cron: '16 6 1 1,4,7,10 *'   # 1-е число квартальных месяцев, 04:11 UTC
   workflow_dispatch: {}
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
   rotate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # был v4 — канон М-28
 
       - name: Кто обязан аудировать
         run: |

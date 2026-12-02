@@ -10,7 +10,7 @@ name: вселенная-в-бандлах (само-бэкап)
 
 on:
   schedule:
-    - cron: '43 2 1 * *'   # 1-е число месяца, 02:43 UTC
+    - cron: '42 5 1 * *'   # 1-е число месяца, 02:43 UTC
   workflow_dispatch: {}
 
 permissions:
