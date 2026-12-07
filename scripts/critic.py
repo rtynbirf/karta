@@ -50,6 +50,40 @@ def fetch_live():
                     "pushed_at": r["pushed_at"], "language": r["language"], "description": r["description"]})
     return out
 
+
+def compare_snapshot(old_data, live):
+    """Сравнивает карту с API и отделяет ожидаемую гонку новых push от ошибки генератора.
+
+    GitHub не даёт атомарный снимок всех репозиториев. Если после generated_at
+    хотя бы один репозиторий получил новый push, commits_total закономерно может
+    измениться между генератором и критиком. Такой единственный дифф откладывается
+    до следующего тика; расхождения структуры флота остаются немедленной тревогой.
+    """
+    old = old_data["totals"]
+    live_n = sum(1 for r in live if not r["archived"])
+    new = {"repos": len(live), "live": live_n,
+           "okamenelosti": len(live) - live_n,
+           "forks": sum(1 for r in live if r["fork"]),
+           "commits_total": sum(r["commits"] for r in live)}
+    old_repos = {r["name"]: r for r in old_data.get("repos", [])}
+    pushed_since_snapshot = sorted(
+        r["name"] for r in live
+        if r["name"] in old_repos
+        and r.get("pushed_at") != old_repos[r["name"]].get("pushed_at")
+    )
+    diffs, deferred = [], []
+    for key in ("repos", "live", "okamenelosti", "forks", "commits_total"):
+        if old.get(key) == new[key]:
+            continue
+        if key == "commits_total" and pushed_since_snapshot:
+            deferred.append(
+                f"commits_total: {old.get(key)} → {new[key]}; "
+                f"после снимка были push в: {', '.join(pushed_since_snapshot[:12])}"
+            )
+        else:
+            diffs.append(f"{key}: {old.get(key)} → {new[key]}")
+    return new, diffs, deferred
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".", help="корень репо karta")
@@ -76,15 +110,9 @@ def main():
         prev = datetime.datetime.fromisoformat(state["last_run"].replace("Z", "+00:00"))
         stale_hours = (now - prev).total_seconds() / 3600.0
 
-    old = json.load(open(karta_json))["totals"]
+    old_data = json.load(open(karta_json))
     live = fetch_live()
-    live_n = sum(1 for r in live if not r["archived"])
-    new = {"repos": len(live), "live": live_n,
-           "okamenelosti": len(live) - live_n,
-           "forks": sum(1 for r in live if r["fork"]),
-           "commits_total": sum(r["commits"] for r in live)}
-    keys = ["repos", "live", "okamenelosti", "forks", "commits_total"]
-    diffs = [f"{k}: {old.get(k)} → {new[k]}" for k in keys if old.get(k) != new[k]]
+    new, diffs, deferred = compare_snapshot(old_data, live)
 
     # в ночной смене критик бежит ПОСЛЕ регенерации: свежая карта обязана совпасть
     # с API. Разошлась — ослеп не территория, а ГЕНЕРАТОР (rate-limit / баг).
@@ -98,6 +126,7 @@ def main():
     hist = state.get("history", [])
     hist.append({"t": now_iso, "state": st, "diffs": diffs})
     state_out = {"state": st, "last_run": now_iso, "diverged": diffs,
+                 "deferred_diffs": deferred,
                  "stale_hours": round(stale_hours, 1) if stale_hours is not None else None,
                  "totals": new, "history": hist[-30:]}
 
@@ -115,6 +144,8 @@ def main():
     print(f"LAST_RUN_AGE_H: {round(stale_hours,1) if stale_hours is not None else 'first-run'}")
     for d in diffs:
         print(f"DIFF: {d}")
+    for d in deferred:
+        print(f"DEFERRED: {d}")
     print("ACTION: COMMIT")
     if action == "ISSUE_STALE":
         print(f"ACTION: ISSUE_STALE |{stale_hours:.1f}h молчания (порог {STALE_HOURS}ч) — молчание = смерть органа")
