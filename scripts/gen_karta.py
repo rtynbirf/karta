@@ -137,7 +137,7 @@ def _count_commits(hdr, repos):
                 headers=hdr)
             with urllib.request.urlopen(req) as resp:
                 link = resp.headers.get("Link", "")
-            m = re.findall(r'[?&]page=(\\d+)>; rel="last"', link)
+            m = re.findall(r'[?&]page=(\d+)>; rel="last"', link)
             r["commits"] = int(m[0]) if m else (0 if link else 1)
             counted += 1
         except urllib.error.HTTPError as e:
