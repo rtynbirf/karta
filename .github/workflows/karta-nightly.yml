@@ -54,6 +54,7 @@ jobs:
 
       - name: КРИТИК-ФСМ — самопроверка генератора + пульс в git (v4)
         env:
+          KARTA_API_TOKEN: ${{ secrets.KARTA_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # v4: если дерево в конфликте (гонка регена с автопилотом) — критик
@@ -64,10 +65,24 @@ jobs:
           python3 scripts/critic.py --root . | tee /tmp/critic.out
           if grep -q 'ACTION: ISSUE_BLIND' /tmp/critic.out; then
             body=$(grep 'ACTION: ISSUE_BLIND' /tmp/critic.out | cut -d'|' -f2-)
-            gh issue create -R ${{ github.repository }} --title "ОСЛЕП: генератор после регена ≠ API" --body "$body" || true
+            open=$(gh issue list -R ${{ github.repository }} --state open --json title \
+              -q '[.[] | select(.title == "ОСЛЕП: генератор после регена ≠ API")] | length')
+            if [ "$open" -eq 0 ]; then
+              gh issue create -R ${{ github.repository }} --title "ОСЛЕП: генератор после регена ≠ API" --body "$body" || true
+            else
+              echo "тревога уже открыта ($open) — дубль не создаём"
+            fi
+          elif grep -Eq 'ACTION: (REGENERATED|HEARTBEAT)' /tmp/critic.out; then
+            gh issue list -R ${{ github.repository }} --state open --json number,title \
+              -q '.[] | select(.title == "ОСЛЕП: генератор после регена ≠ API") | .number' \
+              | while read n; do gh issue close "$n" -R ${{ github.repository }} \
+                  -c "карта совпала с единым API-снимком (run ${{ github.run_id }})"; done
           fi
           git config user.name  "karta-critic"
           git config user.email "karta-critic@rtynbirf.local"
+          if grep -q 'ACTION: REGENERATED' /tmp/critic.out; then
+            git add README.md karta.json
+          fi
           git add karta/state.json
           git diff --cached --quiet || git commit -m "критик: пульс $(date -u '+%Y-%m-%d %H:%M') [skip ci]"
           git pull --rebase origin main || exit 0

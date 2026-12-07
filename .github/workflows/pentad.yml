@@ -1,6 +1,7 @@
 name: pentad
 on:
   push:
+    branches: [main]
     paths-ignore:
       - 'dm/**'
   schedule:
