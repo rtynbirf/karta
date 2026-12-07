@@ -11,8 +11,8 @@
     ОСЛЕП --перегенерировано--> СОГЛАСОВАНА
     ЗАМОЛК --тик--> СОГЛАСОВАНА
 
-Секретов нет: живые данные — публичный API /users/rtynbirf/repos; GH_TOKEN лишь
-повышает rate-limit. Работает и без токена.
+Секретов нет: живые данные — публичный API /users/rtynbirf/repos;
+KARTA_API_TOKEN/GH_TOKEN лишь повышают rate-limit. Работает и без токена.
 """
 import json, os, re, sys, subprocess, datetime, urllib.request, urllib.error, argparse
 
