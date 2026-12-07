@@ -144,7 +144,7 @@ def main():
 
     json.dump(state_out, open(state_path, "w"), ensure_ascii=False, indent=1)
 
-    print(f"STATE: {st}")
+    print(f"STATE: {state_out['state']}")
     print(f"LAST_RUN_AGE_H: {round(stale_hours,1) if stale_hours is not None else 'first-run'}")
     for d in diffs:
         print(f"DIFF: {d}")
