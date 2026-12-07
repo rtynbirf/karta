@@ -127,12 +127,9 @@ def _api_repos(hdr, endpoint):
     return repos
 
 def _count_commits(hdr, repos):
-    """v4 (смена karta-critic, 2026-11-19): счётчик коммитов. Дыра v2-v3:
-    сырые записи /repos не несут числа коммитов — карта вечно писала 0,
-    честно помечала «ноль подозрителен», но лечить не лечила.
-    Лечение: per-repo /commits?per_page=1 + rel="last" из Link-заголовка.
-    Стоимость: ~1 запрос на репо; при rate-limit остаётся 0 (честно)."""
+    """Считать все репозитории или падать честно: частичный итог нельзя публиковать."""
     counted = 0
+    failed = []
     for r in repos:
         try:
             req = urllib.request.Request(
@@ -140,11 +137,24 @@ def _count_commits(hdr, repos):
                 headers=hdr)
             with urllib.request.urlopen(req) as resp:
                 link = resp.headers.get("Link", "")
-            m = re.findall(r'[?&]page=(\d+)>; rel="last"', link)
+            m = re.findall(r'[?&]page=(\\d+)>; rel="last"', link)
             r["commits"] = int(m[0]) if m else (0 if link else 1)
             counted += 1
-        except Exception:
-            r["commits"] = r.get("commits", 0)
+        except urllib.error.HTTPError as e:
+            # GitHub отвечает 409 на пустой репозиторий — это корректный ноль.
+            if e.code == 409:
+                r["commits"] = 0
+                counted += 1
+            else:
+                failed.append(f"{r['name']}: HTTP {e.code}")
+        except Exception as e:
+            failed.append(f"{r['name']}: {e.__class__.__name__}")
+    if failed:
+        sample = "; ".join(failed[:10])
+        raise RuntimeError(
+            f"не удалось измерить число коммитов для {len(failed)}/{len(repos)} репо; "
+            f"частичный итог запрещён. Примеры: {sample}"
+        )
     return counted
 
 def load_data(path):
