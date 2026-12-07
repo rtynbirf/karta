@@ -26,7 +26,7 @@ def should_regenerate(state):
 
 def api(url):
     hdr = {"User-Agent": "karta-critic"}
-    tok = os.environ.get("GH_TOKEN")
+    tok = os.environ.get("KARTA_API_TOKEN") or os.environ.get("GH_TOKEN")
     if tok:
         hdr["Authorization"] = f"Bearer {tok}"
     req = urllib.request.Request(url, headers=hdr)
