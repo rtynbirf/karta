@@ -6,6 +6,11 @@
 name: СТОРОЖ (взаимный пульс)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/storozh_check.py"
+      - ".github/workflows/index-storozh.yml"
   schedule:
     # :17 каждый час — вне кластера ровных часов (джиттер очередей GitHub давит ровные минуты)
     - cron: '17 * * * *'
@@ -13,6 +18,10 @@ on:
 
 permissions:
   contents: write   # тревога-коммит в журнал CRITIC-alarm.md
+
+concurrency:
+  group: index-storozh
+  cancel-in-progress: false
 
 jobs:
   pulse:
@@ -23,7 +32,15 @@ jobs:
 
       - id: pulse
         name: Мерить пульс органов (index ↔ karta)
-        run: python3 scripts/storozh_check.py --verdict-file alarm.txt
+        run: |
+          set -x
+          set +e
+          python3 scripts/storozh_check.py --verdict-file alarm.txt 2>&1 | tee /tmp/pulse.log
+          rc=${PIPESTATUS[0]}
+          echo "PULSE_EXIT=$rc"
+          printf "PULSE_VERDICT="
+          cat alarm.txt
+          exit "$rc"
 
       # Тревога = строка на витрину карты. Молчание органа становится видимым числом.
       - name: ТРЕВОГА — строка в журнал тревог карты
