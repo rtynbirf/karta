@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """КРИТИК-ФСМ: конечный автомат карты вселенной rtynbirf.
 
-Состояния: СОГЛАСОВАНА | РАССИНХРОН | ЗАМОЛК
+Состояния: СОГЛАСОВАНА | ОСЛЕП | ЗАМОЛК
 События:   ТИК (каждый запуск 04:21 UTC) · РАСХОЖДЕНИЕ чисел · ВОЗРАСТ > 72Ч
 Переходы:
     СОГЛАСОВАНА --совпадение--> СОГЛАСОВАНА      (пульс: коммит состояния)
-    СОГЛАСОВАНА --расхождение--> РАССИНХРОН      (перегенерация карты + issue)
+    СОГЛАСОВАНА --расхождение--> ОСЛЕП      (перегенерация карты + issue)
     любая --возраст>72ч--> ЗАМОЛК                (issue-тревога: молчание = смерть органа)
-    РАССИНХРОН --перегенерировано--> СОГЛАСОВАНА
+    ОСЛЕП --перегенерировано--> СОГЛАСОВАНА
     ЗАМОЛК --тик--> СОГЛАСОВАНА
 
 Секретов нет: живые данные — публичный API /users/rtynbirf/repos; GH_TOKEN лишь
@@ -18,6 +18,11 @@ import json, os, re, sys, subprocess, datetime, urllib.request, argparse
 
 OWNER = "rtynbirf"
 STALE_HOURS = 72
+
+
+def should_regenerate(state):
+    """ОСЛЕП — единственное состояние, в котором запускается повторная генерация."""
+    return state == "ОСЛЕП"
 
 def api(url):
     hdr = {"User-Agent": "karta-critic"}
@@ -101,13 +106,35 @@ def main():
                  "stale_hours": round(stale_hours, 1) if stale_hours is not None else None,
                  "totals": new, "history": hist[-30:]}
 
-    if st == "РАССИНХРОН":
+    if should_regenerate(st):
         fresh = os.path.join(root, "karta", "_fresh_snapshot.json")
-        json.dump(live, open(fresh, "w"), ensure_ascii=False)
         gen = os.path.join(root, "scripts", "gen_karta.py")
-        subprocess.run([sys.executable, gen, "--data", fresh, "--out", root], check=True)
-        os.remove(fresh)
-        state_out["state"] = "СОГЛАСОВАНА"
+        try:
+            os.makedirs(os.path.dirname(fresh), exist_ok=True)
+            with open(fresh, "w", encoding="utf-8") as f:
+                json.dump(live, f, ensure_ascii=False)
+            subprocess.run([sys.executable, gen, "--data", fresh, "--out", root], check=True)
+
+            # Результат обязан совпасть с тем же API-снимком, на котором критик
+            # обнаружил расхождение. Иначе нельзя объявлять восстановление.
+            with open(karta_json, encoding="utf-8") as f:
+                generated_totals = json.load(f).get("totals", {})
+            keys = ("repos", "live", "okamenelosti", "forks", "commits_total")
+            mismatch = [f"{key}: ожидалось {new[key]}, получено {generated_totals.get(key)}"
+                        for key in keys if generated_totals.get(key) != new[key]]
+            if mismatch:
+                raise RuntimeError("регенерация не совпала с API-снимком: " + "; ".join(mismatch))
+
+            state_out["state"] = "СОГЛАСОВАНА"
+            state_out["diverged"] = []
+            action = "REGENERATED"
+        except Exception as e:
+            state_out["state"] = "ОСЛЕП"
+            action = "ISSUE_BLIND"
+            print(f"REGENERATION_FAILED: {e.__class__.__name__}: {e}")
+        finally:
+            if os.path.exists(fresh):
+                os.remove(fresh)
 
     json.dump(state_out, open(state_path, "w"), ensure_ascii=False, indent=1)
 
@@ -120,6 +147,8 @@ def main():
         print(f"ACTION: ISSUE_STALE |{stale_hours:.1f}h молчания (порог {STALE_HOURS}ч) — молчание = смерть органа")
     if action == "ISSUE_BLIND":
         print(f"ACTION: ISSUE_BLIND |генератор ослеп после регена: {'; '.join(diffs)} — сверь rate-limit/баг")
+    elif action == "REGENERATED":
+        print("ACTION: REGENERATED |карта пересобрана и совпала с тем же API-снимком")
 
 if __name__ == "__main__":
     main()
