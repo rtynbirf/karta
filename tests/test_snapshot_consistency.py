@@ -3,14 +3,35 @@
 import importlib.util
 import os
 import unittest
+import urllib.error
+from email.message import Message
+from unittest.mock import patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPEC = importlib.util.spec_from_file_location("karta_critic", os.path.join(ROOT, "scripts", "critic.py"))
 critic = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(critic)
 
+GEN_SPEC = importlib.util.spec_from_file_location("karta_generator", os.path.join(ROOT, "scripts", "gen_karta.py"))
+generator = importlib.util.module_from_spec(GEN_SPEC)
+GEN_SPEC.loader.exec_module(generator)
+
 
 class SnapshotConsistency(unittest.TestCase):
+    def test_rate_limit_fails_closed_instead_of_reusing_old_count(self):
+        headers = Message()
+        headers["X-RateLimit-Remaining"] = "0"
+        headers["X-RateLimit-Reset"] = "1893456000"
+        error = urllib.error.HTTPError(
+            "https://api.github.com/repos/rtynbirf/example/commits?per_page=1",
+            403, "rate limited", headers, None,
+        )
+        repos = [{"name": "example", "commits": 77}]
+        with patch.object(generator.urllib.request, "urlopen", side_effect=error):
+            with self.assertRaisesRegex(RuntimeError, "неполный снимок"):
+                generator._count_commits({"User-Agent": "test"}, repos)
+        self.assertEqual(repos[0]["commits"], 77)
+
     def test_commit_delta_after_push_is_deferred(self):
         old = {
             "totals": {"repos": 2, "live": 2, "okamenelosti": 0, "forks": 0, "commits_total": 10},
