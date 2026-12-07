@@ -37,7 +37,7 @@ CHANGELOG v3 (2026-11-19, смена СТОРОЖ — слияние по кан
 Если --data не указан и файл /tmp/rtyn/data.json существует — берётся он,
 иначе карта тянется из API сама (нужен GH_TOKEN).
 """
-import json, os, re, sys, datetime, subprocess, hashlib, urllib.error, urllib.request
+import json, os, re, sys, datetime, subprocess, hashlib, time, urllib.error, urllib.request
 
 OWNER = "rtynbirf"
 SELF_NAME = "karta"          # карта считает саму себя: решение рекогносцировки 16.11
@@ -127,24 +127,56 @@ def _api_repos(hdr, endpoint):
     return repos
 
 def _count_commits(hdr, repos):
-    """v4 (смена karta-critic, 2026-11-19): счётчик коммитов. Дыра v2-v3:
-    сырые записи /repos не несут числа коммитов — карта вечно писала 0,
-    честно помечала «ноль подозрителен», но лечить не лечила.
-    Лечение: per-repo /commits?per_page=1 + rel="last" из Link-заголовка.
-    Стоимость: ~1 запрос на репо; при rate-limit остаётся 0 (честно)."""
+    """Считает commits через Link rel=last; не подменяет сбой старым/нулевым значением.
+
+    Раньше исключение (в том числе rate-limit) молча оставляло прежний commits
+    или записывало 0. Итог выглядел как полный снимок, хотя был смесью поколений.
+    Теперь краткие сетевые сбои повторяются, а неразрешённая ошибка останавливает
+    генерацию до записи артефактов: частичный счёт не может стать «истиной».
+    """
     counted = 0
+    failures = []
     for r in repos:
-        try:
-            req = urllib.request.Request(
-                f"https://api.github.com/repos/{OWNER}/{r['name']}/commits?per_page=1",
-                headers=hdr)
-            with urllib.request.urlopen(req) as resp:
-                link = resp.headers.get("Link", "")
-            m = re.findall(r'[?&]page=(\d+)>; rel="last"', link)
-            r["commits"] = int(m[0]) if m else (0 if link else 1)
-            counted += 1
-        except Exception:
-            r["commits"] = r.get("commits", 0)
+        url = f"https://api.github.com/repos/{OWNER}/{r['name']}/commits?per_page=1"
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(url, headers=hdr)
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    link = resp.headers.get("Link", "")
+                m = re.findall(r'[?&]page=(\d+)>; rel="last"', link)
+                r["commits"] = int(m[0]) if m else (0 if link else 1)
+                counted += 1
+                break
+            except urllib.error.HTTPError as exc:
+                # Пустой репозиторий не имеет коммитов — это валидный ноль.
+                if exc.code == 409:
+                    r["commits"] = 0
+                    counted += 1
+                    break
+                remaining = exc.headers.get("X-RateLimit-Remaining", "")
+                reset = exc.headers.get("X-RateLimit-Reset", "")
+                detail = f"HTTP {exc.code}"
+                if exc.code in (403, 429):
+                    detail += f" (rate limit; remaining={remaining or '?'} reset={reset or '?'})"
+                if attempt < 2 and exc.code not in (403, 429, 404):
+                    time.sleep(2 ** attempt)
+                    continue
+                failures.append(f"{r['name']}: {detail}")
+                break
+            except (urllib.error.URLError, TimeoutError) as exc:
+                if attempt < 2:
+                    time.sleep(2 ** attempt)
+                    continue
+                failures.append(f"{r['name']}: {type(exc).__name__}: {exc}")
+                break
+        else:
+            failures.append(f"{r['name']}: исчерпаны повторы")
+    if failures:
+        raise RuntimeError(
+            "неполный снимок числа коммитов; публикация запрещена: "
+            + "; ".join(failures[:12])
+            + (f"; ещё {len(failures)-12}" if len(failures) > 12 else "")
+        )
     return counted
 
 def load_data(path):
