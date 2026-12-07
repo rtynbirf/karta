@@ -41,15 +41,18 @@ class SnapshotConsistency(unittest.TestCase):
 
     def test_repository_count_mismatch_is_never_deferred(self):
         old = {
-            "totals": {"repos": 1, "live": 1, "okamenelosti": 0, "forks": 0, "commits_total": 10},
-            "repos": [],
+            "totals": {"repos": 2, "live": 2, "okamenelosti": 0, "forks": 0, "commits_total": 10},
+            "repos": [
+                {"name": "alpha", "pushed_at": "2026-12-01T00:00:00Z"},
+                {"name": "beta", "pushed_at": "2026-12-01T00:00:00Z"},
+            ],
         }
         live = [{"name": "alpha", "pushed_at": "2026-12-08T00:00:00Z",
                  "archived": False, "fork": False, "commits": 11}]
         _, diffs, deferred = critic.compare_snapshot(old, live)
-        self.assertIn("repos: 1 → 1", diffs) if False else None
-        self.assertEqual(deferred, [])
-        self.assertTrue(any(x.startswith("commits_total:") for x in diffs))
+        self.assertEqual(deferred, ["commits_total: 10 → 11; после снимка были push в: alpha"])
+        self.assertIn("repos: 2 → 1", diffs)
+        self.assertIn("live: 2 → 1", diffs)
 
 
 if __name__ == "__main__":
