@@ -54,6 +54,7 @@ jobs:
 
       - name: КРИТИК-ФСМ — самопроверка генератора + пульс в git (v4)
         env:
+          KARTA_API_TOKEN: ${{ secrets.KARTA_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # v4: если дерево в конфликте (гонка регена с автопилотом) — критик
@@ -65,10 +66,15 @@ jobs:
           if grep -q 'ACTION: ISSUE_BLIND' /tmp/critic.out; then
             body=$(grep 'ACTION: ISSUE_BLIND' /tmp/critic.out | cut -d'|' -f2-)
             gh issue create -R ${{ github.repository }} --title "ОСЛЕП: генератор после регена ≠ API" --body "$body" || true
+          elif grep -q 'ACTION: REGENERATED' /tmp/critic.out; then
+            gh issue list -R ${{ github.repository }} --state open --json number,title \
+              -q '.[] | select(.title == "ОСЛЕП: генератор после регена ≠ API") | .number' \
+              | while read n; do gh issue close "$n" -R ${{ github.repository }} \
+                  -c "карта пересобрана и сверена с единым API-снимком (run ${{ github.run_id }})"; done
           fi
           git config user.name  "karta-critic"
           git config user.email "karta-critic@rtynbirf.local"
-          git add karta/state.json
+          git add README.md karta.json karta/state.json
           git diff --cached --quiet || git commit -m "критик: пульс $(date -u '+%Y-%m-%d %H:%M') [skip ci]"
           git pull --rebase origin main || exit 0
           git push || echo "КРИТИК: пуш пульса не прошёл — гонка, следующий тик повторит"
