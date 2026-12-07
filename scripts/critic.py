@@ -14,7 +14,7 @@
 Секретов нет: живые данные — публичный API /users/rtynbirf/repos; GH_TOKEN лишь
 повышает rate-limit. Работает и без токена.
 """
-import json, os, re, sys, subprocess, datetime, urllib.request, argparse
+import json, os, re, sys, subprocess, datetime, urllib.request, urllib.error, argparse
 
 OWNER = "rtynbirf"
 STALE_HOURS = 72
@@ -48,8 +48,14 @@ def fetch_live():
         page += 1
     out = []
     for r in repos:
-        _, clink = api(f"https://api.github.com/repos/{OWNER}/{r['name']}/commits?per_page=1")
-        commits = last_page(clink) or (0 if clink else 1)
+        try:
+            _, clink = api(f"https://api.github.com/repos/{OWNER}/{r['name']}/commits?per_page=1")
+            commits = last_page(clink) or (0 if clink else 1)
+        except urllib.error.HTTPError as e:
+            if e.code == 409:  # GitHub: пустой репозиторий
+                commits = 0
+            else:
+                raise
         out.append({"name": r["name"], "private": False, "fork": r["fork"], "archived": r["archived"],
                     "size_kb": r["size"], "commits": commits, "created_at": r["created_at"],
                     "pushed_at": r["pushed_at"], "language": r["language"], "description": r["description"]})
