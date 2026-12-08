@@ -59,9 +59,23 @@ jobs:
             fi
           done
           ok=0; fail=0
+          existing_names=$(gh release view "$TAG" -R ${{ github.repository }} --json assets -q '.assets[].name' 2>/dev/null || true)
           for f in /tmp/bundles/*; do
-            gh release upload "$TAG" "$f" -R ${{ github.repository }} --clobber \
-              && ok=$((ok+1)) || { fail=$((fail+1)); echo "$(basename "$f"): не залился"; }
+            # SAFE PUBLICATION (2026-12-09): --clobber убран. Ассеты релиза не перезаписываются:
+            #   идентичный (по размеру) — пропускается; отсутствующий — заливается;
+            #   конфликтный (другой размер = другой HEAD) — НЕ перезаписывается, loudly fail:
+            #   месяц должен расти новым тегом (канон: окаменелости это доказательства).
+            b=$(basename "$f")
+            if echo "$existing_names" | grep -qx "$b"; then
+              rsize=$(gh release view "$TAG" -R ${{ github.repository }} --json assets -q --arg n "$b" '.assets[] | select(.name==$n) | .size' 2>/dev/null || echo 0)
+              lsize=$(stat -c%s "$f")
+              if [ "$rsize" = "$lsize" ]; then
+                echo "$b: идентичен опубликованному — пропущен"; ok=$((ok+1)); continue
+              fi
+              echo "$b: конфликт размеров (remote=$rsize, local=$lsize) — НЕ перезаписан, нужен новый тег"; fail=$((fail+1)); continue
+            fi
+            gh release upload "$TAG" "$f" -R ${{ github.repository }} \
+              && ok=$((ok+1)) || { fail=$((fail+1)); echo "$b: не залился"; }
           done
           echo "ассетов залито: $ok · не залилось: $fail"
           gh release view "$TAG" -R ${{ github.repository }} --json assets -q '.assets | length'
