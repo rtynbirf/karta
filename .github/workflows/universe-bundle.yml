@@ -60,7 +60,8 @@ jobs:
           done
           ok=0; fail=0
           for f in /tmp/bundles/*; do
-            gh release upload "$TAG" "$f" -R ${{ github.repository }} --clobber \
+            asset="run-${GITHUB_RUN_ID}-$(basename "$f")"; cp "$f" "/tmp/$asset" && \
+            gh release upload "$TAG" "/tmp/$asset" -R ${{ github.repository }} \
               && ok=$((ok+1)) || { fail=$((fail+1)); echo "$(basename "$f"): не залился"; }
           done
           echo "ассетов залито: $ok · не залилось: $fail"
