@@ -54,7 +54,7 @@
 | [domovoy-tweaker](domovoy-tweaker) | ДОМОВОЙ | 291 | 6952 KB | ДОМОВОЙ / MEGA=TWEAKER — Windows tweaker as a state, not an event: change ledger, drift sentinel, per-feature undo, effect verification. PowerShell prototype. |
 | [release-vault](release-vault) | РЕВО·ЭКСПОЗИЦИИ | 287 | 6911 KB | release-vault — Шифрованное хранилище релизных ассетов |
 | [ruvson-lyrics](ruvson-lyrics) | РЕВО·ЭКСПОЗИЦИИ | 286 | 7390 KB | RUVSON — тексты 68 треков: черновики, пайплайн, финальный ZIP (пересчёт 2026-12-09) |
-| [hologram](hologram) | РОЙ·ЯЧЕЙКИ | 284 | 3528 KB | осколок знает целое: Merkle-осколки + Рид-Соломон (Целое из любых k из n), 87 репо вселенной (сверка 30.11, было 64 — РАССИНХРОН-2 закрыт журналом lex-domus), стратегия слоёв |
+| [hologram](hologram) | РОЙ·ЯЧЕЙКИ | 284 | 3528 KB | осколок знает целое: Merkle-осколки + Рид-Соломон (Целое из любых k из n), 90 репо вселенной (сверка 30.11, было 64 — РАССИНХРОН-2 закрыт журналом lex-domus), стратегия слоёв |
 | [revo](revo) | РЕВО·ЭКСПОЗИЦИИ | 282 | 12870 KB | REVO — автономный прототип метода Reve: layout → render |
 | [neutral-browser](neutral-browser) | РОЙ·ЯЧЕЙКИ | 281 | 7558 KB | Neutral Browser — НЕЙТРАЛЬНЫЙ БРАУЗЕР ПОЛЬЗОВАТЕЛЯ |
 | [combain-v2](combain-v2) | РОЙ·ЯЧЕЙКИ | 277 | 3004 KB | COMBAIN v2 — self-hosted messenger |
