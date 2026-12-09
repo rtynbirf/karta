@@ -399,7 +399,11 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     json.dump(karta, open(os.path.join(outdir, "karta.json"), "w"), ensure_ascii=False, indent=1)
     open(os.path.join(outdir, "README.md"), "w").write("\n".join(L))
-    print(f"OK: {outdir}/README.md ({len(L)} строк), {outdir}/karta.json")
+    # WCH-03: человеческая проекция karta.md пишется тем же прогоном, что и продюсер —
+    # раньше она была сиротой (штамп 2026-11-29 при живом продюсере, СВЯЗЬ-СТРАЖ
+    # поймал отставание в 221ч). Проекция = близнец README: штамп прогона внутри тела.
+    open(os.path.join(outdir, "karta.md"), "w").write("\n".join(L))
+    print(f"OK: {outdir}/README.md ({len(L)} строк), {outdir}/karta.md (проекция, штамп свежий), {outdir}/karta.json")
     print(f"живых={len(live)} окаменелостей={len(fossils)} коммитов={total_commits} кластеров={len(named)}+{len(undecoded)} нераздекод.")
     print("--- СВЕРКА ---")
     for s in сверка:
