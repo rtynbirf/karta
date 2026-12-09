@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-09T14:58:14Z",
+ "generated_at": "2026-12-09T15:12:44Z",
  "owner": "rtynbirf",
- "source": "api.github.com/user/repos (полный скоуп токена) + счёт коммитов /commits (Link): 91 репо (живые данные)",
+ "source": "api.github.com/users/rtynbirf/repos (публичная поверхность) + счёт коммитов /commits (Link): 91 репо (живые данные)",
  "rule": "ни одного выдуманного числа",
  "self_inclusion": "карта — орган вселенной, считается в территории (решение 16.11)",
  "totals": {
@@ -11,23 +11,39 @@
   "forks": 1,
   "undecoded": 25,
   "named_clusters": 10,
-  "commits_total": 21844,
-  "commits_live": 21765,
-  "size_kb": 1729664
+  "commits_total": 21854,
+  "commits_live": 21775,
+  "size_kb": 1729714
  },
  "repos": [
   {
-   "name": "polimat-hub",
+   "name": "karta",
    "private": false,
    "fork": false,
    "archived": false,
-   "size_kb": 108813,
+   "size_kb": 3478,
    "commits": 362,
-   "created_at": "2026-11-07T19:59:28Z",
-   "pushed_at": "2026-12-09T14:55:15Z",
+   "created_at": "2026-11-16T12:22:36Z",
+   "pushed_at": "2026-12-09T15:12:09Z",
    "language": "Python",
-   "description": "POLIMAT-HUB: место сверок мультиагента-архитектора. Архитектура, журнал операций, пломбы, stdlib-инструменты.",
-   "cluster": "ПОЛИМАТ-УЛЕЙ",
+   "description": "КАРТА ВСЕЛЕННОЙ rtynbirf: генерируется из живых данных API, ни одного выдуманного числа. СВЕРКА = CRITIC: расхождение карты с территорией ловится, а не прячется. Ритуалы: СВЕРКА / ВЫЖИВАНИЕ / НОЧЬ-БЕЗ-СЕТИ.",
+   "cluster": "КАРТА·АВТОПОРТРЕТ",
+   "status": "ЖИВОЙ",
+   "lfs": false,
+   "self": true
+  },
+  {
+   "name": "rtynbirf.github.io",
+   "private": false,
+   "fork": false,
+   "archived": false,
+   "size_kb": 11752,
+   "commits": 324,
+   "created_at": "2026-10-24T17:53:02Z",
+   "pushed_at": "2026-12-09T15:10:55Z",
+   "language": "HTML",
+   "description": "ЛАКОРНИЯ · MEGA-PLAYER SINGULYAR",
+   "cluster": "АККАУНТ-ОБОЛОЧКА",
    "status": "ЖИВОЙ",
    "lfs": false,
    "self": false
@@ -38,12 +54,28 @@
    "fork": false,
    "archived": false,
    "size_kb": 823577,
-   "commits": 403,
+   "commits": 404,
    "created_at": "2026-10-01T16:50:34Z",
-   "pushed_at": "2026-12-09T14:38:09Z",
+   "pushed_at": "2026-12-09T15:00:41Z",
    "language": "HTML",
    "description": "СИНГУЛЯР — пространство человеческих возможностей: общение, связь, творчество и автономные инструменты · редизайн пространственной архитектуры и мобильной адаптации связи · караоке-вселенная RUVSON · хаб + 52 двери · PWA (офлайн, без слежки)",
    "cluster": "SINGULYAR",
+   "status": "ЖИВОЙ",
+   "lfs": false,
+   "self": false
+  },
+  {
+   "name": "polimat-hub",
+   "private": false,
+   "fork": false,
+   "archived": false,
+   "size_kb": 108863,
+   "commits": 363,
+   "created_at": "2026-11-07T19:59:28Z",
+   "pushed_at": "2026-12-09T14:57:32Z",
+   "language": "Python",
+   "description": "POLIMAT-HUB: место сверок мультиагента-архитектора. Архитектура, журнал операций, пломбы, stdlib-инструменты.",
+   "cluster": "ПОЛИМАТ-УЛЕЙ",
    "status": "ЖИВОЙ",
    "lfs": false,
    "self": false
@@ -63,22 +95,6 @@
    "status": "ЖИВОЙ",
    "lfs": false,
    "self": false
-  },
-  {
-   "name": "karta",
-   "private": false,
-   "fork": false,
-   "archived": false,
-   "size_kb": 3478,
-   "commits": 357,
-   "created_at": "2026-11-16T12:22:36Z",
-   "pushed_at": "2026-12-09T13:29:48Z",
-   "language": "Python",
-   "description": "КАРТА ВСЕЛЕННОЙ rtynbirf: генерируется из живых данных API, ни одного выдуманного числа. СВЕРКА = CRITIC: расхождение карты с территорией ловится, а не прячется. Ритуалы: СВЕРКА / ВЫЖИВАНИЕ / НОЧЬ-БЕЗ-СЕТИ.",
-   "cluster": "КАРТА·АВТОПОРТРЕТ",
-   "status": "ЖИВОЙ",
-   "lfs": false,
-   "self": true
   },
   {
    "name": "nous",
@@ -668,22 +684,6 @@
    "language": "Python",
    "description": "Клетка роя cell-swarm: исполнимая модель динамики узла (уравнение ρ̇, GENESIS_EXEC, VOLATILE_META, CANCER_FILTER). stdlib-only, офлайн.",
    "cluster": "ДОКТРИНА·КАНОН",
-   "status": "ЖИВОЙ",
-   "lfs": false,
-   "self": false
-  },
-  {
-   "name": "rtynbirf.github.io",
-   "private": false,
-   "fork": false,
-   "archived": false,
-   "size_kb": 11752,
-   "commits": 321,
-   "created_at": "2026-10-24T17:53:02Z",
-   "pushed_at": "2026-12-08T20:49:31Z",
-   "language": "HTML",
-   "description": "ЛАКОРНИЯ · MEGA-PLAYER SINGULYAR",
-   "cluster": "АККАУНТ-ОБОЛОЧКА",
    "status": "ЖИВОЙ",
    "lfs": false,
    "self": false
@@ -1498,9 +1498,9 @@
   {
    "заявка": "коммитов всего",
    "заявлено": "21842",
-   "живое": "21844",
+   "живое": "21854",
    "статус": "RASSINHRON",
-   "примечание": "расхождение +2; пересчёт живым API 2026-12-09 (registry, /commits per_page=100&page=N по 91 репо) — замена переписи 2026-12-01 (16040)"
+   "примечание": "расхождение +12; пересчёт живым API 2026-12-09 (registry, /commits per_page=100&page=N по 91 репо) — замена переписи 2026-12-01 (16040)"
   },
   {
    "заявка": "именованных кластеров",

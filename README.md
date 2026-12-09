@@ -10,7 +10,7 @@
 
 # КАРТА ВСЕЛЕННОЙ RTYNBIRF
 
-> сгенерировано `2026-12-09T14:58:14Z` скриптом `scripts/gen_karta.py` (v3) из живых данных API
+> сгенерировано `2026-12-09T15:12:44Z` скриптом `scripts/gen_karta.py` (v3) из живых данных API
 > правило: **НИ ОДНОГО ВЫДУМАННОГО ЧИСЛА** — карта не пишется руками, карта считается
 > карта может отставать от территории — поэтому у карты есть раздел СВЕРКА
 
@@ -24,9 +24,9 @@
 | форки (чужая кровь, не вселенная) | 1 |
 | нераздекодированные (честная дыра карты) | 25 |
 | именованные кластеры | 10 |
-| коммитов всего | **21844** |
-| коммитов в живых репо | 21765 |
-| объём вселенной | 1689.1 МБ |
+| коммитов всего | **21854** |
+| коммитов в живых репо | 21775 |
+| объём вселенной | 1689.2 МБ |
 | карта в счёте территории | **ДА** — «karta» орган вселенной и считается (решение рекогносцировки 16.11) |
 
 ## ЖИВЫЕ РЕПО (не archived)
@@ -44,12 +44,12 @@
 | [polymath-os](polymath-os) | ПОЛИМАТ-УЛЕЙ | 510 | 9476 KB | Personal sovereign media-OS. 5-layer LFS-style self-bootstrapping repo. SINGULYAR Emergent Intent Runtime v0.6. 35 ADRs. make verify 33/33. 290 tests green. |
 | [khozyain](khozyain) | ЯДРО·ДЕКЛАРАЦИИ | 432 | 3385 KB | ХОЗЯИН ДОМА — аккаунт-уровневый автомат состояния: зелёные main, живые триггеры, ноль открытых состояний и ноль уведомлений. Слой 3 дома поверх repo-doctrine и domovoy-ritual |
 | [inv-automat](inv-automat) | НЕРАЗДЕКОДИРОВАН | 429 | 4971 KB | КОНЕЧНЫЙ АВТОМАТ инвентаризации: живой GitHub API → claims-сверка → append-only ledger → Pages-отчёт. клетка генома роя; свидетель — не автор |
-| [singulyar](singulyar) | SINGULYAR | 403 | 823577 KB | СИНГУЛЯР — пространство человеческих возможностей: общение, связь, творчество и автономные инструменты · редизайн пространственной архитектуры и мобильной адаптации связи · караоке-вселенная RUVSON · хаб + 52 двери · PWA (офлайн, без слежки) |
+| [singulyar](singulyar) | SINGULYAR | 404 | 823577 KB | СИНГУЛЯР — пространство человеческих возможностей: общение, связь, творчество и автономные инструменты · редизайн пространственной архитектуры и мобильной адаптации связи · караоке-вселенная RUVSON · хаб + 52 двери · PWA (офлайн, без слежки) |
 | [polymat-hive](polymat-hive) | ПОЛИМАТ-УЛЕЙ | 383 | 2630 KB | 🐝 Живой репозиторий-организм: экипаж автономных AI-агентов в GitHub Actions — Copilot, локальный GGUF-нейромозг или инстинкты. Открой issue — экипаж ответит. |
-| [polimat-hub](polimat-hub) | ПОЛИМАТ-УЛЕЙ | 362 | 108813 KB | POLIMAT-HUB: место сверок мультиагента-архитектора. Архитектура, журнал операций, пломбы, stdlib-инструменты. |
-| [karta](karta) ⟵ сама карта | КАРТА·АВТОПОРТРЕТ | 357 | 3478 KB | КАРТА ВСЕЛЕННОЙ rtynbirf: генерируется из живых данных API, ни одного выдуманного числа. СВЕРКА = CRITIC: расхождение карты с территорией ловится, а не прячется. Ритуалы: СВЕРКА / ВЫЖИВАНИЕ / НОЧЬ-БЕЗ-СЕТИ. |
+| [polimat-hub](polimat-hub) | ПОЛИМАТ-УЛЕЙ | 363 | 108863 KB | POLIMAT-HUB: место сверок мультиагента-архитектора. Архитектура, журнал операций, пломбы, stdlib-инструменты. |
+| [karta](karta) ⟵ сама карта | КАРТА·АВТОПОРТРЕТ | 362 | 3478 KB | КАРТА ВСЕЛЕННОЙ rtynbirf: генерируется из живых данных API, ни одного выдуманного числа. СВЕРКА = CRITIC: расхождение карты с территорией ловится, а не прячется. Ритуалы: СВЕРКА / ВЫЖИВАНИЕ / НОЧЬ-БЕЗ-СЕТИ. |
 | [cell65-host](cell65-host) | РОЙ·ЯЧЕЙКИ | 340 | 6999 KB | cell65-host — Антицензор (Chrome MV3): PAC/DNR/WebRTC-защита, hosts-блокировка, обход блокировок |
-| [rtynbirf.github.io](rtynbirf.github.io) | АККАУНТ-ОБОЛОЧКА | 321 | 11752 KB | ЛАКОРНИЯ · MEGA-PLAYER SINGULYAR |
+| [rtynbirf.github.io](rtynbirf.github.io) | АККАУНТ-ОБОЛОЧКА | 324 | 11752 KB | ЛАКОРНИЯ · MEGA-PLAYER SINGULYAR |
 | [agryp](agryp) | ЯДРО·ДЕКЛАРАЦИИ | 304 | 4402 KB | agryp — неспящий супервизор агентов уровня PID 1 |
 | [domovoy-tweaker](domovoy-tweaker) | ДОМОВОЙ | 295 | 6980 KB | ДОМОВОЙ / MEGA=TWEAKER — Windows tweaker as a state, not an event: change ledger, drift sentinel, per-feature undo, effect verification. PowerShell prototype. |
 | [ruvson-lyrics](ruvson-lyrics) | РЕВО·ЭКСПОЗИЦИИ | 294 | 7126 KB | RUVSON — тексты 68 треков: черновики, пайплайн, финальный ZIP (канон 2026-12-09) |
@@ -141,8 +141,8 @@
 - **РЕВО·ЭКСПОЗИЦИИ** (7): ruvson-lyrics, release-vault, revo, ekspozicii, ruvson, karaoke-dream, ruvson-rse2
 - **ЯДРО·ДЕКЛАРАЦИИ** (4): khozyain, agryp, free-man, door-zero
 - **ДОМОВОЙ** (4): domovoy-tweaker, domovoy, domovenok, domovoy-ritual
-- **SINGULYAR** (3): H-PE11-PHOENIX, singulyar, singulyar-llm
 - **АККАУНТ-ОБОЛОЧКА** (3): rtynbirf, .github, rtynbirf.github.io
+- **SINGULYAR** (3): H-PE11-PHOENIX, singulyar, singulyar-llm
 - **КАРТА·АВТОПОРТРЕТ** (1): karta
 - **НЕРАЗДЕКОДИРОВАН** (25): mirror-vault, nemoy-svidetel, meta, lfs-core, genesis-v05, noosetka, inv-automat, factum, index, lex-domus, relomat, phoenix-engine, repo-seed, POLYMATH-ATLAS-GESTALT-CANON, commons, invariant-manifest, code, dogovor, global-practice-atlas, kb, meta-layer-kit, fond-host, svobodny-dom, rumu, disciplina-myshleniya — карта честно признаёт, что не знает; следующий аудитор начинает отсюда
 - **ФОРК** (1): markitdown — чужая кровь в организме: учитывается отдельно, к вселенной не приплюсовывается
@@ -154,7 +154,7 @@
 | репо всего | 91 | 91 | **SUPPORTED** | пересчёт живым API 2026-12-09 (registry, /user/repos type=owner, 91 тел) — замена переписи 2026-12-01 (88 тел) |
 | живых (не archived) | 90 | 90 | **SUPPORTED** | пересчёт живым API 2026-12-09 |
 | окаменелостей (archived) | 1 | 1 | **SUPPORTED** | перепись организма 2026-12-01 (universal-agent — SEALED-архив) |
-| коммитов всего | 21842 | 21844 | **RASSINHRON** | расхождение +2; пересчёт живым API 2026-12-09 (registry, /commits per_page=100&page=N по 91 репо) — замена переписи 2026-12-01 (16040) |
+| коммитов всего | 21842 | 21854 | **RASSINHRON** | расхождение +12; пересчёт живым API 2026-12-09 (registry, /commits per_page=100&page=N по 91 репо) — замена переписи 2026-12-01 (16040) |
 | именованных кластеров | 10 | 10 | **SUPPORTED** | перепись организма 2026-12-01: 10 именованных кластеров |
 | 14913 коммитов за ноябрь 2026 | 14913 | 14913 | **SUPPORTED** | пересчёт живым API 2026-12-09: срез 01.11–01.12 по 91 репо; заявка 15.11 (2308) не подтвердилась — срез 01–16.11 = 4331 |
 | 42 полотна | — | не перепроверено этим прогоном | **UNVERIFIED_SUBMITTER_ASSERTION** | заявка 15.11 — счёт по репо-экспозициям |
