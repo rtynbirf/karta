@@ -66,12 +66,12 @@ MIRROR_MANIFEST_SHA = "b75b69b25ea1c925df1538714af61c736e0ce2cc45426282f01010e45
 # SUPPORTED / UNKNOWN / UNVERIFIED_SUBMITTER_ASSERTION / RASSINHRON.
 # Правило: новый аудит => дописать/обновить строки ЗДЕСЬ, логика не трогается.
 CLAIMS = [
-    ("репо всего", 88, "repos", "перепись организма 2026-12-01 (такт «ФОНД 71 ЕДИНЫЙ»: API /user/repos, 88 тел) — замена аудита 16.11 (69/31/38)"),
-    ("живых (не archived)", 87, "live", "перепись организма 2026-12-01"),
+    ("репо всего", 91, "repos", "пересчёт живым API 2026-12-09 (registry, /user/repos type=owner, 91 тел) — замена переписи 2026-12-01 (88 тел)"),
+    ("живых (не archived)", 90, "live", "пересчёт живым API 2026-12-09"),
     ("окаменелостей (archived)", 1, "fossils", "перепись организма 2026-12-01 (universal-agent — SEALED-архив)"),
-    ("коммитов всего", 16040, "commits", "перепись организма 2026-12-01, живой счёт через API /commits per_page=100&page=N"),
+    ("коммитов всего", 21842, "commits", "пересчёт живым API 2026-12-09 (registry, /commits per_page=100&page=N по 91 репо) — замена переписи 2026-12-01 (16040)"),
     ("именованных кластеров", 10, "clusters", "перепись организма 2026-12-01: 10 именованных кластеров"),
-    ("2308 коммитов за ноябрь 2026", None, "unverified", "заявка 15.11 — нужна выборка по датам коммитов, ритуал СВЕРКА"),
+    ("14913 коммитов за ноябрь 2026", 14913, "commits_nov", "пересчёт живым API 2026-12-09: срез 01.11–01.12 по 91 репо; заявка 15.11 (2308) не подтвердилась — срез 01–16.11 = 4331"),
     ("42 полотна", None, "unverified", "заявка 15.11 — счёт по репо-экспозициям"),
     ("офлайн живёт (девиз)", None, "offline", "зеркало волны-15 (16.11): 70 тел, все ветки и теги, издано в сейф дома release-vault (11 ассетов); дыра LFS: voice-atlas-llm"),
 ]
@@ -240,8 +240,20 @@ def main():
     def add(claim, stated, actual, status, note):
         сверка.append({"заявка": claim, "заявлено": str(stated) if stated is not None else "—",
                        "живое": str(actual), "статус": status, "примечание": note})
+    def _nov_commits():
+        # Число посчитано из файла данных (срез 01.11–01.12, живой API; доктрина v2/v3):
+        # data/karta_november_commits.json пишется прогоном СВЕРКИ, не руками.
+        p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         "data", "karta_november_commits.json")
+        if os.path.exists(p):
+            try:
+                return int(json.load(open(p, encoding="utf-8")).get("total") or 0)
+            except Exception:
+                return 0
+        return 0
     actual_map = {"repos": len(repos), "live": len(live), "fossils": len(fossils),
-                  "commits": total_commits, "clusters": len(named)}
+                  "commits": total_commits, "clusters": len(named),
+                  "commits_nov": _nov_commits()}
     for claim, stated, kind, src in CLAIMS:
         if kind == "unverified":
             add(claim, stated, "не перепроверено этим прогоном",
