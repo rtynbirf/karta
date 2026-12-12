@@ -1,16 +1,16 @@
 {
  "state": "ОСЛЕП",
- "last_run": "2026-12-11T22:29:14Z",
+ "last_run": "2026-12-12T21:06:35Z",
  "diverged": [
-  "commits_total: 22709 → 22712"
+  "commits_total: 22808 → 22812"
  ],
- "stale_hours": 25.0,
+ "stale_hours": 22.6,
  "totals": {
   "repos": 91,
   "live": 90,
   "okamenelosti": 1,
   "forks": 1,
-  "commits_total": 22712
+  "commits_total": 22812
  },
  "history": [
   {
@@ -179,6 +179,13 @@
    "state": "ОСЛЕП",
    "diffs": [
     "commits_total: 22709 → 22712"
+   ]
+  },
+  {
+   "t": "2026-12-12T21:06:35Z",
+   "state": "ОСЛЕП",
+   "diffs": [
+    "commits_total: 22808 → 22812"
    ]
   }
  ]
