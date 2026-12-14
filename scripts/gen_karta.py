@@ -52,13 +52,13 @@ LFS_REPOS = ["voice-atlas-llm"]
 # артефакт издан в сейф дома (release-vault, тег backup/zerkalo-70-2026-11-16, 11 ассетов).
 # Числа — из живого замера волны-15; при следующем росте территории отставание снова ловится в СВЕРКЕ.
 # (v3: блок возвращён из живого v1 при слиянии — v2 переписал секцию ЗЕРКАЛО статикой до волны-15.)
-MIRROR_REPOS = 70
-MIRROR_DATE = "2026-11-16"
-MIRROR_BRANCHES = 115
-MIRROR_TAGS = 293
-MIRROR_DISK_MB = 3530.4
-MIRROR_ASSET = "backup/zerkalo-70-2026-11-16"
-MIRROR_MANIFEST_SHA = "b75b69b25ea1c925df1538714af61c736e0ce2cc45426282f01010e4599f1c8c"
+MIRROR_REPOS = 91
+MIRROR_DATE = "2026-12-14"
+MIRROR_BRANCHES = 577
+MIRROR_TAGS = 434
+MIRROR_DISK_MB = 1775.7
+MIRROR_ASSET = "mirror-2026-12-14"
+MIRROR_MANIFEST_SHA = "83fd4e2b1333f2bdd50225e4519eb5607b21e0d2985b205002e2eaba0bd2e34e"
 
 # Заявки последнего полного аудита (16.11, Z.ai-переворот по master-токену)
 # и рекогносцировки (16.11 12:54 UTC, публичная поверхность).
@@ -72,8 +72,8 @@ CLAIMS = [
     ("коммитов всего", 21842, "commits", "пересчёт живым API 2026-12-09 (registry, /commits per_page=100&page=N по 91 репо) — замена переписи 2026-12-01 (16040)"),
     ("именованных кластеров", 10, "clusters", "перепись организма 2026-12-01: 10 именованных кластеров"),
     ("14913 коммитов за ноябрь 2026", 14913, "commits_nov", "пересчёт живым API 2026-12-09: срез 01.11–01.12 по 91 репо; заявка 15.11 (2308) не подтвердилась — срез 01–16.11 = 4331"),
-    ("42 полотна", None, "unverified", "заявка 15.11 — счёт по репо-экспозициям"),
-    ("офлайн живёт (девиз)", None, "offline", "зеркало волны-15 (16.11): 70 тел, все ветки и теги, издано в сейф дома release-vault (11 ассетов); дыра LFS: voice-atlas-llm"),
+    ("полотна (манифест ГАЛЕРЕИ МУЗ)", 64, "polotna", "пересчёт волны ZERKALO-91: 64 записи встроенного манифеста ГАЛЕРЕИ МУЗ в singulyar (21 живая + 43 свод); файлов МУЗЫ 65 (github.svg вне манифеста); заявка 15.11 «42 полотна» исправлена — счётчик вычислен, не заявлен"),
+    ("офлайн живёт (девиз)", None, "offline", "срез ZERKALO-91-2026-12-14: 91 тело (все ветки и теги: 577/434), релиз mirror-2026-12-14 в mirror-vault; дыра LFS закрыта (0 указателей git-lfs в HEAD всех тел); капсула-коммуникатор с verify.py в комплекте"),
 ]
 
 CLUSTER_RULES = [
@@ -251,9 +251,23 @@ def main():
             except Exception:
                 return 0
         return 0
+    def _polotna_count():
+        # волна ZERKALO-91: счётчик полотен считается из тела singulyar, не заявляется:
+        # записи встроенного манифеста ГАЛЕРЕИ МУЗ = маркеры «num» в сыром
+        # GALEREYA_MUZ.html (raw.githubusercontent — без API-квоты).
+        # 0 -> UNKNOWN по правилу нуля (метод прогона счёт не измеряет).
+        try:
+            req = urllib.request.Request(
+                f"https://raw.githubusercontent.com/{OWNER}/singulyar/HEAD/GALEREYA_MUZ.html")
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return len(re.findall(r'"num"', r.read().decode("utf-8")))
+        except Exception:
+            return 0
+
     actual_map = {"repos": len(repos), "live": len(live), "fossils": len(fossils),
                   "commits": total_commits, "clusters": len(named),
-                  "commits_nov": _nov_commits()}
+                  "commits_nov": _nov_commits(),
+                  "polotna": _polotna_count()}
     for claim, stated, kind, src in CLAIMS:
         if kind == "unverified":
             add(claim, stated, "не перепроверено этим прогоном",
