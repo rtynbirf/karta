@@ -15,5 +15,22 @@
    "P09"
   ],
   "report": "sverka/otchet-2026-12-15.md"
+ },
+ {
+  "ts": "2026-12-15T07:56:20Z",
+  "map_stamp": "2026-12-13T20:26:35Z",
+  "verdicts": {
+   "SUPPORTED": 13,
+   "CONTRADICTED": 0,
+   "MIXED": 3,
+   "NOT_RUN": 2
+  },
+  "contradictions": [],
+  "mixed": [
+   "P07",
+   "P08",
+   "P09"
+  ],
+  "report": "sverka/otchet-2026-12-15.md"
  }
 ]
