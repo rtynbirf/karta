@@ -28,6 +28,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add sverka/ || true
           git commit -m "сверка-автомат: такт $(date -u +%Y-%m-%d) · вердикты в sverka/ledger.json" || echo "нет изменений"
+          git pull --rebase origin "$(git branch --show-current)"
           git push
       - name: Гейт такта (красный флаг при CONTRADICTED)
         run: |
