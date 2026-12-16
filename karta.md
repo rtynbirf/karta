@@ -1,6 +1,6 @@
 # КАРТА ВСЕЛЕННОЙ RTYNBIRF
 
-> сгенерировано `2026-12-16T16:21:05Z` скриптом `scripts/gen_karta.py` (v3) из живых данных API
+> сгенерировано `2026-12-16T16:21:34Z` скриптом `scripts/gen_karta.py` (v3) из живых данных API
 > правило: **НИ ОДНОГО ВЫДУМАННОГО ЧИСЛА** — карта не пишется руками, карта считается
 > карта может отставать от территории — поэтому у карты есть раздел СВЕРКА
 
@@ -14,8 +14,8 @@
 | форки (чужая кровь, не вселенная) | 1 |
 | нераздекодированные (честная дыра карты) | 25 |
 | именованные кластеры | 10 |
-| коммитов всего | **27030** |
-| коммитов в живых репо | 27030 |
+| коммитов всего | **27035** |
+| коммитов в живых репо | 27035 |
 | объём вселенной | 1646.0 МБ |
 | карта в счёте территории | **ДА** — «karta» орган вселенной и считается (решение рекогносцировки 16.11) |
 
@@ -23,10 +23,10 @@
 
 | репо | кластер | коммитов | размер | назначение (описание API) |
 |---|---|---|---|---|
-| [rtynbirf](rtynbirf) | АККАУНТ-ОБОЛОЧКА | 1237 | 40141 KB | ЧЕЛОВЕК=АККАУНТ=PID1 · ПОЛИМАТ=МУЛЬТИАГЕНТ · живая кузня: рой агентов, офлайн-вселенная, ни одного стороннего виджета |
+| [rtynbirf](rtynbirf) | АККАУНТ-ОБОЛОЧКА | 1239 | 40141 KB | ЧЕЛОВЕК=АККАУНТ=PID1 · ПОЛИМАТ=МУЛЬТИАГЕНТ · живая кузня: рой агентов, офлайн-вселенная, ни одного стороннего виджета |
 | [.github](.github) | АККАУНТ-ОБОЛОЧКА | 1036 | 6912 KB | инженерный хаб аккаунта rtynbirf: законы, протоколы, раунды |
 | [index](index) | НЕРАЗДЕКОДИРОВАН | 797 | 73550 KB | SSOT-хаб: реестр проектов, проверенные SHA, конституция веса |
-| [cell-swarm](cell-swarm) | РОЙ·ЯЧЕЙКИ | 792 | 6793 KB | РОЙ (Cell Swarm) — сингулярная эмерджентная архитектура: клетка, окно, указатели, храповик, семя |
+| [cell-swarm](cell-swarm) | РОЙ·ЯЧЕЙКИ | 793 | 6793 KB | РОЙ (Cell Swarm) — сингулярная эмерджентная архитектура: клетка, окно, указатели, храповик, семя |
 | [polymath-multiagent](polymath-multiagent) | ПОЛИМАТ-УЛЕЙ | 692 | 4858 KB | 🧠 Полимат = Мультиагент — параллельная оркестрация ИИ-агентов, где одно другое не исключает / Parallel multi-agent orchestration: skills complement, never exclude |
 | [repo-doctrine](repo-doctrine) | ДОКТРИНА·КАНОН | 637 | 6123 KB | Доктрина настройки GitHub-репозиториев: человеком для человека. Чек-листы флагов, защита веток, токены, конвенции агентов, аварийные процедуры, карта аккаунта. |
 | [H-PE11-PHOENIX](H-PE11-PHOENIX) | SINGULYAR | 611 | 18022 KB | PHOENIX-11: ворклог операций TH-* (журнал неповторимых результатов), сборки WinPE, сессии. Правила ведения — в rtynbirf/repo-doctrine. |
@@ -36,7 +36,7 @@
 | [khozyain](khozyain) | ЯДРО·ДЕКЛАРАЦИИ | 507 | 3358 KB | ХОЗЯИН ДОМА — аккаунт-уровневый автомат состояния: зелёные main, живые триггеры, ноль открытых состояний и ноль уведомлений. Слой 3 дома поверх repo-doctrine и domovoy-ritual |
 | [inv-automat](inv-automat) | НЕРАЗДЕКОДИРОВАН | 496 | 4619 KB | КОНЕЧНЫЙ АВТОМАТ инвентаризации: живой GitHub API → claims-сверка → append-only ledger → Pages-отчёт. клетка генома роя; свидетель — не автор |
 | [polimat-hub](polimat-hub) | ПОЛИМАТ-УЛЕЙ | 454 | 109728 KB | POLIMAT-HUB: место сверок мультиагента-архитектора. Архитектура, журнал операций, пломбы, stdlib-инструменты. |
-| [karta](karta) ⟵ сама карта | КАРТА·АВТОПОРТРЕТ | 436 | 3780 KB | КАРТА ВСЕЛЕННОЙ rtynbirf: генерируется из живых данных API, ни одного выдуманного числа. СВЕРКА = CRITIC: расхождение карты с территорией ловится, а не прячется. Ритуалы: СВЕРКА / ВЫЖИВАНИЕ / НОЧЬ-БЕЗ-СЕТИ. |
+| [karta](karta) ⟵ сама карта | КАРТА·АВТОПОРТРЕТ | 437 | 3780 KB | КАРТА ВСЕЛЕННОЙ rtynbirf: генерируется из живых данных API, ни одного выдуманного числа. СВЕРКА = CRITIC: расхождение карты с территорией ловится, а не прячется. Ритуалы: СВЕРКА / ВЫЖИВАНИЕ / НОЧЬ-БЕЗ-СЕТИ. |
 | [polymat-hive](polymat-hive) | ПОЛИМАТ-УЛЕЙ | 436 | 2669 KB | 🐝 Живой репозиторий-организм: экипаж автономных AI-агентов в GitHub Actions — Copilot, локальный GGUF-нейромозг или инстинкты. Открой issue — экипаж ответит. |
 | [cell65-host](cell65-host) | РОЙ·ЯЧЕЙКИ | 413 | 6760 KB | cell65-host — Антицензор (Chrome MV3): PAC/DNR/WebRTC-защита, hosts-блокировка, обход блокировок |
 | [rtynbirf.github.io](rtynbirf.github.io) | АККАУНТ-ОБОЛОЧКА | 380 | 11958 KB | RTYNBIRF LΛBS — 91 Worlds. One Organism. · фасад вселенной rtynbirf · LACORNIA player (быв. ЛАКОРНИЯ · MEGA-PLAYER SINGULYAR) |
@@ -52,8 +52,8 @@
 | [neutral-browser](neutral-browser) | РОЙ·ЯЧЕЙКИ | 335 | 7614 KB | Neutral Browser — НЕЙТРАЛЬНЫЙ БРАУЗЕР ПОЛЬЗОВАТЕЛЯ |
 | [ekspozicii](ekspozicii) | РЕВО·ЭКСПОЗИЦИИ | 332 | 15895 KB | КНИГА ЭКСПОЗИЦИЙ |
 | [cell-rs](cell-rs) | РОЙ·ЯЧЕЙКИ | 329 | 5695 KB | Первая Rust-клетка роя: ядро контура сверки — Tolerance/reconcile/Phase, sha256, байт-цепь. Кровь одна во всех телах. |
-| [lean-canon](lean-canon) | ДОКТРИНА·КАНОН | 317 | 12041 KB | КНИГА LEAN-КАНОНА |
 | [domovoy](domovoy) | ДОМОВОЙ | 317 | 19383 KB | КНИГА ДОМОВОГО |
+| [lean-canon](lean-canon) | ДОКТРИНА·КАНОН | 317 | 12041 KB | КНИГА LEAN-КАНОНА |
 | [free-man](free-man) | ЯДРО·ДЕКЛАРАЦИИ | 316 | 2646 KB | FREE MAN 0.2.2 — browser autonomy for Chrome MV3. 108 tracker/ads/CNAME domains blocked 100% on-device. No account, no cloud, no telemetry. |
 | [github-doctrine](github-doctrine) | ДОКТРИНА·КАНОН | 314 | 5463 KB | КНИГА ДОКТРИНЫ |
 | [karaoke-dream](karaoke-dream) | РЕВО·ЭКСПОЗИЦИИ | 314 | 6368 KB | Браузерное караоке мечты: неон, гид-вокал, оценка голоса в реальном времени и Зелёный коридор — тональность подстраивается под певца. Vanilla JS + WebAudio, zero-dependency. |
@@ -71,14 +71,14 @@
 | [assembly-protocol](assembly-protocol) | ДОКТРИНА·КАНОН | 275 | 2932 KB | Верификация через исполнение: протокол сборки v7. Двое независимых исполнителей, шесть вердиктов, ЗАПЛАТ-6. Место второго исполнителя свободно. |
 | [dogovor](dogovor) | НЕРАЗДЕКОДИРОВАН | 254 | 2684 KB | Договор агента: правила, которыми роя связывает себя сам. Правило = карточка 6 строк + автомат. Страж на каждый пуш. |
 | [nous](nous) | РОЙ·ЯЧЕЙКИ | 243 | 5642 KB | НОУС — эмерджентное сингулярное репо: конституция для человека и агентов, ТЗ форжа ISO, дорожная карта, контур исполнения |
-| [meta](meta) | НЕРАЗДЕКОДИРОВАН | 239 | 1804 KB | МЕТА-КАРТА вселенной из публичного API. Подделка = красный CI. |
 | [lfs-core](lfs-core) | НЕРАЗДЕКОДИРОВАН | 239 | 3324 KB | Испытательный стенд автономного агента: цель/обязательство/пересмотр измеряются, а не декларируются. Канон v0.7 (main) + летопись v0.3→v0.7 (теги). |
+| [meta](meta) | НЕРАЗДЕКОДИРОВАН | 239 | 1804 KB | МЕТА-КАРТА вселенной из публичного API. Подделка = красный CI. |
 | [global-practice-atlas](global-practice-atlas) | НЕРАЗДЕКОДИРОВАН | 231 | 3448 KB | Глобальный атлас практик 2026 (v1.6): 1145 живых позиций из 1154 строк, 9 поглощений с сохранением строк; РЕЛОМАТ 43/43 · 11/11; сверка полным текстом PDF; open_fields=0 |
 | [lex-naturae](lex-naturae) | ДОКТРИНА·КАНОН | 225 | 2953 KB | Lex Naturae — claim/evidence ledger. Separates observations from hypotheses, philosophical principles and institutional rules. Machine-verifiable: CSV cell extraction, excerpt verification, SHA-256 artifact integrity, unit ranges, graph conflict detection. v0.7 — audited by Z.ai, 70/70 tests, BOM-tolerant. |
 | [door-zero](door-zero) | ЯДРО·ДЕКЛАРАЦИИ | 223 | 2931 KB | Door Zero: дверь без контента. PID 0 системы: удаление ломает boot. GET -> 204, POST/PUT -> 403 Void. |
 | [fond-host](fond-host) | НЕРАЗДЕКОДИРОВАН | 218 | 2591 KB | CORS-хост минус-фонда дома (Н-10 · ADR-0007): Pages отдаёт ACAO:* для лестницы WebAudio плееров |
 | [polimat-task174](polimat-task174) | ПОЛИМАТ-УЛЕЙ | 217 | 15503 KB | ПОЛИМАТ · TASK174 — протокол проверки канона по строкам: пломбы sha256, ловушки, Б25.8 приёмка чужаком. Канон v5.1.2 [В]; «ключ внутри» [О]; «протокол работает» [Н]. Прогон 3 — связка красной нити. |
-| [relomat](relomat) | НЕРАЗДЕКОДИРОВАН | 197 | 2046 KB | РЕЛОМАТ — канон типизированных отношений как конечный детерминированный автомат: SAME, IS-A, PART-OF, TOOL-OF, METHOD-OF, RELATED, COMPLEMENTARY, MEMBER-OF, INSTANCE, FRAMEWORK · stdlib · unittest 11/11 |
+| [relomat](relomat) | НЕРАЗДЕКОДИРОВАН | 198 | 2046 KB | РЕЛОМАТ — канон типизированных отношений как конечный детерминированный автомат: SAME, IS-A, PART-OF, TOOL-OF, METHOD-OF, RELATED, COMPLEMENTARY, MEMBER-OF, INSTANCE, FRAMEWORK · stdlib · unittest 11/11 |
 | [genesis-v05](genesis-v05) | НЕРАЗДЕКОДИРОВАН | 174 | 1257 KB | GENESIS v0.5: Operator Genesis + неподвижная точка x*=T(x*) — метаоператор M, Ψ-эмерджентность, Reconcile, свидетель W; 31 тест; CI eженедельно |
 | [global-video-platforms-registry](global-video-platforms-registry) | АТЛАСЫ·ЭПОХИ | 173 | 6015 KB | Верифицированный реестр 1071 видеоплатформ (1032 активных) — окт 2026. CSV/JSON/XLSX/PDF + методология + evidence |
 | [nemoy-svidetel](nemoy-svidetel) | НЕРАЗДЕКОДИРОВАН | 172 | 1840 KB | НЕМОЙ СВИДЕТЕЛЬ · Genesis Engine — свидетель = сведёт. Branch Reconciliation Engine v0.8.3: неразрушающее сведение ветвей становления. H_до ⊆ H_после. |
@@ -89,14 +89,14 @@
 | [windows-chronicle](windows-chronicle) | АТЛАСЫ·ЭПОХИ | 163 | 4392 KB | Полная хроника Microsoft Windows 1985-2026: все версии, боли пользователей, продвижение, рейтинг двух полюсов |
 | [language-through-the-ages](language-through-the-ages) | АТЛАСЫ·ЭПОХИ | 162 | 7082 KB | Язык сквозь эпохи — автономная HTML-экспозиция: семь способов мыслить язык (7 эпох × 7 гарнитур, эпистемические комментарии) |
 | [POLYMATH-ATLAS-GESTALT-CANON](POLYMATH-ATLAS-GESTALT-CANON) | НЕРАЗДЕКОДИРОВАН | 161 | 3722 KB | Полимат-Атлас-Гештальт-Канон: Lean 4 формальный канон (301 модуль, 55388 строк, 2916 теорем). Дом=автомат: CI исполняет Устав — сборка, аксиомный свип ⊆ {propext, choice, Quot.sound}, отчёт, вычислимое зеркало. |
-| [rent-mechanism-q43](rent-mechanism-q43) | АТЛАСЫ·ЭПОХИ | 160 | 5484 KB | Рентный механизм: ядро Q43 v2, шесть законов L1-L6, инвариант I_K. Машинная программа R11-R49 (наблюдение -> атака -> патч). |
 | [red-thread-debt-audit](red-thread-debt-audit) | ДОКТРИНА·КАНОН | 160 | 13770 KB | КРАСНАЯ НИТЬ — аудит динамики суверенного долга: долговая яма = рента. Канон v8.0, матрица переходов 230×17 (10 кейсов), кросс-слой R10 (VA1–VA5, PB1–PB6), движок КОЛЬЦО-1 v1–v8. FACT/CALCULATED/MODEL/UNKNOWN разведены. Наблюдательное исследование. |
+| [rent-mechanism-q43](rent-mechanism-q43) | АТЛАСЫ·ЭПОХИ | 160 | 5484 KB | Рентный механизм: ядро Q43 v2, шесть законов L1-L6, инвариант I_K. Машинная программа R11-R49 (наблюдение -> атака -> патч). |
 | [yazyk-skvoz-epohi](yazyk-skvoz-epohi) | АТЛАСЫ·ЭПОХИ | 157 | 2859 KB | Язык сквозь эпохи · Дом-Автомат v21 — семиэпохальное эссе, построенное как детерминированный конечный автомат (DFA). Seven epochs × seven cyrillic fonts × three story layers, shipped as a finite automaton. |
 | [polymath-gen](polymath-gen) | ПОЛИМАТ-УЛЕЙ | 154 | 14553 KB | ПОЛИМАТ-ГЕН: автономный медиа-агент — задание человека -> промпт -> изображение/видео -> самокритика -> доработка. LLM-мозг + open-source руки (ComfyUI/FLUX/Wan2.2) |
 | [uace-pml](uace-pml) | ПОЛИМАТ-УЛЕЙ | 152 | 9000 KB | UACE x PML — Universal AI Chat Exporter (Evidence First, PML-PANEL 1.0 / PML-STRUCT canon). Final: v29.0.1-evidence |
 | [domovenok](domovenok) | ДОМОВОЙ | 151 | 4654 KB | 🏠 Командный центр дома: задачи, комнаты, расходы и индекс порядка. Next.js 16 · TypeScript · Prisma · Vitest · зелёный CI |
-| [polymath-atlas-v107](polymath-atlas-v107) | ПОЛИМАТ-УЛЕЙ | 149 | 5889 KB | POLYMATH-ATLAS v107.1-FINAL — honest evidence-audit framework in Lean 4. VERIFIED ENGINEERING FRAMEWORK (prototype), not a theorem prover. Open verification protocol in README. |
 | [domovoy-ritual](domovoy-ritual) | ДОМОВОЙ | 149 | 2680 KB | Ритуал дома как конечный автомат: поработал → сделал → убрал за собой. S0-покой гарантирован. FSM: устав + исполняемый автомат (stdlib-only). |
+| [polymath-atlas-v107](polymath-atlas-v107) | ПОЛИМАТ-УЛЕЙ | 149 | 5889 KB | POLYMATH-ATLAS v107.1-FINAL — honest evidence-audit framework in Lean 4. VERIFIED ENGINEERING FRAMEWORK (prototype), not a theorem prover. Open verification protocol in README. |
 | [repo-seed](repo-seed) | НЕРАЗДЕКОДИРОВАН | 148 | 2250 KB | Зерно дома: шаблон новорождённого — мембрана+CI+закон рождения (принцип №7 канона 27). Use this template → оснащённый орган. |
 | [os-forge](os-forge) | РОЙ·ЯЧЕЙКИ | 147 | 5600 KB | OS-FORGE v0.1.1 — самодостаточный автономный батник: карта среды (железо+ОС по фактам) → решение → сеть (репозиторий пунктов) → сборка актуальной ОС → готовый ISO с манифестом. Windows (cmd+PowerShell) и Linux (bash+xorriso). Ноль прав администратора. |
 | [meta-layer-kit](meta-layer-kit) | НЕРАЗДЕКОДИРОВАН | 146 | 1706 KB | meta-layer-kit: единый ZIP набора мета-управления |
@@ -105,8 +105,8 @@
 | [rumu](rumu) | НЕРАЗДЕКОДИРОВАН | 141 | 3109 KB | ⚡ СИНГУЛЯР РУМУ — Sovereign BL/GL Streaming. P2P+autopilot, NO corporate. 249 тайтлов. Держатель имени; код — веткой rumu в singulyar. (Восстановлен Полиматом из пломбы polimat-vault 2026-11-08) |
 | [polymath-atlas](polymath-atlas) | ПОЛИМАТ-УЛЕЙ | 140 | 9265 KB | Operational System Atlas - Lean 4 Gestalt audit: 7 modules, zero sorry, verbatim imperial session archive |
 | [linguistic-code](linguistic-code) | АТЛАСЫ·ЭПОХИ | 133 | 2563 KB | Самодостаточный философский артефакт о языке, теле и опыте. δ requires body. |
-| [uace-polymat](uace-polymat) | ПОЛИМАТ-УЛЕЙ | 130 | 2287 KB | UACE x PML — POLYMAT UNIFIED userscripts + Cookie Vault MV3 extension. 0 network. Machine-verified releases. |
 | [noosetka](noosetka) | НЕРАЗДЕКОДИРОВАН | 130 | 2527 KB | НООСЕТКА · ПУЛЬТ МИРОВ — бейдж-виджет дома: состояние миров вымеряется, не декларируется. GHOST → WIRE → LIVE → READY · REVE: layout → render |
+| [uace-polymat](uace-polymat) | ПОЛИМАТ-УЛЕЙ | 130 | 2287 KB | UACE x PML — POLYMAT UNIFIED userscripts + Cookie Vault MV3 extension. 0 network. Machine-verified releases. |
 | [web-evolution-1991-2026](web-evolution-1991-2026) | АТЛАСЫ·ЭПОХИ | 130 | 5751 KB | Эволюция Веба 1991→2026 — автономная HTML-экспозиция: 5 эпох, таймлайн, WCAG+APCA, один файл 267 КБ, ноль внешних запросов |
 | [universal-agent](universal-agent) | РОЙ·ЯЧЕЙКИ | 102 | 5580 KB | Универсальный Целостный Агент (ЦУА) v0.x — историческое тело мозга; с 0.6.0 слит в polymath-multiagent/universal. Архив происхождения. |
 | [mirror-vault](mirror-vault) | НЕРАЗДЕКОДИРОВАН | 76 | 639 KB | Зеркало-хранилище аккаунта rtynbirf: release-активы = части полного зеркала. Сборка: скачать все активы release mirror-2026-12-01 в одну папку, bash СОБРАТЬ-ЗЕРКАЛО.sh |
@@ -131,10 +131,10 @@
 - **РЕВО·ЭКСПОЗИЦИИ** (7): revo, ruvson-lyrics, release-vault, ekspozicii, karaoke-dream, ruvson, ruvson-rse2
 - **ЯДРО·ДЕКЛАРАЦИИ** (4): khozyain, agryp, free-man, door-zero
 - **ДОМОВОЙ** (4): domovoy-tweaker, domovoy, domovenok, domovoy-ritual
-- **SINGULYAR** (3): H-PE11-PHOENIX, singulyar, singulyar-llm
 - **АККАУНТ-ОБОЛОЧКА** (3): rtynbirf, .github, rtynbirf.github.io
+- **SINGULYAR** (3): H-PE11-PHOENIX, singulyar, singulyar-llm
 - **КАРТА·АВТОПОРТРЕТ** (1): karta
-- **НЕРАЗДЕКОДИРОВАН** (25): code, POLYMATH-ATLAS-GESTALT-CANON, index, repo-seed, phoenix-engine, invariant-manifest, meta, factum, relomat, meta-layer-kit, fond-host, commons, nemoy-svidetel, lfs-core, kb, dogovor, genesis-v05, global-practice-atlas, noosetka, rumu, mirror-vault, disciplina-myshleniya, svobodny-dom, inv-automat, lex-domus — карта честно признаёт, что не знает; следующий аудитор начинает отсюда
+- **НЕРАЗДЕКОДИРОВАН** (25): code, commons, disciplina-myshleniya, dogovor, factum, fond-host, genesis-v05, global-practice-atlas, index, inv-automat, invariant-manifest, kb, lex-domus, lfs-core, meta, meta-layer-kit, mirror-vault, nemoy-svidetel, noosetka, phoenix-engine, POLYMATH-ATLAS-GESTALT-CANON, relomat, repo-seed, rumu, svobodny-dom — карта честно признаёт, что не знает; следующий аудитор начинает отсюда
 - **ФОРК** (1): markitdown — чужая кровь в организме: учитывается отдельно, к вселенной не приплюсовывается
 
 ## СВЕРКА: ЗАЯВКИ ПРОШЛОГО АУДИТА ПРОТИВ ЖИВОЙ ТЕРРИТОРИИ
@@ -144,7 +144,7 @@
 | репо всего | 91 | 91 | **SUPPORTED** | пересчёт живым API 2026-12-09 (registry, /user/repos type=owner, 91 тел) — замена переписи 2026-12-01 (88 тел) |
 | живых (не archived) | 90 | 91 | **RASSINHRON** | расхождение +1; пересчёт живым API 2026-12-09 |
 | окаменелостей (archived) | 1 | 0 | **UNKNOWN** | метод этого прогона счёт не измеряет (ноль — не расхождение); перепись организма 2026-12-01 (universal-agent — SEALED-архив) |
-| коммитов всего | 23717 | 27030 | **RASSINHRON** | расхождение +3313; пересчёт живым API 2026-12-15 (полный Link-счёт /commits по 91 телу, такт polimat-zai) — замена пересчёта 2026-12-09 (21842) |
+| коммитов всего | 23717 | 27035 | **RASSINHRON** | расхождение +3318; пересчёт живым API 2026-12-15 (полный Link-счёт /commits по 91 телу, такт polimat-zai) — замена пересчёта 2026-12-09 (21842) |
 | именованных кластеров | 10 | 10 | **SUPPORTED** | перепись организма 2026-12-01: 10 именованных кластеров |
 | 14913 коммитов за ноябрь 2026 | 14913 | 14913 | **SUPPORTED** | пересчёт живым API 2026-12-09: срез 01.11–01.12 по 91 репо; заявка 15.11 (2308) не подтвердилась — срез 01–16.11 = 4331 |
 | полотна (манифест ГАЛЕРЕИ МУЗ) | 64 | 64 | **SUPPORTED** | пересчёт волны ZERKALO-91: 64 записи встроенного манифеста ГАЛЕРЕИ МУЗ в singulyar (21 живая + 43 свод); файлов МУЗЫ 65 (github.svg вне манифеста); заявка 15.11 «42 полотна» исправлена — счётчик вычислен, не заявлен |
