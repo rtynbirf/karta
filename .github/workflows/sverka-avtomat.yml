@@ -1,0 +1,43 @@
+# СВЕРКА-АВТОМАТ — еженедельный такт: карта сверяет себя с живой территорией.
+# Рождено волной «ДОМ НА АВТОПИЛОТЕ» (2026-12-15) из прототипа внешнего аудитора
+# другого вида (волна-14): напоминание sverka-ротации получило исполнителя.
+# Мир: PCAOB — заявление без пробы недействительно; своё: заявление читается
+# из этого же коммита (karta.json/karta.md), живое — из API/raw/Pages,
+# вердикты lex-naturae, журнал append-only, issue при расхождении.
+name: сверка-автомат (карта против территории)
+on:
+  schedule:
+    - cron: "23 4 * * 3"   # среда, 04:23 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  sverka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # канон М-28
+      - name: "СВЕРКА-АВТОМАТ: пробы против живой территории"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 sverka/avtpilot_sverka.py
+      - name: Журнал и отчёт такта (append-only коммит)
+        run: |
+          git config user.name "sverka-avtomat (дом)"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sverka/ || true
+          git commit -m "сверка-автомат: такт $(date -u +%Y-%m-%d) · вердикты в sverka/ledger.json" || echo "нет изменений"
+          git pull --rebase -X theirs origin "$(git branch --show-current)"
+          git push
+      - name: Гейт такта (красный флаг при CONTRADICTED)
+        run: |
+          python3 - <<'GATE'
+          import json, sys
+          led = json.load(open("sverka/ledger.json"))
+          last = led[-1]
+          v = last["verdicts"]
+          print(f"вердикт такта: SUPPORTED {v.get('SUPPORTED')} · CONTRADICTED {v.get('CONTRADICTED')} · "
+                f"MIXED {v.get('MIXED')} · NOT_RUN {v.get('NOT_RUN')}")
+          sys.exit(1 if v.get("CONTRADICTED") else 0)
+          GATE

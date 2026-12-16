@@ -41,24 +41,26 @@ import json, os, re, sys, datetime, subprocess, hashlib, urllib.error, urllib.re
 
 OWNER = "rtynbirf"
 SELF_NAME = "karta"          # карта считает саму себя: решение рекогносцировки 16.11
-OUT_DEFAULT = "/home/z/my-project/download/karta"
+OUT_DEFAULT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # корень тела karta: WCH-06, ранее сюда просочился абсолютный путь чужой песочницы — на любом runner падал в сиротскую ./karta (корень WCH-03)
 
 # Найдено сканом зеркал 2026-11-16 (git show HEAD:.gitattributes | grep filter=lfs).
 # Это факты, а не выдумка; при следующей генерации скан повторить.
-LFS_REPOS = ["voice-atlas-llm"]
+LFS_REPOS = []  # волна ZERKALO-91 (2026-12-14): указателей git-lfs в HEAD всех 91 тел — 0,
+# заявка «voice-atlas-llm» устарела (улика .gitattributes — в core/ капсулы-коммуникатора);
+# живой контроль дыр — СВЕРКА-АВТОМАТ (sverka/avtpilot_sverka.py, P08)
 
 # Факты зеркала: первое дело — 69 тел @ 2026-11-16 (karta родилась позже и в него не попала);
 # перезеркалено волной-15 по слову Хозяина «ДЕЛАЙ КАК ХОЧЕШЬ»: 70 тел, все ветки и теги,
 # артефакт издан в сейф дома (release-vault, тег backup/zerkalo-70-2026-11-16, 11 ассетов).
 # Числа — из живого замера волны-15; при следующем росте территории отставание снова ловится в СВЕРКЕ.
 # (v3: блок возвращён из живого v1 при слиянии — v2 переписал секцию ЗЕРКАЛО статикой до волны-15.)
-MIRROR_REPOS = 70
-MIRROR_DATE = "2026-11-16"
-MIRROR_BRANCHES = 115
-MIRROR_TAGS = 293
-MIRROR_DISK_MB = 3530.4
-MIRROR_ASSET = "backup/zerkalo-70-2026-11-16"
-MIRROR_MANIFEST_SHA = "b75b69b25ea1c925df1538714af61c736e0ce2cc45426282f01010e4599f1c8c"
+MIRROR_REPOS = 91
+MIRROR_DATE = "2026-12-14"
+MIRROR_BRANCHES = 577
+MIRROR_TAGS = 434
+MIRROR_DISK_MB = 1775.7
+MIRROR_ASSET = "mirror-2026-12-14"
+MIRROR_MANIFEST_SHA = "83fd4e2b1333f2bdd50225e4519eb5607b21e0d2985b205002e2eaba0bd2e34e"
 
 # Заявки последнего полного аудита (16.11, Z.ai-переворот по master-токену)
 # и рекогносцировки (16.11 12:54 UTC, публичная поверхность).
@@ -66,14 +68,14 @@ MIRROR_MANIFEST_SHA = "b75b69b25ea1c925df1538714af61c736e0ce2cc45426282f01010e45
 # SUPPORTED / UNKNOWN / UNVERIFIED_SUBMITTER_ASSERTION / RASSINHRON.
 # Правило: новый аудит => дописать/обновить строки ЗДЕСЬ, логика не трогается.
 CLAIMS = [
-    ("репо всего", 88, "repos", "перепись организма 2026-12-01 (такт «ФОНД 71 ЕДИНЫЙ»: API /user/repos, 88 тел) — замена аудита 16.11 (69/31/38)"),
-    ("живых (не archived)", 87, "live", "перепись организма 2026-12-01"),
+    ("репо всего", 91, "repos", "пересчёт живым API 2026-12-09 (registry, /user/repos type=owner, 91 тел) — замена переписи 2026-12-01 (88 тел)"),
+    ("живых (не archived)", 90, "live", "пересчёт живым API 2026-12-09"),
     ("окаменелостей (archived)", 1, "fossils", "перепись организма 2026-12-01 (universal-agent — SEALED-архив)"),
-    ("коммитов всего", 16040, "commits", "перепись организма 2026-12-01, живой счёт через API /commits per_page=100&page=N"),
+    ("коммитов всего", 23717, "commits", "пересчёт живым API 2026-12-15 (полный Link-счёт /commits по 91 телу, такт polimat-zai) — замена пересчёта 2026-12-09 (21842)"),
     ("именованных кластеров", 10, "clusters", "перепись организма 2026-12-01: 10 именованных кластеров"),
-    ("2308 коммитов за ноябрь 2026", None, "unverified", "заявка 15.11 — нужна выборка по датам коммитов, ритуал СВЕРКА"),
-    ("42 полотна", None, "unverified", "заявка 15.11 — счёт по репо-экспозициям"),
-    ("офлайн живёт (девиз)", None, "offline", "зеркало волны-15 (16.11): 70 тел, все ветки и теги, издано в сейф дома release-vault (11 ассетов); дыра LFS: voice-atlas-llm"),
+    ("14913 коммитов за ноябрь 2026", 14913, "commits_nov", "пересчёт живым API 2026-12-09: срез 01.11–01.12 по 91 репо; заявка 15.11 (2308) не подтвердилась — срез 01–16.11 = 4331"),
+    ("полотна (манифест ГАЛЕРЕИ МУЗ)", 64, "polotna", "пересчёт волны ZERKALO-91: 64 записи встроенного манифеста ГАЛЕРЕИ МУЗ в singulyar (21 живая + 43 свод); файлов МУЗЫ 65 (github.svg вне манифеста); заявка 15.11 «42 полотна» исправлена — счётчик вычислен, не заявлен"),
+    ("офлайн живёт (девиз)", None, "offline", "срез ZERKALO-91-2026-12-14: 91 тело (все ветки и теги: 577/434), релиз mirror-2026-12-14 в mirror-vault; дыра LFS закрыта (0 указателей git-lfs в HEAD всех тел); капсула-коммуникатор с verify.py в комплекте"),
 ]
 
 CLUSTER_RULES = [
@@ -127,12 +129,9 @@ def _api_repos(hdr, endpoint):
     return repos
 
 def _count_commits(hdr, repos):
-    """v4 (смена karta-critic, 2026-11-19): счётчик коммитов. Дыра v2-v3:
-    сырые записи /repos не несут числа коммитов — карта вечно писала 0,
-    честно помечала «ноль подозрителен», но лечить не лечила.
-    Лечение: per-repo /commits?per_page=1 + rel="last" из Link-заголовка.
-    Стоимость: ~1 запрос на репо; при rate-limit остаётся 0 (честно)."""
+    """Считать все репозитории или падать честно: частичный итог нельзя публиковать."""
     counted = 0
+    failed = []
     for r in repos:
         try:
             req = urllib.request.Request(
@@ -143,8 +142,21 @@ def _count_commits(hdr, repos):
             m = re.findall(r'[?&]page=(\d+)>; rel="last"', link)
             r["commits"] = int(m[0]) if m else (0 if link else 1)
             counted += 1
-        except Exception:
-            r["commits"] = r.get("commits", 0)
+        except urllib.error.HTTPError as e:
+            # GitHub отвечает 409 на пустой репозиторий — это корректный ноль.
+            if e.code == 409:
+                r["commits"] = 0
+                counted += 1
+            else:
+                failed.append(f"{r['name']}: HTTP {e.code}")
+        except Exception as e:
+            failed.append(f"{r['name']}: {e.__class__.__name__}")
+    if failed:
+        sample = "; ".join(failed[:10])
+        raise RuntimeError(
+            f"не удалось измерить число коммитов для {len(failed)}/{len(repos)} репо; "
+            f"частичный итог запрещён. Примеры: {sample}"
+        )
     return counted
 
 def load_data(path):
@@ -230,8 +242,34 @@ def main():
     def add(claim, stated, actual, status, note):
         сверка.append({"заявка": claim, "заявлено": str(stated) if stated is not None else "—",
                        "живое": str(actual), "статус": status, "примечание": note})
+    def _nov_commits():
+        # Число посчитано из файла данных (срез 01.11–01.12, живой API; доктрина v2/v3):
+        # data/karta_november_commits.json пишется прогоном СВЕРКИ, не руками.
+        p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         "data", "karta_november_commits.json")
+        if os.path.exists(p):
+            try:
+                return int(json.load(open(p, encoding="utf-8")).get("total") or 0)
+            except Exception:
+                return 0
+        return 0
+    def _polotna_count():
+        # волна ZERKALO-91: счётчик полотен считается из тела singulyar, не заявляется:
+        # записи встроенного манифеста ГАЛЕРЕИ МУЗ = маркеры «num» в сыром
+        # GALEREYA_MUZ.html (raw.githubusercontent — без API-квоты).
+        # 0 -> UNKNOWN по правилу нуля (метод прогона счёт не измеряет).
+        try:
+            req = urllib.request.Request(
+                f"https://raw.githubusercontent.com/{OWNER}/singulyar/HEAD/GALEREYA_MUZ.html")
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return len(re.findall(r'"num"', r.read().decode("utf-8")))
+        except Exception:
+            return 0
+
     actual_map = {"repos": len(repos), "live": len(live), "fossils": len(fossils),
-                  "commits": total_commits, "clusters": len(named)}
+                  "commits": total_commits, "clusters": len(named),
+                  "commits_nov": _nov_commits(),
+                  "polotna": _polotna_count()}
     for claim, stated, kind, src in CLAIMS:
         if kind == "unverified":
             add(claim, stated, "не перепроверено этим прогоном",
@@ -377,7 +415,11 @@ def main():
     os.makedirs(outdir, exist_ok=True)
     json.dump(karta, open(os.path.join(outdir, "karta.json"), "w"), ensure_ascii=False, indent=1)
     open(os.path.join(outdir, "README.md"), "w").write("\n".join(L))
-    print(f"OK: {outdir}/README.md ({len(L)} строк), {outdir}/karta.json")
+    # WCH-03: человеческая проекция karta.md пишется тем же прогоном, что и продюсер —
+    # раньше она была сиротой (штамп 2026-11-29 при живом продюсере, СВЯЗЬ-СТРАЖ
+    # поймал отставание в 221ч). Проекция = близнец README: штамп прогона внутри тела.
+    open(os.path.join(outdir, "karta.md"), "w").write("\n".join(L))
+    print(f"OK: {outdir}/README.md ({len(L)} строк), {outdir}/karta.md (проекция, штамп свежий), {outdir}/karta.json")
     print(f"живых={len(live)} окаменелостей={len(fossils)} коммитов={total_commits} кластеров={len(named)}+{len(undecoded)} нераздекод.")
     print("--- СВЕРКА ---")
     for s in сверка:
