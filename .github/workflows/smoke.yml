@@ -14,4 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tests/test_smoke.py
+      - name: Existing smoke checks
+        run: python3 tests/test_smoke.py
+      - name: СТОРОЖ heartbeat regression tests
+        run: python3 tests/test_storozh_check.py
