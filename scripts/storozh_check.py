@@ -57,6 +57,16 @@ def age_hours(stamp: dt.datetime, now: dt.datetime) -> float:
     return (now - stamp).total_seconds() / 3600.0
 
 
+def age_diagnosis(stamp: dt.datetime, now: dt.datetime, max_age_hours: float):
+    """Return a diagnosis for stale or implausibly future-dated heartbeat stamps."""
+    age = age_hours(stamp, now)
+    if age < -(5.0 / 60.0):
+        return f"штамп из будущего на {abs(age):.1f} ч — проверь часы/генератор"
+    if age > max_age_hours:
+        return f"молчит {age:.1f} ч при пороге {max_age_hours:g} ч"
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="СТОРОЖ — взаимный пульс органов rtynbirf")
     ap.add_argument("--max-age-hours", type=float, default=3.0,
@@ -85,10 +95,12 @@ def main() -> int:
             alarms.append(("index/STATUS.md", "штамп «Пересчитано автоматом» не найден — файл не подписан временем"))
         else:
             y_, mo_, d_ = (int(x) for x in m.group(1).split("-"))
-            stamp = dt.datetime(y_, mo_, d_, int(m.group(2)), int(m.group(3)), tzinfo=dt.timezone.utc)
+            stamp = dt.datetime(y_, mo_, d_, int(m.group(2)), int(m.group(3)),
+                                int(m.group(4) or 0), tzinfo=dt.timezone.utc)
             age = age_hours(stamp, now)
-            if age > args.max_age_hours:
-                alarms.append(("index/STATUS.md", f"молчит {age:.1f} ч при пороге {args.max_age_hours:g} ч (штамп {m.group(1)} {m.group(2)}:{m.group(3)} UTC)"))
+            diagnosis = age_diagnosis(stamp, now, args.max_age_hours)
+            if diagnosis:
+                alarms.append(("index/STATUS.md", f"{diagnosis} (штамп {m.group(1)} {m.group(2)}:{m.group(3)} UTC)"))
             else:
                 lines.append(f"[СТОРОЖ] index/STATUS.md: штамп {m.group(1)} {m.group(2)} UTC — возраст {age:.1f} ч — зелёный (порог {args.max_age_hours:g} ч)")
         mt = STATUS_TOTAL_RE.search(text)
@@ -116,8 +128,9 @@ def main() -> int:
                 stamp = dt.datetime(y_, mo_, d_, int(m.group(2)), int(m.group(3)),
                                     int(m.group(4)), tzinfo=dt.timezone.utc)
                 age = age_hours(stamp, now)
-                if age > args.karta_max_hours:
-                    alarms.append(("karta/README.md", f"карта отстала на {age:.1f} ч при пороге {args.karta_max_hours:g} ч (штамп {m.group(1)} {m.group(2)}:{m.group(3)} UTC)"))
+                diagnosis = age_diagnosis(stamp, now, args.karta_max_hours)
+                if diagnosis:
+                    alarms.append(("karta/README.md", f"{diagnosis} (штамп {m.group(1)} {m.group(2)}:{m.group(3)} UTC)"))
                 else:
                     lines.append(f"[СТОРОЖ] karta/README.md: штамп {m.group(1)} {m.group(2)}:{m.group(3)} UTC — возраст {age:.1f} ч — зелёный (порог {args.karta_max_hours:g} ч)")
             mk = KARTA_TOTAL_RE.search(text)
