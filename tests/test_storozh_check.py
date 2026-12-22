@@ -1,5 +1,10 @@
 import datetime as dt
+import os
+import sys
 import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 
 from scripts.storozh_check import age_diagnosis
 
