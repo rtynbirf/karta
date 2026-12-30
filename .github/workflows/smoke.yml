@@ -13,7 +13,7 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.2.2 канон М-28
       - name: Existing smoke checks
         run: python3 tests/test_smoke.py
       - name: СТОРОЖ heartbeat regression tests
