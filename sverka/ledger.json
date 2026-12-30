@@ -60,5 +60,22 @@
    "P16"
   ],
   "report": "sverka/otchet-2026-12-23.md"
+ },
+ {
+  "ts": "2026-12-30T12:01:41Z",
+  "map_stamp": "2026-12-29T14:01:22Z",
+  "verdicts": {
+   "SUPPORTED": 13,
+   "CONTRADICTED": 0,
+   "MIXED": 3,
+   "NOT_RUN": 2
+  },
+  "contradictions": [],
+  "mixed": [
+   "P01",
+   "P02",
+   "P16"
+  ],
+  "report": "sverka/otchet-2026-12-30.md"
  }
 ]
