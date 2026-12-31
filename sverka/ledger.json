@@ -90,5 +90,18 @@
   "contradictions": [],
   "mixed": [],
   "report": "sverka/otchet-2026-12-31.md"
+ },
+ {
+  "ts": "2026-12-31T18:41:39Z",
+  "map_stamp": "2026-12-31T13:31:26Z",
+  "verdicts": {
+   "SUPPORTED": 17,
+   "CONTRADICTED": 0,
+   "MIXED": 0,
+   "NOT_RUN": 1
+  },
+  "contradictions": [],
+  "mixed": [],
+  "report": "sverka/otchet-2026-12-31.md"
  }
 ]
