@@ -69,17 +69,24 @@ def raw(url):
         return 0, ""
 
 
-def commit_count(repo):
-    """Число коммитов через Link rel=last (per_page=1) — один запрос на тело."""
+def commit_count(repo, since=None):
+    """Число коммитов через Link rel=last (per_page=1) — один запрос на тело.
+
+    since — ISO-штамп окна (/commits?since=, срез дат N01): считаются только
+    коммиты ПОСЛЕ этого момента. Без Link окно/репо одностранично: 0 или 1
+    коммит — по телу ответа, пустое окно честно даёт 0, не единицу.
+    """
+    query = f"per_page=1&since={since}" if since else "per_page=1"
     try:
         req = urllib.request.Request(
-            f"{GH_API}/repos/{OWNER}/{repo}/commits?per_page=1", headers=headers())
+            f"{GH_API}/repos/{OWNER}/{repo}/commits?{query}", headers=headers())
         with urllib.request.urlopen(req, timeout=60) as r:
             link = r.headers.get("Link", "")
+            body = json.loads(r.read().decode("utf-8", "replace"))
         if 'rel="last"' in link:
             m = re.search(r'[?&]page=(\d+)>; rel="last"', link)
             return int(m.group(1)) if m else None
-        return 1
+        return len(body)  # одна страница: 0 или 1 коммит
     except urllib.error.HTTPError as e:
         return None
 
@@ -352,9 +359,31 @@ def main():
     except Exception as e:
         add("P16", "вселенная-в-бандлах", True, f"сбой: {e}", "NOT_RUN", "API недоступен")
 
-    # --- честные дыры такта ---
-    add("N01", "коммитов за календарный месяц (окно)", "—", "—", "NOT_RUN",
-        "требует среза дат по всем телам — вне прбора этого такта; полный итог уже в P05")
+    # --- N01: срез коммитов за текущий календарный месяц (Link-трюк + since=) ---
+    # план karta#41: срез дат по всем телам дёшево добавить в прибор; итог всех
+    # времён уже в P05; карта числа за окно не заявляет — проба публикует срез
+    since_iso = NOW.replace(day=1, hour=0, minute=0, second=0,
+                            microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
+    live_month, writers, slice_fail = 0, 0, False
+    for r in repos:
+        n = commit_count(r["name"], since=since_iso)
+        if n is None:
+            slice_fail = True
+            break
+        live_month += n
+        writers += 1 if n else 0
+    if slice_fail:
+        add("N01", "коммитов за текущий календарный месяц (окно)", "—",
+            "срез не удался (лимит/сеть)", "NOT_RUN",
+            f"GET /commits?since={since_iso}&per_page=1 → Link rel=last × все тела")
+    else:
+        add("N01", "коммитов за текущий календарный месяц (окно)", "—", live_month,
+            "SUPPORTED",
+            f"GET /commits?since={since_iso}&per_page=1 → Link rel=last × {len(repos)} тел; "
+            f"пишут в окне: {writers} тел; срез прибора — окно календарного месяца, "
+            f"итог всех времён в P05")
+
+    # --- честная дыра такта ---
     add("N02", "офлайн-диск вывезен Хозяином", "—", "—", "NOT_RUN",
         "физический шаг вне цифровой пробы; капсула для него собрана домом")
 
