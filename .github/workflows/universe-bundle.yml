@@ -33,10 +33,15 @@ jobs:
           echo "репо в живом API: $COUNT — ноль подозрителен: [ $COUNT != 0 ]"
           [ "$COUNT" -gt 0 ] || { echo "API вернул ноль репо — не гружу пустоту"; exit 3; }
           jq -r '.[].name' /tmp/repos.json | while read -r r; do
+            # Урок 2026-12-31 (karta#41, P16): тело с ведущей точкой в имени (.github)
+            # давало dot-файл бандла, который glob-циклы ниже (*.bundle и *) молча
+            # пропускали — орган терял .github каждый месяц. Ведущая точка → префикс dot-.
+            out="/tmp/bundles/$r.bundle"
+            case "$r" in .*) out="/tmp/bundles/dot-${r#.}.bundle";; esac
             git clone -q --mirror "https://github.com/rtynbirf/$r.git" "/tmp/mirrors/$r.git" || { echo "$r: клон не удался"; continue; }
-            git -C "/tmp/mirrors/$r.git" bundle create "/tmp/bundles/$r.bundle" --all || echo "$r: бандл не удался"
+            git -C "/tmp/mirrors/$r.git" bundle create "$out" --all || echo "$r: бандл не удался"
             rm -rf "/tmp/mirrors/$r.git"
-            echo "$r: бандл готов"
+            echo "$r: бандл готов ($(basename "$out"))"
           done
           ls -la /tmp/bundles | tail -3
 
