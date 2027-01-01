@@ -148,16 +148,7 @@
       "run_url": "https://github.com/rtynbirf/domovoy/actions/runs/46307742780",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "domovoy-ritual",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/domovoy-ritual/actions/runs/46307744561",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "domovoy-ritual", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/domovoy-ritual/actions/runs/46307744561", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:20:37Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/61", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "domovoy-tweaker",
       "mode": "ЖИВОЙ-УЗЕЛ",
@@ -788,16 +779,7 @@
       "run_url": "https://github.com/rtynbirf/task-graph-propagator/actions/runs/46307961885",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "uace",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/uace/actions/runs/46307965883",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "uace", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/uace/actions/runs/46307965883", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:20:37Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/62", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "uace-pml",
       "mode": "ЖИВОЙ-УЗЕЛ",
