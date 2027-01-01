@@ -818,12 +818,7 @@
       "run_url": "https://github.com/rtynbirf/uace-polymat/actions/runs/46307972328",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "universal-agent",
-      "mode": "ОКАМЕНЕЛОСТЬ",
-      "state": "ОКАМЕНЕЛОСТЬ",
-      "note": "архив read-only: автомат заморожен физикой, не решением"
-    },
+    {"repo": "universal-agent", "mode": "ЗАПЕЧАТАНО", "state": "ЗАПЕЧАТАНО", "note": "был ОКАМЕНЕЛОСТЬ (заморожен физикой, не решением) — запечатан решением по критерию: пломба rtynbirf#60, GitHub-архив, запись №1 в цепи SEALED.jsonl", "sealed": true, "sealed_at": "2027-01-01T16:51:54Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/60", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "voice-atlas-llm",
       "mode": "ЖИВОЙ-УЗЕЛ",
