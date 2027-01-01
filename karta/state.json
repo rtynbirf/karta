@@ -1,23 +1,16 @@
 {
  "state": "СОГЛАСОВАНА",
- "last_run": "2027-01-01T17:25:59Z",
+ "last_run": "2027-01-01T17:37:20Z",
  "diverged": [],
- "stale_hours": 0.5,
+ "stale_hours": 0.2,
  "totals": {
   "repos": 95,
-  "live": 92,
-  "okamenelosti": 3,
+  "live": 67,
+  "okamenelosti": 28,
   "forks": 1,
-  "commits_total": 62384
+  "commits_total": 62396
  },
  "history": [
-  {
-   "t": "2026-12-05T14:45:21Z",
-   "state": "ОСЛЕП",
-   "diffs": [
-    "commits_total: 19652 → 19656"
-   ]
-  },
   {
    "t": "2026-12-06T14:43:39Z",
    "state": "ОСЛЕП",
@@ -219,6 +212,13 @@
    "state": "ОСЛЕП",
    "diffs": [
     "commits_total: 62383 → 62384"
+   ]
+  },
+  {
+   "t": "2027-01-01T17:37:20Z",
+   "state": "ОСЛЕП",
+   "diffs": [
+    "commits_total: 62393 → 62396"
    ]
   }
  ]
