@@ -132,5 +132,21 @@
    "P03"
   ],
   "report": "sverka/otchet-2027-01-01.md"
+ },
+ {
+  "ts": "2027-01-01T17:36:51Z",
+  "map_stamp": "2027-01-01T17:26:24Z",
+  "verdicts": {
+   "SUPPORTED": 15,
+   "CONTRADICTED": 0,
+   "MIXED": 2,
+   "NOT_RUN": 1
+  },
+  "contradictions": [],
+  "mixed": [
+   "P02",
+   "P03"
+  ],
+  "report": "sverka/otchet-2027-01-01.md"
  }
 ]
