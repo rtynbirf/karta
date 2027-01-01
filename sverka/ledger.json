@@ -116,5 +116,21 @@
   "contradictions": [],
   "mixed": [],
   "report": "sverka/otchet-2027-01-01.md"
+ },
+ {
+  "ts": "2027-01-01T17:25:31Z",
+  "map_stamp": "2027-01-01T16:57:49Z",
+  "verdicts": {
+   "SUPPORTED": 15,
+   "CONTRADICTED": 0,
+   "MIXED": 2,
+   "NOT_RUN": 1
+  },
+  "contradictions": [],
+  "mixed": [
+   "P02",
+   "P03"
+  ],
+  "report": "sverka/otchet-2027-01-01.md"
  }
 ]
