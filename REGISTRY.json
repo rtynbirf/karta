@@ -128,26 +128,8 @@
       "run_url": "https://github.com/rtynbirf/dogovor/actions/runs/46307735878",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "domovenok",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/domovenok/actions/runs/46307739218",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
-    {
-      "repo": "domovoy",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/domovoy/actions/runs/46307742780",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "domovenok", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/domovenok/actions/runs/46307739218", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/75", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
+    {"repo": "domovoy", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/domovoy/actions/runs/46307742780", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/76", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {"repo": "domovoy-ritual", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/domovoy-ritual/actions/runs/46307744561", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:20:37Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/61", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "domovoy-tweaker",
@@ -179,26 +161,8 @@
       "run_url": "https://github.com/rtynbirf/edinyy-svod/actions/runs/46307755991",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "ekonomika",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/ekonomika/actions/runs/46307759249",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
-    {
-      "repo": "ekspozicii",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/ekspozicii/actions/runs/46307762544",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "ekonomika", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/ekonomika/actions/runs/46307759249", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/77", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
+    {"repo": "ekspozicii", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/ekspozicii/actions/runs/46307762544", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/78", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "factum",
       "mode": "ЖИВОЙ-УЗЕЛ",
@@ -219,16 +183,7 @@
       "run_url": "https://github.com/rtynbirf/fond-host/actions/runs/46307768061",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "free-man",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/free-man/actions/runs/46307771424",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "free-man", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/free-man/actions/runs/46307771424", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/74", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "genesis-v05",
       "mode": "ЖИВОЙ-УЗЕЛ",
@@ -239,16 +194,7 @@
       "run_url": "https://github.com/rtynbirf/genesis-v05/actions/runs/46307773212",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "github-doctrine",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/github-doctrine/actions/runs/46307775944",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "github-doctrine", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/github-doctrine/actions/runs/46307775944", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/79", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "github-runbook",
       "mode": "ЖИВОЙ-УЗЕЛ",
@@ -359,26 +305,8 @@
       "run_url": "https://github.com/rtynbirf/khozyain/actions/runs/46307815629",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "language-through-the-ages",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/language-through-the-ages/actions/runs/46307819108",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
-    {
-      "repo": "lean-canon",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/lean-canon/actions/runs/46307822960",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "language-through-the-ages", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/language-through-the-ages/actions/runs/46307819108", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/72", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
+    {"repo": "lean-canon", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/lean-canon/actions/runs/46307822960", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/87", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "lex-naturae",
       "mode": "ЖИВОЙ-УЗЕЛ",
@@ -399,16 +327,7 @@
       "run_url": "https://github.com/rtynbirf/lfs-core/actions/runs/46307830134",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "linguistic-code",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/linguistic-code/actions/runs/46307832220",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "linguistic-code", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/linguistic-code/actions/runs/46307832220", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/80", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "markitdown",
       "mode": "ЖИВОЙ-УЗЕЛ",
@@ -479,16 +398,7 @@
       "run_url": "https://github.com/rtynbirf/nous/actions/runs/46307855870",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "os-forge",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/os-forge/actions/runs/46307860158",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "os-forge", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/os-forge/actions/runs/46307860158", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/66", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "polimat-hub",
       "mode": "ЖИВОЙ-УЗЕЛ",
@@ -519,46 +429,10 @@
       "run_url": "https://github.com/rtynbirf/polymat-hive/actions/runs/46307870298",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "polymath-atlas",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/polymath-atlas/actions/runs/46307874510",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
-    {
-      "repo": "polymath-atlas-v107",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/polymath-atlas-v107/actions/runs/46307877819",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
-    {
-      "repo": "polymath-core",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/polymath-core/actions/runs/46307880895",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
-    {
-      "repo": "polymath-gen",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/polymath-gen/actions/runs/46307884316",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "polymath-atlas", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/polymath-atlas/actions/runs/46307874510", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/85", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
+    {"repo": "polymath-atlas-v107", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/polymath-atlas-v107/actions/runs/46307877819", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/84", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
+    {"repo": "polymath-core", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/polymath-core/actions/runs/46307880895", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/81", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
+    {"repo": "polymath-gen", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/polymath-gen/actions/runs/46307884316", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/65", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "polymath-multiagent",
       "mode": "ЖИВОЙ-УЗЕЛ",
@@ -579,36 +453,9 @@
       "run_url": "https://github.com/rtynbirf/polymath-os/actions/runs/46307892456",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "polymath-stckg-core",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/polymath-stckg-core/actions/runs/46307895432",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
-    {
-      "repo": "polymath-tools-atlas",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/polymath-tools-atlas/actions/runs/46307898821",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
-    {
-      "repo": "red-thread-debt-audit",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/red-thread-debt-audit/actions/runs/46307902554",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "polymath-stckg-core", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/polymath-stckg-core/actions/runs/46307895432", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/86", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
+    {"repo": "polymath-tools-atlas", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/polymath-tools-atlas/actions/runs/46307898821", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/68", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
+    {"repo": "red-thread-debt-audit", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/red-thread-debt-audit/actions/runs/46307902554", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/69", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "release-vault",
       "mode": "ЖИВОЙ-УЗЕЛ",
@@ -629,16 +476,7 @@
       "run_url": "https://github.com/rtynbirf/relomat/actions/runs/46307908206",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "rent-mechanism-q43",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/rent-mechanism-q43/actions/runs/46307911625",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "rent-mechanism-q43", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/rent-mechanism-q43/actions/runs/46307911625", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/67", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "repo-doctrine",
       "mode": "ЖИВОЙ-УЗЕЛ",
@@ -709,16 +547,7 @@
       "run_url": "https://github.com/rtynbirf/runtime-protocol/actions/runs/46307936029",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "ruvson",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/ruvson/actions/runs/46307939603",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "ruvson", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/ruvson/actions/runs/46307939603", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/82", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "ruvson-lyrics",
       "mode": "ЖИВОЙ-УЗЕЛ",
@@ -729,16 +558,7 @@
       "run_url": "https://github.com/rtynbirf/ruvson-lyrics/actions/runs/46307943390",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "ruvson-rse2",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/ruvson-rse2/actions/runs/46307947061",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "ruvson-rse2", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/ruvson-rse2/actions/runs/46307947061", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/63", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "singulyar",
       "mode": "ЖИВОЙ-УЗЕЛ",
@@ -769,16 +589,7 @@
       "run_url": "https://github.com/rtynbirf/singulyar-llm/actions/runs/46307958323",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "task-graph-propagator",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/task-graph-propagator/actions/runs/46307961885",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "task-graph-propagator", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/task-graph-propagator/actions/runs/46307961885", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/64", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {"repo": "uace", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/uace/actions/runs/46307965883", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:20:37Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/62", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "uace-pml",
@@ -790,16 +601,7 @@
       "run_url": "https://github.com/rtynbirf/uace-pml/actions/runs/46307968904",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "uace-polymat",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/uace-polymat/actions/runs/46307972328",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
+    {"repo": "uace-polymat", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/uace-polymat/actions/runs/46307972328", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/83", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {"repo": "universal-agent", "mode": "ЗАПЕЧАТАНО", "state": "ЗАПЕЧАТАНО", "note": "был ОКАМЕНЕЛОСТЬ (заморожен физикой, не решением) — запечатан решением по критерию: пломба rtynbirf#60, GitHub-архив, запись №1 в цепи SEALED.jsonl", "sealed": true, "sealed_at": "2027-01-01T16:51:54Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/60", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
     {
       "repo": "voice-atlas-llm",
@@ -811,35 +613,8 @@
       "run_url": "https://github.com/rtynbirf/voice-atlas-llm/actions/runs/46307976211",
       "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
     },
-    {
-      "repo": "web-evolution-1991-2026",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/web-evolution-1991-2026/actions/runs/46307979701",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
-    {
-      "repo": "windows-chronicle",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/windows-chronicle/actions/runs/46307983164",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    },
-    {
-      "repo": "yazyk-skvoz-epohi",
-      "mode": "ЖИВОЙ-УЗЕЛ",
-      "branch": "main",
-      "integrated": true,
-      "state_at_integration": "РАЗЛИЧИТЬ",
-      "selftest_run": "success",
-      "run_url": "https://github.com/rtynbirf/yazyk-skvoz-epohi/actions/runs/46307986417",
-      "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml"
-    }
+    {"repo": "web-evolution-1991-2026", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/web-evolution-1991-2026/actions/runs/46307979701", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/70", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
+    {"repo": "windows-chronicle", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/windows-chronicle/actions/runs/46307983164", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/73", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"},
+    {"repo": "yazyk-skvoz-epohi", "mode": "ЗАПЕЧАТАНО", "branch": "main", "integrated": true, "state_at_integration": "РАЗЛИЧИТЬ", "selftest_run": "success", "run_url": "https://github.com/rtynbirf/yazyk-skvoz-epohi/actions/runs/46307986417", "note": "pentad.py + dm/ledger.jsonl + dm/state.json + pentad.yml", "sealed": true, "sealed_at": "2027-01-01T17:35:16Z", "seal_act": "https://github.com/rtynbirf/rtynbirf/issues/71", "seal_chain": "rtynbirf/cell-swarm/SEALED.jsonl"}
   ]
 }
